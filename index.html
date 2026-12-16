@@ -531,7 +531,8 @@ function infoJuego(texto) {
 const picantesAlFinal = (cats) => [...cats].sort((a, b) => (a.id === 'picantes') - (b.id === 'picantes'));
 function abrirAjustes(alCrear) {
   const cats = picantesAlFinal(estado ? estado.categorias : []);
-  const sel = new Set(ajustesLocal.categorias || (estado ? estado.ajustes.categorias : cats.map((c) => c.id)));
+  // Sin ajustes previos: todas menos «Picantes», desactivada por defecto
+  const sel = new Set(ajustesLocal.categorias || (estado ? estado.ajustes.categorias : cats.filter((c) => c.id !== 'picantes').map((c) => c.id)));
   ajustesLocal.categorias = [...sel];
   if (estado && ajustesLocal.walkie == null) ajustesLocal.walkie = estado.ajustes.walkie !== false;
   popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup ajustes" role="dialog" aria-label="Ajustes de la partida">
