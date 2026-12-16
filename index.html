@@ -686,7 +686,7 @@ function pintarSala() {
     ? `<div class="botones-sala"><button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
        <button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>`
     : '<p class="espera">Esperando a que el anfitrión empiece…</p>'}
-  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  </div>`;
   enlazarComunes();
   const empezar = document.getElementById('empezar');
   if (empezar) empezar.onclick = () => accion('empezar').catch((e) => { errorMsg = e.message; pintar(); });
@@ -772,7 +772,7 @@ function pintarRevelacion() {
   <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
   <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
     : '<p class="espera">Esperando la siguiente carta…</p>'}
-  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  </div>`;
   enlazarComunes();
   const sig = document.getElementById('siguiente');
   if (sig) sig.onclick = () => accion('siguiente').catch((e) => { errorMsg = e.message; pintar(); });
@@ -790,7 +790,7 @@ function pintarFinal() {
   <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
   <div class="acciones">${estado.soyAnfitrion ? '<div class="botones-sala"><button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
-  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  </div>`;
   enlazarComunes();
   confeti();
   const rev = document.getElementById('revancha');
@@ -806,8 +806,6 @@ function enlazarComunes() {
     ajustesLocal = { categorias: estado.ajustes.categorias, tiempo: estado.ajustes.tiempo, walkie: estado.ajustes.walkie !== false };
     abrirAjustes(false);
   };
-  const salir = document.getElementById('salir');
-  if (salir) salir.onclick = async () => { await accion('salir').catch(() => {}); borrarSesion(); errorMsg = ''; pintar(); };
   app.querySelectorAll('[data-expulsar]').forEach((b) => b.onclick = async () => {
     if (await confirmarJuego(`¿Expulsar a ${nombreDe(b.dataset.expulsar)}?`, 'Sí, expulsar', 'No, dejarle')) accion('expulsar', { objetivoId: b.dataset.expulsar }).catch(() => {});
   });
