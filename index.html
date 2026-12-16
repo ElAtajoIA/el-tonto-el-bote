@@ -48,7 +48,7 @@ background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#f
 .cat{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.1);margin:8px 0;width:100%;text-align:left;color:#fff;font-size:19px;font-weight:800}
 .cat .mini-carta{width:52px;height:68px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cat .mini-carta svg{width:100%;height:100%}
-.interruptor{margin-left:auto;width:58px;height:32px;border-radius:999px;background:rgba(0,0,0,.4);position:relative;flex:none;transition:background .2s}
+.interruptor{display:block;margin-left:auto;width:58px;height:32px;border-radius:999px;background:rgba(0,0,0,.4);position:relative;flex:none;transition:background .2s}
 .interruptor i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
 .cat.activa .interruptor{background:#22c55e}
 .cat.activa .interruptor i{left:29px}
@@ -242,7 +242,8 @@ padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .walkie-toggle{background:none;border:0;color:#fff;font:inherit;font-weight:800;padding:6px 0;text-align:left;cursor:pointer}
 .fila-walkie:not(.activa) .walkie-toggle{opacity:.55}
 .btn-info{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-#opWalkieSwitch{margin-left:auto}
+#opWalkieSwitch{margin-left:auto;flex:none;display:flex;align-items:center;padding:6px 2px;min-width:62px;min-height:44px}
+#opWalkieSwitch .interruptor{margin-left:0}
 .fila-walkie.activa .interruptor{background:#22c55e}
 .fila-walkie.activa .interruptor i{left:29px}
 .info-texto{font-size:19px;font-weight:700;line-height:1.45;margin:10px 0 20px;text-align:left}
