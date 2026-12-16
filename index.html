@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e1b4b">
+<title>El Tonto el Bote</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='8' width='56' height='14' rx='4' fill='%23f59e0b'/%3E%3Cpath d='M28 22h44l4 66a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z' fill='%23bae6fd'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%231e293b'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%231e293b'/%3E%3Cpath d='M40 64q10 8 20 0' stroke='%231e293b' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
+background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);overflow-x:hidden}
+.fondo{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fondo i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:flota 14s ease-in-out infinite alternate}
+@keyframes flota{from{transform:translateY(-20px) scale(1)}to{transform:translateY(30px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:44px;line-height:1.02;margin:10px 0 4px;text-align:center;font-weight:900;letter-spacing:.5px;
+background:linear-gradient(90deg,#fde68a,#f9a8d4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;opacity:.9;font-size:18px;margin:0 0 18px}
+.cristal{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:24px;
+padding:20px;backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:16px}
+button{font:inherit;cursor:pointer;border:0}
+.btn{display:block;width:100%;padding:18px;border-radius:18px;font-size:22px;font-weight:800;color:#fff;
+background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 10px 24px rgba(236,72,153,.45);margin:10px 0;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.secundario{background:rgba(255,255,255,.16);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.btn.verde{background:linear-gradient(135deg,#22c55e,#0d9488);box-shadow:0 10px 24px rgba(34,197,94,.4)}
+.btn:disabled{opacity:.45;box-shadow:none}
+input[type=text]{width:100%;padding:16px;border-radius:16px;border:2px solid rgba(255,255,255,.35);
+background:rgba(0,0,0,.25);color:#fff;font-size:22px;font-weight:700;text-align:center;outline:none}
+input[type=text]:focus{border-color:#fbbf24}
+label{display:block;font-size:17px;font-weight:700;margin:14px 0 6px;opacity:.95}
+.rueda{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;font-size:26px;
+background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;z-index:5}
+.codigo{font-size:52px;font-weight:900;text-align:center;letter-spacing:3px;margin:6px 0}
+.jugador{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);margin:8px 0;font-size:20px;font-weight:700}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#1e293b;flex:none}
+.puntos{margin-left:auto;font-size:15px;opacity:.95;text-align:right}
+.barra{height:10px;border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden;margin-top:4px;width:110px}
+.barra i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.mini{font-size:14px;font-weight:600;opacity:.85}
+.pastilla{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:800;font-size:15px;margin:2px}
+.cat{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.1);margin:8px 0;width:100%;text-align:left;color:#fff;font-size:19px;font-weight:800}
+.cat .mini-carta{width:52px;height:68px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cat .mini-carta svg{width:100%;height:100%}
+.interruptor{margin-left:auto;width:58px;height:32px;border-radius:999px;background:rgba(0,0,0,.4);position:relative;flex:none;transition:background .2s}
+.interruptor i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.cat.activa .interruptor{background:#22c55e}
+.cat.activa .interruptor i{left:29px}
+.cat:not(.activa){opacity:.55}
+.carta-zona{perspective:1200px;margin:8px auto;max-width:340px}
+.carta{position:relative;width:100%;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1.2)}
+.carta.volteada{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+box-shadow:0 24px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.cara.dorso{align-items:center;justify-content:center;padding:18px;text-align:center;cursor:pointer;animation:balanceo 3s ease-in-out infinite}
+@keyframes balanceo{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.cara.frente{background:#fffbeb;color:#1e293b;transform:rotateY(180deg)}
+.cabecera{padding:14px;text-align:center;color:#fff;font-weight:900;font-size:21px;letter-spacing:1px}
+.pregunta{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:27px;font-weight:800;line-height:1.3;padding:20px}
+.dorso .nombre-cat{font-size:26px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.35);margin-top:10px}
+.dorso .titulo-juego{font-size:15px;font-weight:800;opacity:.9;letter-spacing:2px}
+.escena{width:78%;max-height:62%}
+.reloj{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.reloj .numero{font-size:46px;font-weight:900;min-width:76px;text-align:center}
+.reloj.urgente .numero{color:#fda4af;animation:pulso .5s ease-in-out infinite alternate}
+@keyframes pulso{from{transform:scale(1)}to{transform:scale(1.15)}}
+.anillo{transform:rotate(-90deg)}
+.grupo{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.12);margin:10px 0;border:2px solid transparent}
+.grupo.raro{border-color:#f43f5e;background:rgba(244,63,94,.18);animation:pulso 0.8s ease-in-out 3 alternate}
+.grupo .respuesta{font-size:25px;font-weight:900}
+.sello{display:inline-block;background:#f43f5e;color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:15px;margin-left:8px;vertical-align:middle}
+.aviso{text-align:center;font-size:19px;font-weight:700;background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.5);border-radius:16px;padding:12px;margin:12px 0}
+.error{background:rgba(244,63,94,.25);border:1px solid #f43f5e;border-radius:16px;padding:12px;font-weight:700;text-align:center;margin:12px 0}
+.popup-fondo{position:fixed;inset:0;background:rgba(10,5,30,.72);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.popup{background:linear-gradient(170deg,#312e81,#581c87);border-radius:28px 28px 0 0;padding:24px 20px 30px;width:100%;max-width:520px;max-height:92dvh;overflow:auto;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.popup h2{margin:0 0 6px;font-size:28px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.opcion{padding:16px 8px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:800;border:2px solid transparent}
+.opcion.elegida{border-color:#fbbf24;background:rgba(251,191,36,.25)}
+.confeti{position:fixed;top:-10px;z-index:60;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110dvh) rotate(720deg)}}
+.final-nombre{font-size:52px;font-weight:900;text-align:center;line-height:1.05;margin:10px 0}
+.centro{text-align:center}
+.enlace{background:none;color:#fde68a;font-weight:800;font-size:17px;text-decoration:underline;padding:8px}
+.expulsar{margin-left:8px;background:rgba(244,63,94,.3);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true">
+<i style="width:280px;height:280px;background:#ec4899;top:-60px;left:-60px"></i>
+<i style="width:240px;height:240px;background:#3b82f6;bottom:0;right:-70px;animation-delay:-4s"></i>
+<i style="width:180px;height:180px;background:#f59e0b;top:42%;left:60%;animation-delay:-8s"></i>
+</div>
+<main id="app"></main>
+<div id="popup"></div>
+<script>
+'use strict';
+/* ============================================================
+   DIRECCIÓN DEL SERVIDOR DE SALAS  ←  SOLO HAY QUE TOCAR ESTA LÍNEA
+   Pega entre las comillas la dirección que te dé Cloudflare al
+   crear el Worker, por ejemplo:
+   const SERVIDOR = 'https://el-tonto-el-bote.tucuenta.workers.dev';
+   Sin barra al final. Si la página se sirve desde el propio
+   Worker (respaldo), déjala vacía: ''.
+   ============================================================ */
+const SERVIDOR = 'https://el-tonto-el-bote.fpsupra76.workers.dev';
+const SERVIDOR_BASE = SERVIDOR.replace(/\/+$/, '');
+const FALTA_SERVIDOR = !SERVIDOR_BASE && /(^|\.)github\.io$/.test(location.hostname);
+/* ---------- Dibujos SVG propios ---------- */
+function bote(x,y,escala,extra){
+  return `<g transform="translate(${x} ${y}) scale(${escala})">
+  <rect x="-26" y="-58" width="52" height="14" rx="4" fill="#f59e0b"/>
+  <path d="M-22 -58v14M-12 -58v14M-2 -58v14M8 -58v14M18 -58v14" stroke="#b45309" stroke-width="3"/>
+  <path d="M-24 -44h48l5 78a10 10 0 0 1-10 10h-38a10 10 0 0 1-10-10z" fill="rgba(186,230,253,.75)" stroke="#e0f2fe" stroke-width="3"/>
+  <rect x="-19" y="-30" width="9" height="52" rx="4" fill="rgba(255,255,255,.55)"/>
+  <circle cx="-10" cy="-12" r="4" fill="#1e293b"/><circle cx="12" cy="-12" r="4" fill="#1e293b"/>
+  <circle cx="-18" cy="-2" r="5" fill="#f9a8d4" opacity=".8"/><circle cx="20" cy="-2" r="5" fill="#f9a8d4" opacity=".8"/>
+  <path d="M-8 0q9 8 18 0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-4)"><rect x="-21" y="12" width="42" height="24" rx="3" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="0" y="22" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9a3412">Tonto</text>
+  <text x="0" y="32" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9a3412">el Bote</text></g>
+  <path d="M-29 4q-12 4-14 14M29 4q12 4 14 14" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${extra||''}</g>`;
+}
+function botecito(x,y,color,gorro){
+  return `<g transform="translate(${x} ${y})">
+  <rect x="-13" y="-30" width="26" height="8" rx="3" fill="${color}"/>
+  <path d="M-12 -22h24l3 40a6 6 0 0 1-6 6h-18a6 6 0 0 1-6-6z" fill="rgba(224,242,254,.85)" stroke="#fff" stroke-width="2"/>
+  <circle cx="-5" cy="-6" r="2.4" fill="#1e293b"/><circle cx="6" cy="-6" r="2.4" fill="#1e293b"/>
+  <path d="M-4 2q5 5 10 0" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  ${gorro?`<path d="M-11 -30l11-20 11 20z" fill="${color}"/><circle cx="0" cy="-52" r="4" fill="#fff"/>`:''}</g>`;
+}
+const ESCENAS = {
+  cultura: `<svg viewBox="0 0 200 190" class="escena"><circle cx="92" cy="82" r="58" fill="#38bdf8"/><path d="M40 60q30-22 58-6t48 4M36 104q34 20 62 4t52-2M92 24v116M52 40q-18 42 0 84M132 40q18 42 0 84" stroke="#0284c7" stroke-width="4" fill="none"/><ellipse cx="70" cy="66" rx="22" ry="14" fill="#22c55e"/><ellipse cx="118" cy="104" rx="20" ry="13" fill="#22c55e"/>${bote(158,132,.72,'<circle cx="-11" cy="-12" r="9" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="13" cy="-12" r="9" fill="none" stroke="#1e293b" stroke-width="3"/>')}</svg>`,
+  cuadrilla: `<svg viewBox="0 0 200 190" class="escena"><circle cx="34" cy="34" r="17" fill="#f472b6"/><circle cx="168" cy="30" r="15" fill="#facc15"/><circle cx="182" cy="66" r="11" fill="#38bdf8"/><path d="M20 150q80-26 160 0" stroke="#fde68a" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>${botecito(38,118,'#ec4899',1)}${botecito(164,118,'#3b82f6',1)}${botecito(66,140,'#22c55e',1)}${botecito(136,140,'#f59e0b',1)}${bote(101,104,.95)}</svg>`,
+  gente: `<svg viewBox="0 0 200 190" class="escena">${[28,58,88,118,148,176].map((x,i)=>botecito(x,64,['#ec4899','#3b82f6','#22c55e','#f59e0b','#a855f7','#ef4444'][i])).join('')}${[40,74,128,162].map((x,i)=>botecito(x,116,['#14b8a6','#f97316','#6366f1','#eab308'][i])).join('')}<g fill="#fff"><rect x="14" y="6" width="44" height="24" rx="12"/><path d="M30 30l-4 10 14-10z"/><rect x="82" y="0" width="44" height="24" rx="12"/><path d="M100 24l-4 10 14-10z"/><rect x="146" y="8" width="44" height="24" rx="12"/><path d="M162 32l-4 10 14-10z"/></g><g fill="#334155" font-size="13" font-weight="900"><text x="36" y="23" text-anchor="middle">¡Yo!</text><text x="104" y="17" text-anchor="middle">¡No!</text><text x="168" y="25" text-anchor="middle">¡Sí!</text></g>${bote(101,138,.8)}</svg>`,
+  picantes: `<svg viewBox="0 0 200 190" class="escena"><path d="M58 158q-26-58 8-96 10 22 30 24-24 8-22 34 2 30-16 38z" fill="#f97316"/><path d="M112 162q30-64-4-104-8 24-30 28 26 6 26 34 0 32 8 42z" fill="#ef4444"/><path d="M84 168q-20-44 4-76 8 18 24 20-20 6-18 28 2 24-10 28z" fill="#facc15"/><g transform="translate(88 92) rotate(18)"><path d="M0-52q38 10 34 48-4 44-52 62 22-16 24-44Q8-20 0-52z" fill="#dc2626"/><path d="M-2-52q6-16 24-18-4 14-14 20z" fill="#16a34a"/><rect x="-6" y="-34" width="46" height="15" rx="7" fill="#111827"/><path d="M4-8q14 10 28 2" stroke="#7f1d1d" stroke-width="4" fill="none" stroke-linecap="round"/></g>${bote(158,138,.7,'<path d="M-16-34q4-8 0-14M4-36q4-8 0-14" stroke="#bae6fd" stroke-width="3" fill="none" stroke-linecap="round"/>')}</svg>`,
+  familia: `<svg viewBox="0 0 200 190" class="escena"><path d="M8 44q92-30 184 0" stroke="#fff" stroke-width="3" fill="none"/>${[24,58,92,126,160].map((x,i)=>`<path d="M${x} ${34-Math.abs(92-x)/9}l11 20-22 0z" fill="${['#ef4444','#f59e0b','#22c55e','#3b82f6','#ec4899'][i]}"/>`).join('')}<circle cx="28" cy="86" r="15" fill="#38bdf8"/><circle cx="176" cy="82" r="14" fill="#f472b6"/><ellipse cx="100" cy="172" rx="88" ry="14" fill="rgba(34,197,94,.55)"/><g><rect x="14" y="128" width="52" height="8" fill="#fff"/><rect x="22" y="136" width="36" height="26" fill="#fef3c7"/><rect x="28" y="112" width="24" height="16" rx="3" fill="#fff"/><path d="M28 118h24" stroke="#ec4899" stroke-width="5"/><path d="M34 112v-8M40 112v-8M46 112v-8" stroke="#f59e0b" stroke-width="3"/></g><g transform="translate(150 142)"><ellipse cx="0" cy="8" rx="20" ry="12" fill="#fff"/><circle cx="-16" cy="-2" r="10" fill="#fff"/><circle cx="-20" cy="-8" r="5" fill="#d6a05a"/><circle cx="-19" cy="-3" r="1.8" fill="#1e293b"/><path d="M18 2q12-8 10-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-8 18v8M10 18v8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>${botecito(84,124,'#a855f7',1)}${botecito(118,128,'#3b82f6',1)}${bote(101,112,.78,'<path d="M-14-58l14-26 14 26z" fill="#ec4899"/><circle cx="0" cy="-86" r="5" fill="#fff"/>')}</svg>`,
+  comida: `<svg viewBox="0 0 200 190" class="escena"><path d="M8 150h184v34H8z" fill="#fff"/><path d="M8 158h184M8 170h184M36 150v34M72 150v34M108 150v34M144 150v34" stroke="#fca5a5" stroke-width="4"/><g transform="translate(58 104)"><path d="M-42 6a42 30 0 0 1 84 0z" fill="#f59e0b"/><circle cx="-18" cy="-12" r="3" fill="#fff7ed"/><circle cx="4" cy="-18" r="3" fill="#fff7ed"/><circle cx="22" cy="-8" r="3" fill="#fff7ed"/><path d="M-44 10q12 10 22 0t22 0 22 0 22 0" stroke="#22c55e" stroke-width="8" fill="none"/><rect x="-40" y="14" width="80" height="12" rx="6" fill="#92400e"/><path d="M-42 30h84a8 8 0 0 1-8 12h-68a8 8 0 0 1-8-12z" fill="#fbbf24"/></g><g stroke="#b91c1c" stroke-width="11" stroke-linecap="round"><path d="M140 18v30M156 18v30M172 18v30"/></g><path d="M140 18q16-10 32 0" stroke="#7f1d1d" stroke-width="4" fill="none"/><g transform="translate(148 122)"><ellipse cx="0" cy="10" rx="38" ry="14" fill="#e2e8f0"/><ellipse cx="-14" cy="4" rx="17" ry="11" fill="#fff"/><circle cx="-14" cy="3" r="6" fill="#f59e0b"/><ellipse cx="16" cy="6" rx="17" ry="11" fill="#fff"/><circle cx="16" cy="5" r="6" fill="#f59e0b"/></g>${bote(104,128,.62,'<path d="M-18 8h36l-6 18h-24z" fill="#fff"/>')}</svg>`,
+  cine: `<svg viewBox="0 0 200 190" class="escena"><g transform="translate(88 104) rotate(-4)"><rect x="-62" y="-30" width="124" height="88" rx="10" fill="#1f2937"/><path d="M-62-30l18 88M-26-30l18 88M10-30l18 88M46-30l16 88" stroke="#374151" stroke-width="7"/><g transform="rotate(-14 -62 -30)"><rect x="-62" y="-56" width="124" height="26" rx="8" fill="#111827"/>${[-52,-16,20].map(x=>`<path d="M${x} -56l18 26h-20l-18-26z" fill="#f8fafc"/>`).join('')}</g><text x="0" y="16" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="900">ESCENA 1</text><text x="0" y="40" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="800">¡ACCIÓN!</text></g>${bote(164,140,.68,'<rect x="-24" y="-20" width="48" height="14" rx="7" fill="#111827"/>')}</svg>`,
+  deportes: `<svg viewBox="0 0 200 190" class="escena"><g transform="translate(44 62) rotate(-24)"><ellipse cx="0" cy="0" rx="30" ry="40" fill="none" stroke="#f8fafc" stroke-width="7"/><path d="M-20-32v64M0-40v80M20-32v64M-28-14h56M-30 6h60M-24 24h48" stroke="#bae6fd" stroke-width="2.5"/><rect x="-5" y="38" width="10" height="34" rx="5" fill="#92400e"/></g><g transform="translate(146 58)"><path d="M-26-34h52l8 58-18 10-8-24-8 24-18-10z" fill="#f8fafc"/><path d="M-14-34l14 30 14-30" fill="none" stroke="#cbd5e1" stroke-width="5"/><rect x="-24" y="12" width="48" height="9" fill="#111827"/></g><circle cx="48" cy="146" r="27" fill="#fff"/><path d="M48 128l13 10-5 15H40l-5-15z" fill="#1f2937"/><path d="M48 119v9M66 132l-5 6M61 156l-5-3M35 156l5-3M30 132l5 6" stroke="#1f2937" stroke-width="3"/><g transform="translate(150 146) rotate(-24)"><ellipse cx="0" cy="0" rx="34" ry="21" fill="#b45309"/><path d="M-34 0h68" stroke="#fff7ed" stroke-width="5"/><path d="M-8-5v10M0-5v10M8-5v10" stroke="#fff7ed" stroke-width="3"/></g>${bote(100,124,.72,'<rect x="-25" y="-46" width="50" height="9" rx="4" fill="#ef4444"/>')}</svg>`,
+};
+function escena(catId){ return ESCENAS[catId] || ESCENAS.cuadrilla; }
+
+/* ---------- Estado y red ---------- */
+const app = document.getElementById('app');
+const popup = document.getElementById('popup');
+let sesion = null; // {codigo, jugadorId, nombre}
+let estado = null;
+let errorMsg = '';
+let ajustesLocal = { categorias: null, tiempo: 30 };
+let respuestaBorrador = '';
+let clavePantalla = '';
+let temporizador = null;
+let desfaseReloj = 0;
+
+try { sesion = JSON.parse(localStorage.getItem('tonto-bote-sesion') || 'null'); } catch (e) { sesion = null; }
+function guardarSesion() { try { localStorage.setItem('tonto-bote-sesion', JSON.stringify(sesion)); } catch (e) {} }
+function borrarSesion() { sesion = null; estado = null; try { localStorage.removeItem('tonto-bote-sesion'); } catch (e) {} }
+
+async function api(ruta, cuerpo) {
+  if (FALTA_SERVIDOR) throw new Error('Falta poner la dirección del servidor en el index.html (línea const SERVIDOR).');
+  let r;
+  try {
+    r = await fetch(SERVIDOR_BASE + ruta, cuerpo ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) } : undefined);
+  } catch (e) {
+    throw new Error('No se puede contactar con el servidor de salas. Revisa la dirección puesta en const SERVIDOR y que el Worker esté creado en Cloudflare.');
+  }
+  const datos = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(datos.error || 'Algo ha fallado, inténtalo otra vez');
+  return datos;
+}
+async function accion(tipo, extra) {
+  const datos = await api('/api/accion', { codigo: sesion.codigo, jugadorId: sesion.jugadorId, tipo, ...(extra || {}) });
+  if (datos.estado) recibirEstado(datos.estado);
+  return datos;
+}
+function recibirEstado(nuevo) {
+  desfaseReloj = nuevo.servidorAhora - Date.now();
+  const antes = estado;
+  estado = nuevo;
+  if (!antes || antes.fase !== nuevo.fase || antes.ronda !== nuevo.ronda) respuestaBorrador = '';
+  pintar();
+}
+async function sondear() {
+  if (!sesion) return;
+  try {
+    const datos = await api(`/api/estado?codigo=${encodeURIComponent(sesion.codigo)}&jugadorId=${encodeURIComponent(sesion.jugadorId)}`);
+    recibirEstado(datos.estado);
+  } catch (e) {
+    if (/no existe|No estás/.test(e.message)) { borrarSesion(); errorMsg = 'La sala se ha cerrado.'; pintar(); }
+  }
+}
+setInterval(sondear, 1000);
+
+if (FALTA_SERVIDOR) {
+  const aviso = document.createElement('div');
+  aviso.setAttribute('role', 'alert');
+  aviso.style.cssText = 'position:fixed;inset:auto 12px 12px 12px;z-index:99;background:#7f1d1d;color:#fff7ed;border:3px solid #fbbf24;border-radius:16px;padding:16px;font-size:19px;font-weight:700;line-height:1.35;box-shadow:0 12px 40px rgba(0,0,0,.5)';
+  aviso.textContent = '⚠️ Falta poner la dirección del servidor: abre el index.html, busca la línea const SERVIDOR y pega entre las comillas la dirección workers.dev que te dio Cloudflare. Sin eso no se pueden crear salas.';
+  document.body.appendChild(aviso);
+}
+
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function yo() { return estado?.jugadores.find((j) => j.id === estado.miId); }
+function nombreDe(id) { return estado?.jugadores.find((j) => j.id === id)?.nombre || '¿?'; }
+
+/* ---------- Ajustes (rueda dentada) ---------- */
+function abrirAjustes(alCrear) {
+  const cats = estado ? estado.categorias : [];
+  const sel = new Set(ajustesLocal.categorias || (estado ? estado.ajustes.categorias : cats.map((c) => c.id)));
+  ajustesLocal.categorias = [...sel];
+  popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup" role="dialog" aria-label="Ajustes de la partida">
+    <h2>⚙️ Ajustes de la partida</h2>
+    ${alCrear && sesion ? `<p class="mini">Tu sala es <strong>${esc(sesion.codigo)}</strong>. Diles el código a los demás para que se unan.</p>` : ''}
+    <label>Tiempo para responder</label>
+    <div class="opciones" id="opTiempo">
+      ${[15, 30, 60, 0].map((t) => `<button class="opcion ${ajustesLocal.tiempo === t ? 'elegida' : ''}" data-tiempo="${t}">${t === 0 ? 'Sin tiempo' : t + ' segundos'}</button>`).join('')}
+    </div>
+    <label>Categorías que entran</label>
+    <div id="opCats">${cats.map((c) => `
+      <button class="cat ${sel.has(c.id) ? 'activa' : ''}" data-cat="${c.id}">
+        <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
+        ${esc(c.nombre)}<span class="interruptor"><i></i></span>
+      </button>`).join('')}</div>
+    <label>Micrófono grupal</label>
+    <div class="opciones"><button class="opcion" disabled style="opacity:.55">🎙️ Próximamente</button>
+    <button class="opcion elegida">Apagado</button></div>
+    <p class="mini">El micro llegará en la siguiente versión, con cancelación de eco y de ruido para que se escuche bien.</p>
+    <button class="btn verde" id="guardarAjustes">Guardar</button>
+    <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
+  </div></div>`;
+  popup.querySelectorAll('[data-tiempo]').forEach((b) => b.onclick = () => {
+    ajustesLocal.tiempo = Number(b.dataset.tiempo);
+    popup.querySelectorAll('[data-tiempo]').forEach((x) => x.classList.toggle('elegida', x === b));
+  });
+  popup.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => {
+    const id = b.dataset.cat;
+    if (sel.has(id)) { if (sel.size === 1) return; sel.delete(id); } else sel.add(id);
+    ajustesLocal.categorias = [...sel];
+    b.classList.toggle('activa', sel.has(id));
+  });
+  const cerrar = () => { popup.innerHTML = ''; };
+  document.getElementById('cerrarAjustes').onclick = cerrar;
+  document.getElementById('popupFondo').onclick = (e) => { if (e.target.id === 'popupFondo') cerrar(); };
+  document.getElementById('guardarAjustes').onclick = async () => {
+    cerrar();
+    if (sesion && estado?.soyAnfitrion) {
+      try { await accion('ajustes', { categorias: ajustesLocal.categorias, tiempo: ajustesLocal.tiempo }); }
+      catch (e) { errorMsg = e.message; pintar(); }
+    }
+  };
+}
+
+/* ---------- Pantallas ---------- */
+function cabecera(conRueda) {
+  return `${conRueda ? '<button class="rueda" id="btnRueda" aria-label="Ajustes">⚙️</button>' : ''}
+  <div class="centro"><svg viewBox="-60 -95 120 150" style="width:110px">${bote(0, 20, 1)}</svg></div>
+  <h1>EL TONTO<br>EL BOTE</h1><p class="sub">Responde como la mayoría… o llévate el punto de tonto</p>
+  ${errorMsg ? `<div class="error">${esc(errorMsg)}</div>` : ''}`;
+}
+function listaJugadores(conPuntos) {
+  return estado.jugadores.map((j) => `<div class="jugador">
+    <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
+    <span>${esc(j.nombre)}${j.esAnfitrion ? ' 👑' : ''}${j.id === estado.miId ? ' (tú)' : ''}
+    ${estado.fase === 'pregunta' ? `<div class="mini">${j.haRespondido ? '✅ Ya ha respondido' : '✍️ Pensando…'}</div>` : ''}</span>
+    ${conPuntos ? `<span class="puntos"><strong>${j.puntos}</strong> ${j.puntos === 1 ? 'punto' : 'puntos'} de tonto
+      <span class="barra"><i style="width:${Math.min(100, j.puntos * 10)}%;background:${j.color}"></i></span></span>` : ''}
+    ${estado.soyAnfitrion && j.id !== estado.miId && estado.fase === 'sala' ? `<button class="expulsar" data-expulsar="${j.id}">Expulsar</button>` : ''}
+  </div>`).join('');
+}
+
+function pintar() {
+  clearInterval(temporizador);
+  if (!sesion || !estado) return pintarPortada();
+  const clave = [estado.fase, estado.ronda, estado.version, estado.pregunta?.volteada, estado.pregunta?.miRespuesta != null].join('|');
+  if (clave === clavePantalla && estado.fase !== 'pregunta') return;
+  // Mientras escribes tu respuesta, no repintar por los sondeos (perderías el foco)
+  if (estado.fase === 'pregunta' && antes?.fase === 'pregunta' && antes.ronda === estado.ronda
+      && document.activeElement?.id === 'respuesta') return;
+  clavePantalla = clave;
+  ({ sala: pintarSala, pregunta: pintarPregunta, revelacion: pintarRevelacion, final: pintarFinal }[estado.fase] || pintarSala)();
+}
+
+function pintarPortada() {
+  clavePantalla = 'portada';
+  app.innerHTML = `${cabecera(false)}
+  <div class="cristal">
+    <label for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" maxlength="20" placeholder="Ej.: Pedro" value="${esc(sesion?.nombre || '')}" autocomplete="name">
+    <button class="btn" id="crear">🎉 Crear sala</button>
+    <label for="codigo">¿Te han dado un código?</label>
+    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase">
+    <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
+    <p class="mini centro">De 3 a 15 jugadores, cada uno desde su móvil. Sin registrarse.</p>
+  </div>`;
+  const nombre = () => document.getElementById('nombre').value.trim();
+  document.getElementById('crear').onclick = async () => {
+    if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
+    try {
+      const d = await api('/api/crear', { nombre: nombre() });
+      sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
+      guardarSesion(); errorMsg = '';
+      ajustesLocal = { categorias: d.estado.ajustes.categorias, tiempo: d.estado.ajustes.tiempo };
+      recibirEstado(d.estado);
+      abrirAjustes(true);
+    } catch (e) { errorMsg = e.message; pintarPortada(); }
+  };
+  document.getElementById('unirse').onclick = async () => {
+    if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
+    let codigo = document.getElementById('codigo').value.trim().toUpperCase();
+    if (/^\d{4}$/.test(codigo)) codigo = 'BOTE-' + codigo;
+    try {
+      const d = await api('/api/unirse', { codigo, nombre: nombre(), jugadorId: sesion?.codigo === codigo ? sesion.jugadorId : undefined });
+      sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
+      guardarSesion(); errorMsg = '';
+      recibirEstado(d.estado);
+    } catch (e) { errorMsg = e.message; pintarPortada(); }
+  };
+}
+
+function pintarSala() {
+  const anfitrion = estado.soyAnfitrion;
+  const catsActivas = estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id));
+  app.innerHTML = `${cabecera(anfitrion)}
+  <div class="cristal centro">
+    <div class="mini">Código de la sala — díselo a los demás</div>
+    <div class="codigo">${esc(estado.codigo)}</div>
+    <span class="pastilla">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span>
+    ${catsActivas.map((c) => `<span class="pastilla" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}
+  </div>
+  <div class="cristal"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2>${listaJugadores(true)}
+    ${estado.jugadores.length < 3 ? '<p class="mini centro">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
+  </div>
+  ${anfitrion
+    ? `<button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
+       <button class="btn secundario" id="cerrarSala">Cerrar la sala</button>`
+    : '<p class="centro" style="font-size:19px;font-weight:700">Esperando a que el anfitrión empiece…</p>'}
+  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div>`;
+  enlazarComunes();
+  const empezar = document.getElementById('empezar');
+  if (empezar) empezar.onclick = () => accion('empezar').catch((e) => { errorMsg = e.message; pintar(); });
+  const cerrarSala = document.getElementById('cerrarSala');
+  if (cerrarSala) cerrarSala.onclick = async () => { if (confirm('¿Cerrar la sala para todos?')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
+}
+
+function pintarPregunta() {
+  const p = estado.pregunta;
+  const yaRespondi = p.miRespuesta != null;
+  app.innerHTML = `${cabecera(false)}
+  <p class="centro" style="font-weight:800;font-size:18px;margin:0">Ronda ${estado.ronda} · Han respondido ${p.respondidos} de ${estado.jugadores.length}</p>
+  <div id="zonaReloj"></div>
+  <div class="carta-zona"><div class="carta ${p.volteada ? 'volteada' : ''}" id="carta">
+    <div class="cara dorso" id="dorso" style="background:linear-gradient(155deg,${p.color},${p.color2})">
+      ${escena(p.categoriaId)}
+      <div class="nombre-cat">${esc(p.categoria.toUpperCase())}</div>
+      <div class="titulo-juego">EL TONTO EL BOTE</div>
+      <div class="mini" style="margin-top:8px">👆 Toca la carta para ver la pregunta</div>
+    </div>
+    <div class="cara frente">
+      <div class="cabecera" style="background:linear-gradient(90deg,${p.color},${p.color2})">${esc(p.categoria.toUpperCase())}</div>
+      <div class="pregunta">${esc(p.texto || '')}</div>
+    </div>
+  </div></div>
+  ${p.volteada && !yaRespondi ? `<div class="cristal">
+      <label for="respuesta">Tu respuesta (corta, lo primero que se te ocurra)</label>
+      <input type="text" id="respuesta" maxlength="60" placeholder="Escribe aquí…" value="${esc(respuestaBorrador)}" autocomplete="off">
+      <button class="btn verde" id="responder">✅ Responder</button>
+    </div>` : ''}
+  ${yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
+  <div class="cristal">${listaJugadores(false)}</div>
+  ${estado.soyAnfitrion ? '<button class="btn secundario" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
+  const dorso = document.getElementById('dorso');
+  if (dorso && !p.volteada) dorso.onclick = () => accion('voltear').catch(() => {});
+  const input = document.getElementById('respuesta');
+  if (input) {
+    input.oninput = () => { respuestaBorrador = input.value; };
+    input.onkeydown = (e) => { if (e.key === 'Enter') document.getElementById('responder').click(); };
+    setTimeout(() => input.focus(), 350);
+  }
+  const responder = document.getElementById('responder');
+  if (responder) responder.onclick = () => accion('responder', { texto: input.value }).catch((e) => { errorMsg = e.message; pintar(); });
+  const forzar = document.getElementById('forzar');
+  if (forzar) forzar.onclick = () => accion('forzar-revelar').catch(() => {});
+  pintarReloj();
+}
+
+function pintarReloj() {
+  const zona = document.getElementById('zonaReloj');
+  if (!zona || !estado.pregunta?.deadline) return;
+  const total = estado.ajustes.tiempo * 1000;
+  const tick = () => {
+    const queda = Math.max(0, estado.pregunta.deadline - (Date.now() + desfaseReloj));
+    const seg = Math.ceil(queda / 1000);
+    const frac = total ? queda / total : 0;
+    const circ = 2 * Math.PI * 26;
+    zona.innerHTML = `<div class="reloj ${seg <= 5 ? 'urgente' : ''}">
+      <svg width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/>
+      <circle class="anillo" cx="32" cy="32" r="26" fill="none" stroke="${seg <= 5 ? '#f43f5e' : seg <= 10 ? '#f59e0b' : '#22c55e'}" stroke-width="7"
+        stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - frac)}" transform="rotate(-90 32 32)"/></svg>
+      <span class="numero">${seg}</span></div>`;
+    if (queda <= 0) { clearInterval(temporizador); sondear(); }
+  };
+  tick();
+  temporizador = setInterval(tick, 200);
+}
+
+function pintarRevelacion() {
+  const r = estado.resultado;
+  app.innerHTML = `${cabecera(false)}
+  <div class="cristal">
+    <div class="mini centro">Ronda ${estado.ronda} · ${esc(estado.pregunta.categoria)}</div>
+    <p class="centro" style="font-size:23px;font-weight:800;margin:8px 0">${esc(estado.pregunta.texto)}</p>
+    ${r.aviso ? `<div class="aviso">${esc(r.aviso)}</div>` : ''}
+    ${r.grupos.map((g) => `<div class="grupo ${g.suma ? 'raro' : ''}">
+      <span class="respuesta">«${esc(g.texto)}»</span>${g.suma ? '<span class="sello">+1 punto de tonto</span>' : ''}
+      <div class="mini">${g.jugadores.map((id) => esc(nombreDe(id))).join(', ')}</div></div>`).join('')}
+    ${r.vacios.length ? `<div class="grupo raro"><span class="respuesta">(sin respuesta)</span><span class="sello">+1 punto de tonto</span>
+      <div class="mini">${r.vacios.map((id) => esc(nombreDe(id))).join(', ')}</div></div>` : ''}
+  </div>
+  <div class="cristal"><h2 style="margin:0 0 8px">Marcador</h2>${listaJugadores(true)}
+  <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
+  ${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
+    : '<p class="centro" style="font-weight:700;font-size:18px">Esperando la siguiente carta…</p>'}
+  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div>`;
+  enlazarComunes();
+  const sig = document.getElementById('siguiente');
+  if (sig) sig.onclick = () => accion('siguiente').catch((e) => { errorMsg = e.message; pintar(); });
+}
+
+function pintarFinal() {
+  const nombres = estado.ganadores.map(nombreDe);
+  app.innerHTML = `${cabecera(false)}
+  <div class="cristal centro">
+    <div style="font-size:64px">👑</div>
+    <div class="mini">Y el tonto del bote es…</div>
+    <div class="final-nombre">${nombres.map(esc).join(' y ')}</div>
+    <svg viewBox="-60 -95 120 150" style="width:130px">${bote(0, 20, 1)}</svg>
+  </div>
+  <div class="cristal"><h2 style="margin:0 0 8px">Marcador final</h2>${listaJugadores(true)}</div>
+  ${estado.soyAnfitrion ? '<button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button>'
+    : '<p class="centro" style="font-weight:700;font-size:18px">Esperando a ver si hay revancha…</p>'}
+  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div>`;
+  enlazarComunes();
+  confeti();
+  const rev = document.getElementById('revancha');
+  if (rev) rev.onclick = () => accion('revancha').catch(() => {});
+  const cerrarSala = document.getElementById('cerrarSala');
+  if (cerrarSala) cerrarSala.onclick = async () => { if (confirm('¿Cerrar la sala para todos?')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
+}
+
+function enlazarComunes() {
+  const rueda = document.getElementById('btnRueda');
+  if (rueda) rueda.onclick = () => {
+    ajustesLocal = { categorias: estado.ajustes.categorias, tiempo: estado.ajustes.tiempo };
+    abrirAjustes(false);
+  };
+  const salir = document.getElementById('salir');
+  if (salir) salir.onclick = async () => { await accion('salir').catch(() => {}); borrarSesion(); errorMsg = ''; pintar(); };
+  app.querySelectorAll('[data-expulsar]').forEach((b) => b.onclick = () => {
+    if (confirm(`¿Expulsar a ${nombreDe(b.dataset.expulsar)}?`)) accion('expulsar', { objetivoId: b.dataset.expulsar }).catch(() => {});
+  });
+}
+
+function confeti() {
+  const colores = ['#f59e0b', '#ec4899', '#22c55e', '#3b82f6', '#a855f7', '#facc15'];
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('span');
+    s.className = 'confeti';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.width = s.style.height = (6 + Math.random() * 8) + 'px';
+    s.style.background = colores[i % colores.length];
+    s.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    s.style.animationDuration = (2.4 + Math.random() * 2.4) + 's';
+    s.style.animationDelay = (Math.random() * 0.9) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 6500);
+  }
+}
+
+/* Arranque: si había sesión, vuelve a la sala */
+if (sesion) { sondear().then(() => { if (!estado) pintar(); }); pintarPortada(); }
+else pintarPortada();
+</script>
+</body>
+</html>
