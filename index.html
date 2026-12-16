@@ -222,6 +222,21 @@ body.con-walkie main{padding-bottom:8px}
 z-index:90;width:min(460px,calc(100vw - 32px));text-align:center;background:#14532d;color:#fff;
 border:2px solid #86efac;border-radius:18px;padding:14px 16px;font-size:18px;font-weight:800;line-height:1.35;
 box-shadow:0 18px 44px rgba(0,0,0,.55)}
+/* Ajustes de la partida: cabe entero en pantalla, «Cerrar» sin cortarse
+   y la lista de categorías con hueco garantizado (se desplaza por dentro) */
+.popup.ajustes{height:min(calc(var(--alto) - env(safe-area-inset-top)),860px);
+max-height:calc(var(--alto) - env(safe-area-inset-top));
+padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+.popup.ajustes>*{flex:none}
+.popup.ajustes h2{font-size:clamp(21px,6vw,26px);line-height:1.15;white-space:nowrap;margin:0 0 4px}
+.popup.ajustes .mini{font-size:13px;line-height:1.35;margin:4px 0}
+.popup.ajustes label{font-size:16px;margin:9px 0 4px}
+.popup.ajustes select{padding:10px 12px;font-size:18px}
+.popup.ajustes #opCats{flex:1 1 auto;min-height:62px}
+.popup.ajustes .cat{padding:8px 10px;margin:5px 0;font-size:17px;gap:10px}
+.popup.ajustes .cat .mini-carta{width:40px;height:52px}
+.botones-ajustes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.botones-ajustes .btn{margin:0;padding:13px 6px;font-size:19px;min-height:52px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -473,7 +488,7 @@ function abrirAjustes(alCrear) {
   const sel = new Set(ajustesLocal.categorias || (estado ? estado.ajustes.categorias : cats.map((c) => c.id)));
   ajustesLocal.categorias = [...sel];
   if (estado && ajustesLocal.walkie == null) ajustesLocal.walkie = estado.ajustes.walkie !== false;
-  popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup" role="dialog" aria-label="Ajustes de la partida">
+  popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup ajustes" role="dialog" aria-label="Ajustes de la partida">
     <h2>⚙️ Ajustes de la partida</h2>
     ${alCrear && sesion ? `<p class="mini">Tu sala es <strong>${esc(sesion.codigo)}</strong>. Diles el código a los demás para que se unan.</p>` : ''}
     <label for="opTiempo">Tiempo para responder</label>
@@ -486,13 +501,14 @@ function abrirAjustes(alCrear) {
         <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
         ${esc(c.nombre)}<span class="interruptor"><i></i></span>
       </button>`).join('')}</div>
-    <label>Walkie en la sala 🎙️</label>
     <button class="cat ${ajustesLocal.walkie ? 'activa' : ''}" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">
       🎙️ Walkie en la sala<span class="interruptor"><i></i></span>
     </button>
     <p class="mini">Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.</p>
-    <button class="btn verde" id="guardarAjustes">Guardar</button>
-    <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
+    <div class="botones-ajustes">
+      <button class="btn verde" id="guardarAjustes">Guardar</button>
+      <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
+    </div>
   </div></div>`;
   document.getElementById('opWalkie').onclick = (e) => {
     ajustesLocal.walkie = !ajustesLocal.walkie;
