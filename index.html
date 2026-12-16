@@ -25,7 +25,7 @@ background:linear-gradient(90deg,#fde68a,#f9a8d4,#93c5fd);-webkit-background-cli
 .cristal{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:24px;
 padding:20px;backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:16px}
 button{font:inherit;cursor:pointer;border:0}
-.btn{display:block;width:100%;padding:18px;border-radius:18px;font-size:22px;font-weight:800;color:#fff;
+.btn{display:block;width:100%;min-height:46px;padding:11px 14px;border-radius:16px;font-size:20px;line-height:1.2;font-weight:800;color:#fff;white-space:normal;
 background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 10px 24px rgba(236,72,153,.45);margin:10px 0;transition:transform .12s}
 .btn:active{transform:scale(.97)}
 .btn.secundario{background:rgba(255,255,255,.16);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
@@ -84,7 +84,7 @@ box-shadow:0 24px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
 select{width:100%;padding:16px;border-radius:16px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:20px;font-weight:800;outline:none}
 select:focus{border-color:#fbbf24}
 select option{color:#1e1b4b}
-.opcion{padding:16px 8px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:800;border:2px solid transparent}
+.opcion{min-height:46px;padding:13px 8px;border-radius:15px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1.2;font-weight:800;border:2px solid transparent}
 .opcion.elegida{border-color:#fbbf24;background:rgba(251,191,36,.25)}
 .confeti{position:fixed;top:-10px;z-index:60;pointer-events:none;animation:cae linear forwards}
 @keyframes cae{to{transform:translateY(110dvh) rotate(720deg)}}
@@ -103,7 +103,7 @@ body.portada .cristal{flex:none}
 .codigo{font-size:clamp(34px,calc(var(--alto)*.06),52px)}
 .jugador{padding:7px 10px;margin:6px 0;font-size:18px}
 .avatar{width:38px;height:38px}
-.btn{padding:14px;margin:7px 0}
+.btn{padding:11px 14px;margin:6px 0}
 input[type=text]{padding:13px}
 .carta-zona{flex:0 1 auto;min-height:0;width:min(340px,86vw,calc(var(--alto)*.38));margin:4px auto}
 .reloj{margin:4px 0}.reloj svg{width:52px;height:52px}.reloj .numero{font-size:38px}
@@ -119,7 +119,7 @@ input[type=text]{padding:13px}
  .cristal{padding:12px 14px}
  label{margin:7px 0 3px}
  body.portada input[type=text]{padding:10px;font-size:19px}
- body.portada .btn{padding:11px;font-size:20px;margin:6px 0}
+ body.portada .btn{padding:10px 14px;font-size:19px;margin:5px 0}
  .final-nombre{font-size:38px}
 }
 @media (max-height:600px){
@@ -134,7 +134,7 @@ body:not(.portada) .cabecera-juego .sub{display:none}
 .cristal{padding:16px;margin-bottom:12px}
 .zona-lista{overflow:hidden}
 .zona-lista h2{font-size:21px}
-.acciones .btn{margin:6px 0}
+.acciones .btn{margin:5px 0}
 .acciones .enlace{padding:4px 8px}
 .espera{text-align:center;font-size:16px;font-weight:700;margin:2px 0 6px;opacity:.92}
 .grupo{padding:10px 13px;margin:8px 0}
@@ -143,7 +143,7 @@ body:not(.portada) .cabecera-juego .sub{display:none}
 @media (max-height:760px){
  .cristal{padding:12px 14px;margin-bottom:9px}
  .codigo{font-size:min(9.5vw,38px)}
- .btn{padding:12px;font-size:20px}
+ .btn{padding:10px 14px;font-size:19px}
  .jugador{padding:6px 9px;font-size:17px}
  .avatar{width:34px;height:34px}
 }
@@ -173,7 +173,7 @@ box-shadow:0 30px 70px rgba(0,0,0,.6);animation:confirmEntra .22s ease-out}
 .confirm-titulo{font-size:21px;font-weight:900;letter-spacing:.04em;margin:2px 0 0}
 .confirm-texto{font-size:29px;font-weight:900;line-height:1.25;margin:6px 0 22px}
 .confirm-botones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.confirm-botones .btn{margin:0;padding:17px 8px;font-size:20px;min-height:64px}
+.confirm-botones .btn{margin:0;padding:13px 8px;font-size:19px;min-height:54px}
 /* Walkie integrado en la pantalla, en la sala y durante la partida:
    ocupa su hueco abajo y el contenido se encoge, no tapa nada.
    En el DOM va fuera de #app para que los repintados no corten la pulsación. */
@@ -182,10 +182,10 @@ margin:0 auto calc(8px + env(safe-area-inset-bottom));display:grid;grid-template
 background:rgba(20,12,50,.82);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:8px;
 backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.5)}
 #walkie[hidden]{display:none}
-#btnWalkie{flex:1 1 auto;border-radius:14px;padding:12px 8px;font-size:18px;font-weight:900;color:#fff;
+#btnWalkie{flex:1 1 auto;border-radius:14px;padding:9px 8px;font-size:16px;font-weight:900;color:#fff;
 background:linear-gradient(135deg,#0d9488,#2563eb);touch-action:none;user-select:none;-webkit-user-select:none}
 #btnWalkie.hablando{background:linear-gradient(135deg,#e11d48,#f59e0b);animation:pulso .6s ease-in-out infinite alternate}
-#btnManosLibres{flex:none;border-radius:14px;padding:12px 10px;font-size:14px;font-weight:800;color:#fff;
+#btnManosLibres{flex:none;border-radius:14px;padding:9px 10px;font-size:13px;font-weight:800;color:#fff;
 background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);max-width:118px;line-height:1.2}
 #btnManosLibres[aria-pressed="true"]{background:#f59e0b;color:#1e293b;border-color:#fde68a}
 #walkieEstado{grid-column:1/-1;min-height:20px;text-align:center;line-height:1.3;
@@ -205,19 +205,19 @@ main{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 .acciones{flex:none}
 .espera{font-size:15px;line-height:1.3;margin:0 0 6px}
 .botones-sala{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
-.botones-sala .btn{margin:0;padding:13px 6px;font-size:18px;line-height:1.2;min-height:52px}
+.botones-sala .btn{margin:0;padding:10px 6px;font-size:17px;line-height:1.2;min-height:46px}
 .acciones .enlace{font-size:15px;padding:6px 8px 2px}
-#btnWalkie{padding:10px 8px;font-size:17px;line-height:1.2;min-height:52px}
-#btnManosLibres{padding:10px 8px;font-size:13.5px;min-height:52px}
+#btnWalkie{padding:9px 8px;font-size:16px;line-height:1.2;min-height:46px}
+#btnManosLibres{padding:9px 8px;font-size:13px;min-height:46px}
 body.con-walkie main{padding-bottom:8px}
 @media (max-height:700px){
  .cristal.sala-codigo{padding:10px 12px}
  .pastilla{font-size:12px;padding:2px 8px}
  .zona-lista{min-height:92px;padding:10px 12px}
- .botones-sala .btn{min-height:48px;padding:11px 5px;font-size:17px}
+ .botones-sala .btn{min-height:46px;padding:9px 5px;font-size:16.5px}
 }
 /* Compartir la app: botón claro en portada y aviso si se copia el enlace */
-.btn.compartir{padding:12px;font-size:19px;margin:8px 0 2px}
+.btn.compartir{padding:10px 14px;font-size:18px;margin:7px 0 2px}
 .aviso-compartir{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
 z-index:90;width:min(460px,calc(100vw - 32px));text-align:center;background:#14532d;color:#fff;
 border:2px solid #86efac;border-radius:18px;padding:14px 16px;font-size:18px;font-weight:800;line-height:1.35;
@@ -236,7 +236,7 @@ padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .popup.ajustes .cat{padding:8px 10px;margin:5px 0;font-size:17px;gap:10px}
 .popup.ajustes .cat .mini-carta{width:40px;height:52px}
 .botones-ajustes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.botones-ajustes .btn{margin:0;padding:13px 6px;font-size:19px;min-height:52px}
+.botones-ajustes .btn{margin:0;padding:10px 6px;font-size:18px;min-height:46px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
