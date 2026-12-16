@@ -14,7 +14,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;height:var(--alto);max-height:var(--alto);
 background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);overflow:hidden;position:fixed;inset:0;width:100%;
 display:flex;flex-direction:column}
-.lista-scroll,#opCats{touch-action:pan-y}
+.lista-scroll,#opCats,.rodillo-vista{touch-action:pan-y}
+.rodillo-pastillas-vista{touch-action:pan-x}
 .fondo{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .fondo i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:flota 14s ease-in-out infinite alternate}
 @keyframes flota{from{transform:translateY(-20px) scale(1)}to{transform:translateY(30px) scale(1.15)}}
@@ -182,27 +183,28 @@ box-shadow:0 30px 70px rgba(0,0,0,.6);animation:confirmEntra .22s ease-out}
 /* Walkie integrado en la pantalla, en la sala y durante la partida:
    ocupa su hueco abajo y el contenido se encoge, no tapa nada.
    En el DOM va fuera de #app para que los repintados no corten la pulsación. */
-#walkie{position:relative;z-index:2;flex:none;width:min(520px,calc(100vw - 16px));
+#walkie{position:relative;z-index:2;flex:none;width:min(492px,calc(100vw - 28px));
 margin:0 auto calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:6px 8px;
-background:rgba(20,12,50,.82);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:8px;
+background:rgba(20,12,50,.82);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:6px;
 backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.5)}
 #walkie[hidden]{display:none}
-#btnWalkie{flex:1 1 auto;border-radius:14px;padding:9px 8px;font-size:16px;font-weight:900;color:#fff;
+#btnWalkie{flex:1 1 auto;border-radius:12px;padding:7px 8px;font-size:15px;font-weight:900;color:#fff;
 background:linear-gradient(135deg,#0d9488,#2563eb);touch-action:none;user-select:none;-webkit-user-select:none}
 #btnWalkie.hablando{background:linear-gradient(135deg,#e11d48,#f59e0b);animation:pulso .6s ease-in-out infinite alternate}
-#btnManosLibres{flex:none;border-radius:14px;padding:9px 10px;font-size:13px;font-weight:800;color:#fff;
+#btnManosLibres{flex:none;border-radius:12px;padding:7px 9px;font-size:12.5px;font-weight:800;color:#fff;
 background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);max-width:118px;line-height:1.2}
 #btnManosLibres[aria-pressed="true"]{background:#f59e0b;color:#1e293b;border-color:#fde68a}
-#walkieEstado{grid-column:1/-1;min-height:20px;text-align:center;line-height:1.3;
+#walkieEstado{grid-column:1/-1;text-align:center;line-height:1.3;
 font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.8);pointer-events:none}
 #walkieEstado .micro-abierto{color:#fda4af}
+#walkieEstado:empty{display:none}
 /* Sala en móvil de una pantalla: nada tapado por el walkie */
 main{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 .cristal.sala-codigo{flex:none;padding:12px 14px;margin-bottom:8px}
 .cristal.sala-codigo .mini{font-size:13px;line-height:1.25}
 .pastillas{gap:5px}
 .pastilla{padding:3px 9px;font-size:12.5px;line-height:1.3}
-.zona-lista{min-height:104px;margin-bottom:8px;padding:12px 14px}
+.zona-lista{flex:1 1 auto;min-height:104px;margin-bottom:8px;padding:12px 14px}
 .zona-lista h2{font-size:19px;line-height:1.2}
 .jugador{padding:6px 9px;margin:5px 0;font-size:16.5px}
 .avatar{width:34px;height:34px;font-size:17px}
@@ -210,16 +212,16 @@ main{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 .acciones{flex:none}
 .espera{font-size:15px;line-height:1.3;margin:0 0 6px}
 .botones-sala{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
-.botones-sala .btn{margin:0;padding:10px 6px;font-size:17px;line-height:1.2;min-height:46px}
+.botones-sala .btn{margin:0;padding:8px 5px;font-size:min(4.3vw,16px);line-height:1.2;min-height:42px;white-space:nowrap}
 .acciones .enlace{font-size:15px;padding:6px 8px 2px}
-#btnWalkie{padding:9px 8px;font-size:16px;line-height:1.2;min-height:46px}
-#btnManosLibres{padding:9px 8px;font-size:13px;min-height:46px}
+#btnWalkie{padding:7px 8px;font-size:15px;line-height:1.2;min-height:40px}
+#btnManosLibres{padding:7px 8px;font-size:12.5px;min-height:40px}
 body.con-walkie main{padding-bottom:8px}
 @media (max-height:700px){
  .cristal.sala-codigo{padding:10px 12px}
  .pastilla{font-size:12px;padding:2px 8px}
  .zona-lista{min-height:92px;padding:10px 12px}
- .botones-sala .btn{min-height:46px;padding:9px 5px;font-size:16.5px}
+ .botones-sala .btn{min-height:42px;padding:7px 4px;font-size:min(4.1vw,15.5px)}
 }
 /* Compartir la app: botón claro en portada y aviso si se copia el enlace */
 .btn.compartir{padding:10px 14px;font-size:18px;margin:7px 0 2px}
@@ -255,13 +257,13 @@ padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .info-texto{font-size:19px;font-weight:700;line-height:1.45;margin:10px 0 20px;text-align:left}
 .confirm-botones.uno{grid-template-columns:1fr}
 /* Jugadores (Pedro): nombre y puntos enteros en una línea, sin partirse */
-.jugador{gap:8px;font-size:clamp(15px,4.2vw,16.5px)}
-.jugador .avatar{width:32px;height:32px;flex:none}
+.jugador{gap:2vw;padding:7px 2.5vw;font-size:min(4.2vw,16.5px)}
+.jugador .avatar{width:min(8vw,32px);height:min(8vw,32px);flex:none;font-size:min(4vw,16px)}
 .nombre-jugador{flex:1 1 auto;min-width:0}
-.nombre-linea{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.puntos{flex:none;white-space:nowrap;font-size:clamp(12px,3.4vw,13.5px);line-height:1.25}
+.nombre-linea{display:block;white-space:nowrap}
+.puntos{flex:none;white-space:nowrap;font-size:min(3.4vw,13.5px);line-height:1.25}
 .puntos .barra{display:block;width:100%;margin-top:3px}
-.expulsar{flex:none;margin-left:0;padding:5px 8px;font-size:13px;white-space:nowrap}
+.expulsar{flex:none;margin-left:0;padding:5px 2vw;font-size:min(3.3vw,13px);white-space:nowrap}
 /* Portada (Pedro): el bote grande a la derecha del título y el subtítulo,
    sin tapar texto; el resto de pantallas conserva la cabecera pequeña */
 body.portada .cabecera-juego{flex-wrap:wrap;align-items:center;gap:4px 8px;padding-right:0;margin-bottom:4px}
@@ -275,6 +277,35 @@ body.portada .cabecera-juego .error{order:3}
  body.portada .cabecera-juego .sub{font-size:13.5px}
  body.portada .cabecera-juego .logo-bote{width:clamp(80px,24vw,108px)}
 }
+/* Rodillo de jugadores (Pedro): como las pastillas de Corazón Fuerte.
+   Fila central grande y nítida; las vecinas encogidas, giradas y
+   difuminadas arriba y abajo; al soltar, se ajusta al centro.
+   Fila de 44 px, como la rueda de Corazón. */
+.rodillo-jugadores{position:relative;flex:1 1 auto;min-height:64px;overflow:hidden;border-radius:14px}
+.rodillo-vista{position:relative;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+-webkit-mask-image:linear-gradient(to bottom,transparent,#000 44px,#000 calc(100% - 44px),transparent);
+mask-image:linear-gradient(to bottom,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+.rodillo-vista::-webkit-scrollbar{display:none}
+.rodillo-espacio{height:44px;flex:none}
+.rodillo-fila{height:44px;scroll-snap-align:center;display:flex;align-items:stretch;padding:3px 0;will-change:transform,opacity}
+.rodillo-fila .jugador{flex:1 1 auto;min-width:0;margin:0;padding:4px 2.5vw}
+.rodillo-fila .avatar{width:min(7.5vw,28px);height:min(7.5vw,28px);font-size:min(3.8vw,15px)}
+.nombre-linea{line-height:1.15}
+.nombre-jugador .mini{font-size:12px;line-height:1.15;white-space:nowrap}
+.rodillo-fila .puntos .barra{height:6px}
+.rodillo-pista{position:absolute;right:6px;bottom:1px;z-index:2;font-size:12px;font-weight:800;opacity:.8;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* Rodillo de pastillas de la sala (Pedro): tiempo, walkie y categorías
+   elegidas en una sola fila que se desliza de lado, para ocupar menos.
+   La central grande y nítida; las vecinas encogidas y difuminadas. */
+.rodillo-pastillas{position:relative;height:34px;overflow:hidden;margin-top:2px}
+.rodillo-pastillas-vista{position:relative;height:100%;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;
+scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 2px;
+-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);
+mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.rodillo-pastillas-vista::-webkit-scrollbar{display:none}
+.rodillo-pastillas-espacio{flex:0 0 calc(50% - 40px)}
+.rodillo-pastillas .pastilla{flex:none;scroll-snap-align:center;white-space:nowrap;will-change:transform,opacity;cursor:pointer}
+.rodillo-pista-lado{position:absolute;right:1px;top:50%;transform:translateY(-50%);z-index:2;font-size:18px;font-weight:900;opacity:.85;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -303,7 +334,7 @@ addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
 if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);}
 /* Candado duro: nada de arrastrar la página; solo se desplazan las listas internas */
 document.addEventListener('touchmove',e=>{
-  if(e.target.closest('.lista-scroll,#opCats'))return;
+  if(e.target.closest('.lista-scroll,#opCats,.rodillo-vista,.rodillo-pastillas-vista'))return;
   e.preventDefault();
 },{passive:false});
 /* ============================================================
@@ -542,6 +573,17 @@ function infoJuego(texto) {
 
 /* ---------- Ajustes (rueda dentada) ---------- */
 /* «Picantes» siempre la última, se muestre donde se muestre */
+/* Explicación de cada categoría: la ℹ️ de Ajustes y al tocar su pastilla en la sala */
+const INFO_CATS = {
+  cultura: 'Preguntas de cultura general de bar: lo primero que le viene a la cabeza a todo el mundo. Por ejemplo: «¿Qué animal es el rey de la selva?»',
+  cuadrilla: 'Preguntas sobre los de la mesa: quién llegaría tarde a su propio cumpleaños, quién canta peor en el karaoke… Se responde con el nombre de alguien del grupo.',
+  gente: 'Refranes y costumbres de todo el mundo: terminar el refrán y adivinar lo que hace casi todo el mundo.',
+  familia: 'Comidas familiares, la abuela, la Navidad y los clásicos de cada casa.',
+  comida: 'Bares, tapas, la tortilla con o sin cebolla y lo que más se pide y se come.',
+  cine: 'Películas, series y tele: palomitas, maratones de series y quién se duerme en el cine.',
+  deportes: 'Fútbol de bar, el gimnasio de enero y quién duraría menos corriendo detrás de un autobús.',
+  picantes: 'Citas, ligues y noches de fiesta, con un punto atrevido. Viene apagada: actívala solo si el grupo quiere.',
+};
 const picantesAlFinal = (cats) => [...cats].sort((a, b) => (a.id === 'picantes') - (b.id === 'picantes'));
 function abrirAjustes(alCrear) {
   const cats = picantesAlFinal(estado ? estado.categorias : []);
@@ -586,16 +628,6 @@ function abrirAjustes(alCrear) {
   document.getElementById('opTiempo').onchange = (e) => {
     ajustesLocal.tiempo = Number(e.target.value);
   };
-  const INFO_CATS = {
-    cultura: 'Preguntas de cultura general de bar: lo primero que le viene a la cabeza a todo el mundo. Por ejemplo: «¿Qué animal es el rey de la selva?»',
-    cuadrilla: 'Preguntas sobre los de la mesa: quién llegaría tarde a su propio cumpleaños, quién canta peor en el karaoke… Se responde con el nombre de alguien del grupo.',
-    gente: 'Refranes y costumbres de todo el mundo: terminar el refrán y adivinar lo que hace casi todo el mundo.',
-    familia: 'Comidas familiares, la abuela, la Navidad y los clásicos de cada casa.',
-    comida: 'Bares, tapas, la tortilla con o sin cebolla y lo que más se pide y se come.',
-    cine: 'Películas, series y tele: palomitas, maratones de series y quién se duerme en el cine.',
-    deportes: 'Fútbol de bar, el gimnasio de enero y quién duraría menos corriendo detrás de un autobús.',
-    picantes: 'Citas, ligues y noches de fiesta, con un punto atrevido. Viene apagada: actívala solo si el grupo quiere.',
-  };
   popup.querySelectorAll('[data-info-cat]').forEach((b) => b.onclick = () => {
     const c = cats.find((x) => x.id === b.dataset.infoCat);
     infoJuego(`«${c.nombre}»: ${INFO_CATS[c.id] || ''}`);
@@ -628,14 +660,152 @@ function cabecera(conRueda) {
   ${errorMsg ? `<div class="error">${esc(errorMsg)}</div>` : ''}</div>`;
 }
 function listaJugadores(conPuntos) {
-  return estado.jugadores.map((j) => `<div class="jugador">
+  const filas = estado.jugadores.map((j) => `<div class="rodillo-fila" data-jugador="${j.id}"><div class="jugador">
     <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
     <span class="nombre-jugador"><span class="nombre-linea">${esc(j.nombre)}${j.esAnfitrion ? ' 👑' : ''}${j.id === estado.miId ? ' (tú)' : ''}</span>
     ${estado.fase === 'pregunta' ? `<div class="mini">${j.haRespondido ? '✅ Ya ha respondido' : '✍️ Pensando…'}</div>` : ''}</span>
     ${conPuntos ? `<span class="puntos"><strong>${j.puntos}</strong> ${j.puntos === 1 ? 'punto' : 'puntos'} de tonto
       <span class="barra"><i style="width:${Math.min(100, j.puntos * 10)}%;background:${j.color}"></i></span></span>` : ''}
     ${estado.soyAnfitrion && j.id !== estado.miId && estado.fase === 'sala' ? `<button class="expulsar" data-expulsar="${j.id}">Expulsar</button>` : ''}
-  </div>`).join('');
+  </div></div>`).join('');
+  return `<div class="rodillo-jugadores"><div class="rodillo-vista" role="list" aria-label="Jugadores: desliza para verlos en rodillo"><div class="rodillo-espacio"></div>${filas}<div class="rodillo-espacio"></div></div>${estado.jugadores.length > 3 ? '<div class="rodillo-pista">↕ desliza</div>' : ''}</div>`;
+}
+
+/* Rodillo de jugadores: mismo patrón que la rueda de pastillas de
+   Corazón Fuerte (efecto por distancia al centro, ajuste al soltar
+   y tocar una fila la centra). La posición se recuerda entre repintados. */
+let rodilloJugadorIdx = 0;
+let rodilloPastillaIdx = 0;
+const RODILLO_FILA = 44;
+const rodilloSinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rodilloEfectoJugadores(vista) {
+  if (rodilloSinMovimiento()) return;
+  const centro = vista.scrollTop + vista.clientHeight / 2;
+  vista.querySelectorAll('.rodillo-fila').forEach((fila) => {
+    const c = fila.offsetTop + RODILLO_FILA / 2;
+    const off = (c - centro) / RODILLO_FILA;
+    const a = Math.abs(off);
+    const escala = 1 - Math.min(0.42, a * 0.2);
+    const op = 1 - Math.min(0.72, a * 0.32);
+    const giro = Math.max(-22, Math.min(22, -off * 16));
+    fila.style.transform = `perspective(500px) rotateX(${giro}deg) scale(${escala.toFixed(3)})`;
+    fila.style.opacity = op.toFixed(2);
+  });
+}
+function enlazarRodilloJugadores() {
+  document.querySelectorAll('.rodillo-vista').forEach((vista) => {
+    const filas = vista.querySelectorAll('.rodillo-fila');
+    if (!filas.length) return;
+    const ajustarEspacios = () => {
+      const e = Math.max(0, (vista.clientHeight - RODILLO_FILA) / 2) + 'px';
+      vista.querySelectorAll('.rodillo-espacio').forEach((sp) => { sp.style.height = e; });
+    };
+    ajustarEspacios();
+    rodilloJugadorIdx = Math.max(0, Math.min(filas.length - 1, rodilloJugadorIdx));
+    vista.scrollTop = rodilloJugadorIdx * RODILLO_FILA;
+    rodilloEfectoJugadores(vista);
+    let raf = null;
+    vista.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(() => { raf = null; rodilloEfectoJugadores(vista); });
+      clearTimeout(vista._rodilloT);
+      vista._rodilloT = setTimeout(() => {
+        const idx = Math.max(0, Math.min(filas.length - 1, Math.round(vista.scrollTop / RODILLO_FILA)));
+        rodilloJugadorIdx = idx;
+        if (Math.abs(vista.scrollTop - idx * RODILLO_FILA) > 1) vista.scrollTo({ top: idx * RODILLO_FILA, behavior: 'smooth' });
+      }, 120);
+    }, { passive: true });
+    vista.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const fila = e.target.closest('.rodillo-fila');
+      if (!fila) return;
+      const i = [...vista.querySelectorAll('.rodillo-fila')].indexOf(fila);
+      if (i >= 0) { rodilloJugadorIdx = i; vista.scrollTo({ top: i * RODILLO_FILA, behavior: 'smooth' }); }
+      const j = estado?.jugadores.find((x) => x.id === fila.dataset.jugador);
+      if (j) {
+        const quien = [j.esAnfitrion ? 'anfitrión de la sala' : 'jugador de la sala', j.id === estado.miId ? 'eres tú' : ''].filter(Boolean).join(', ');
+        const estadoRonda = estado.fase === 'pregunta' ? (j.haRespondido ? ' Ya ha respondido esta ronda.' : ' Todavía está pensando su respuesta.') : '';
+        infoJuego(`«${j.nombre}»: ${quien}. Lleva ${j.puntos} ${j.puntos === 1 ? 'punto' : 'puntos'} de tonto; el primero que llegue a 10 es El Tonto el Bote.${estadoRonda}`);
+      }
+    });
+    if (window.ResizeObserver) {
+      let alto = vista.clientHeight;
+      new ResizeObserver(() => {
+        if (Math.abs(vista.clientHeight - alto) < 2) return;
+        alto = vista.clientHeight;
+        ajustarEspacios();
+        vista.scrollTop = rodilloJugadorIdx * RODILLO_FILA;
+        rodilloEfectoJugadores(vista);
+      }).observe(vista);
+    }
+  });
+}
+/* Rodillo de pastillas de la sala: el mismo patrón, de lado. */
+function enlazarRodilloPastillas() {
+  const vista = document.querySelector('.rodillo-pastillas-vista');
+  if (!vista) return;
+  const pastillas = [...vista.querySelectorAll('.pastilla')];
+  if (!pastillas.length) return;
+  const centrar = (i, suave) => {
+    rodilloPastillaIdx = Math.max(0, Math.min(pastillas.length - 1, i));
+    const pa = pastillas[rodilloPastillaIdx];
+    vista.scrollTo({ left: pa.offsetLeft + pa.offsetWidth / 2 - vista.clientWidth / 2, behavior: suave ? 'smooth' : 'auto' });
+  };
+  const efecto = () => {
+    if (rodilloSinMovimiento()) return;
+    const centro = vista.scrollLeft + vista.clientWidth / 2;
+    pastillas.forEach((pa) => {
+      const d = (pa.offsetLeft + pa.offsetWidth / 2 - centro) / Math.max(90, pa.offsetWidth);
+      const a = Math.abs(d);
+      const escala = 1 - Math.min(0.22, a * 0.12);
+      const op = 1 - Math.min(0.62, a * 0.34);
+      const giro = Math.max(-24, Math.min(24, d * 14));
+      pa.style.transform = `perspective(500px) rotateY(${giro}deg) scale(${escala.toFixed(3)})`;
+      pa.style.opacity = op.toFixed(2);
+    });
+  };
+  centrar(rodilloPastillaIdx, false);
+  efecto();
+  let raf = null;
+  vista.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(() => { raf = null; efecto(); });
+    clearTimeout(vista._rodilloT);
+    vista._rodilloT = setTimeout(() => {
+      const centro = vista.scrollLeft + vista.clientWidth / 2;
+      let mejor = 0, dist = Infinity;
+      pastillas.forEach((pa, i) => {
+        const dd = Math.abs(pa.offsetLeft + pa.offsetWidth / 2 - centro);
+        if (dd < dist) { dist = dd; mejor = i; }
+      });
+      centrar(mejor, true);
+    }, 120);
+  }, { passive: true });
+  vista.addEventListener('click', (e) => {
+    const pa = e.target.closest('.pastilla');
+    if (!pa) return;
+    centrar(pastillas.indexOf(pa), true);
+    const id = pa.dataset.infoPastilla;
+    if (id === 'tiempo') {
+      infoJuego(estado.ajustes.tiempo === 0
+        ? 'Sin tiempo: cada jugador responde sin prisa y la ronda se revela cuando todos han respondido.'
+        : `Tiempo para responder: cada jugador tiene ${estado.ajustes.tiempo} segundos para escribir su respuesta.`);
+    } else if (id === 'walkie') {
+      infoJuego(estado.ajustes.walkie === false
+        ? 'Walkie apagado en esta sala: no aparece durante la partida. El anfitrión puede activarlo en Ajustes.'
+        : 'Walkie en la sala: mantén pulsado «Mantén para hablar» y los demás te oyen en directo, o toca «Manos libres». El permiso del micrófono se pide solo la primera vez que hablas.');
+    } else if (id && INFO_CATS[id]) {
+      const c = estado.categorias.find((x) => x.id === id);
+      infoJuego(`«${c ? c.nombre : id}»: ${INFO_CATS[id]}`);
+    }
+  });
+  if (window.ResizeObserver) {
+    let ancho = vista.clientWidth;
+    new ResizeObserver(() => {
+      if (Math.abs(vista.clientWidth - ancho) < 2) return;
+      ancho = vista.clientWidth;
+      centrar(rodilloPastillaIdx, false);
+      efecto();
+    }).observe(vista);
+  }
 }
 
 function pintar() {
@@ -650,6 +820,8 @@ function pintar() {
       && document.activeElement?.id === 'respuesta') return;
   clavePantalla = clave;
   ({ sala: pintarSala, pregunta: pintarPregunta, revelacion: pintarRevelacion, final: pintarFinal }[estado.fase] || pintarSala)();
+  enlazarRodilloJugadores();
+  enlazarRodilloPastillas();
 }
 
 function pintarPortada() {
@@ -699,10 +871,9 @@ function pintarSala() {
   <div class="cristal centro sala-codigo">
     <div class="mini">Código de la sala — díselo a los demás</div>
     <div class="codigo">${esc(estado.codigo)}</div>
-    <div class="pastillas"><span class="pastilla">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>
-    ${catsActivas.map((c) => `<span class="pastilla" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}</div>
+    <div class="rodillo-pastillas"><div class="rodillo-pastillas-vista" aria-label="Tiempo, walkie y categorías elegidas: desliza de lado"><div class="rodillo-pastillas-espacio"></div><span class="pastilla" data-info-pastilla="tiempo">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla" data-info-pastilla="walkie">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>${catsActivas.map((c) => `<span class="pastilla" data-info-pastilla="${c.id}" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}<div class="rodillo-pastillas-espacio"></div></div><div class="rodillo-pista-lado">›</div></div>
   </div>
-  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
+  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2>${listaJugadores(true)}</div>
   <div class="acciones">
   ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
   ${anfitrion
@@ -741,7 +912,7 @@ function pintarPregunta() {
       <button class="btn verde" id="responder">✅ Responder</button>
     </div>` : ''}
   ${yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
-  <div class="cristal zona-lista"><div class="lista-scroll">${listaJugadores(false)}</div></div>
+  <div class="cristal zona-lista">${listaJugadores(false)}</div>
   ${estado.soyAnfitrion ? '<button class="btn secundario" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
   const dorso = document.getElementById('dorso');
   if (dorso && !p.volteada) dorso.onclick = () => accion('voltear').catch(() => {});
@@ -791,7 +962,7 @@ function pintarRevelacion() {
     ${r.vacios.length ? `<div class="grupo raro"><span class="respuesta">(sin respuesta)</span><span class="sello">+1 punto de tonto</span>
       <div class="mini">${r.vacios.map((id) => esc(nombreDe(id))).join(', ')}</div></div>` : ''}</div>
   </div>
-  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador</h2><div class="lista-scroll">${listaJugadores(true)}</div>
+  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador</h2>${listaJugadores(true)}
   <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
   <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
     : '<p class="espera">Esperando la siguiente carta…</p>'}
@@ -810,7 +981,7 @@ function pintarFinal() {
     <div class="final-nombre">${nombres.map(esc).join(' y ')}</div>
     <svg viewBox="-68 -60 136 140" style="width:92px">${bote(0, 20, 1)}</svg>
   </div>
-  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
+  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2>${listaJugadores(true)}</div>
   <div class="acciones">${estado.soyAnfitrion ? '<div class="botones-sala"><button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
   </div>`;
