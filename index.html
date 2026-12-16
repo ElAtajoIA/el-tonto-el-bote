@@ -77,6 +77,9 @@ box-shadow:0 24px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
 .popup{background:linear-gradient(170deg,#312e81,#581c87);border-radius:28px 28px 0 0;padding:24px 20px 30px;width:100%;max-width:520px;max-height:92dvh;overflow:auto;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
 .popup h2{margin:0 0 6px;font-size:28px}
 .opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+select{width:100%;padding:16px;border-radius:16px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:20px;font-weight:800;outline:none}
+select:focus{border-color:#fbbf24}
+select option{color:#1e1b4b}
 .opcion{padding:16px 8px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:800;border:2px solid transparent}
 .opcion.elegida{border-color:#fbbf24;background:rgba(251,191,36,.25)}
 .confeti{position:fixed;top:-10px;z-index:60;pointer-events:none;animation:cae linear forwards}
@@ -217,10 +220,10 @@ function abrirAjustes(alCrear) {
   popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup" role="dialog" aria-label="Ajustes de la partida">
     <h2>⚙️ Ajustes de la partida</h2>
     ${alCrear && sesion ? `<p class="mini">Tu sala es <strong>${esc(sesion.codigo)}</strong>. Diles el código a los demás para que se unan.</p>` : ''}
-    <label>Tiempo para responder</label>
-    <div class="opciones" id="opTiempo">
-      ${[15, 30, 60, 0].map((t) => `<button class="opcion ${ajustesLocal.tiempo === t ? 'elegida' : ''}" data-tiempo="${t}">${t === 0 ? 'Sin tiempo' : t + ' segundos'}</button>`).join('')}
-    </div>
+    <label for="opTiempo">Tiempo para responder</label>
+    <select id="opTiempo">
+      ${[15, 30, 60, 0].map((t) => `<option value="${t}" ${ajustesLocal.tiempo === t ? 'selected' : ''}>${t === 0 ? 'Sin tiempo' : t + ' segundos'}</option>`).join('')}
+    </select>
     <label>Categorías que entran</label>
     <div id="opCats">${cats.map((c) => `
       <button class="cat ${sel.has(c.id) ? 'activa' : ''}" data-cat="${c.id}">
@@ -234,10 +237,9 @@ function abrirAjustes(alCrear) {
     <button class="btn verde" id="guardarAjustes">Guardar</button>
     <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
   </div></div>`;
-  popup.querySelectorAll('[data-tiempo]').forEach((b) => b.onclick = () => {
-    ajustesLocal.tiempo = Number(b.dataset.tiempo);
-    popup.querySelectorAll('[data-tiempo]').forEach((x) => x.classList.toggle('elegida', x === b));
-  });
+  document.getElementById('opTiempo').onchange = (e) => {
+    ajustesLocal.tiempo = Number(e.target.value);
+  };
   popup.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => {
     const id = b.dataset.cat;
     if (sel.has(id)) { if (sel.size === 1) return; sel.delete(id); } else sel.add(id);
