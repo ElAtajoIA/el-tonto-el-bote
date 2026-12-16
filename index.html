@@ -53,7 +53,11 @@ background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#f
 .interruptor i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
 .cat.activa .interruptor{background:#22c55e}
 .cat.activa .interruptor i{left:29px}
-.cat:not(.activa){opacity:.55}
+.cat:not(.activa) .cat-toggle,.cat:not(.activa) .cat-switch{opacity:.55}
+.cat-toggle{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font:inherit;font-weight:800;padding:0;text-align:left;cursor:pointer;flex:1 1 auto;min-width:0}
+.cat .btn-info{width:32px;height:32px;font-size:16px}
+.cat-switch{background:none;border:0;padding:6px 0;cursor:pointer;flex:none}
+.cat-switch .interruptor{margin-left:0}
 .carta-zona{perspective:1200px;margin:8px auto;max-width:340px}
 .carta{position:relative;width:100%;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1.2)}
 .carta.volteada{transform:rotateY(180deg)}
@@ -554,10 +558,13 @@ function abrirAjustes(alCrear) {
     </select>
     <label>Categorías que entran</label>
     <div id="opCats">${cats.map((c) => `
-      <button class="cat ${sel.has(c.id) ? 'activa' : ''}" data-cat="${c.id}">
-        <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
-        ${esc(c.nombre)}<span class="interruptor"><i></i></span>
-      </button>`).join('')}</div>
+      <div class="cat ${sel.has(c.id) ? 'activa' : ''}">
+        <button class="cat-toggle" data-cat="${c.id}" aria-pressed="${sel.has(c.id)}">
+          <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
+          ${esc(c.nombre)}
+        </button><button class="btn-info" data-info-cat="${c.id}" aria-label="Información sobre ${esc(c.nombre)}">ℹ️</button>
+        <button class="cat-switch" data-cat="${c.id}" aria-pressed="${sel.has(c.id)}" aria-label="Activar o apagar ${esc(c.nombre)}"><span class="interruptor"><i></i></span></button>
+      </div>`).join('')}</div>
     <div class="fila-walkie ${ajustesLocal.walkie ? 'activa' : ''}" id="filaWalkie">
       <button class="walkie-toggle" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">🎙️ Walkie en la sala</button><button class="btn-info" id="infoWalkie" aria-label="Información sobre el walkie">ℹ️</button>
       <button class="walkie-toggle" id="opWalkieSwitch" aria-pressed="${!!ajustesLocal.walkie}" aria-label="Activar o apagar el walkie"><span class="interruptor"><i></i></span></button>
@@ -579,11 +586,27 @@ function abrirAjustes(alCrear) {
   document.getElementById('opTiempo').onchange = (e) => {
     ajustesLocal.tiempo = Number(e.target.value);
   };
+  const INFO_CATS = {
+    cultura: 'Preguntas de cultura general de bar: lo primero que le viene a la cabeza a todo el mundo. Por ejemplo: «¿Qué animal es el rey de la selva?»',
+    cuadrilla: 'Preguntas sobre los de la mesa: quién llegaría tarde a su propio cumpleaños, quién canta peor en el karaoke… Se responde con el nombre de alguien del grupo.',
+    gente: 'Refranes y costumbres de todo el mundo: terminar el refrán y adivinar lo que hace casi todo el mundo.',
+    familia: 'Comidas familiares, la abuela, la Navidad y los clásicos de cada casa.',
+    comida: 'Bares, tapas, la tortilla con o sin cebolla y lo que más se pide y se come.',
+    cine: 'Películas, series y tele: palomitas, maratones de series y quién se duerme en el cine.',
+    deportes: 'Fútbol de bar, el gimnasio de enero y quién duraría menos corriendo detrás de un autobús.',
+    picantes: 'Citas, ligues y noches de fiesta, con un punto atrevido. Viene apagada: actívala solo si el grupo quiere.',
+  };
+  popup.querySelectorAll('[data-info-cat]').forEach((b) => b.onclick = () => {
+    const c = cats.find((x) => x.id === b.dataset.infoCat);
+    infoJuego(`«${c.nombre}»: ${INFO_CATS[c.id] || ''}`);
+  });
   popup.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => {
     const id = b.dataset.cat;
     if (sel.has(id)) { if (sel.size === 1) return; sel.delete(id); } else sel.add(id);
     ajustesLocal.categorias = [...sel];
-    b.classList.toggle('activa', sel.has(id));
+    const fila = b.closest('.cat');
+    fila.classList.toggle('activa', sel.has(id));
+    fila.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(sel.has(id))));
   });
   const cerrar = () => { popup.innerHTML = ''; };
   document.getElementById('cerrarAjustes').onclick = cerrar;
