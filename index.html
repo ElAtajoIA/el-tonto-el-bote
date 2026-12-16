@@ -237,6 +237,16 @@ padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .popup.ajustes .cat .mini-carta{width:40px;height:52px}
 .botones-ajustes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .botones-ajustes .btn{margin:0;padding:10px 6px;font-size:18px;min-height:46px}
+/* Walkie en Ajustes: la ℹ️ justo al lado de «sala», texto dentro del popup */
+.fila-walkie{display:flex;align-items:center;gap:6px;padding:8px 10px;margin:5px 0;border-radius:18px;background:rgba(255,255,255,.1);color:#fff;font-size:17px;font-weight:800}
+.walkie-toggle{background:none;border:0;color:#fff;font:inherit;font-weight:800;padding:6px 0;text-align:left;cursor:pointer}
+.fila-walkie:not(.activa) .walkie-toggle{opacity:.55}
+.btn-info{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#opWalkieSwitch{margin-left:auto}
+.fila-walkie.activa .interruptor{background:#22c55e}
+.fila-walkie.activa .interruptor i{left:29px}
+.info-texto{font-size:19px;font-weight:700;line-height:1.45;margin:10px 0 20px;text-align:left}
+.confirm-botones.uno{grid-template-columns:1fr}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -482,9 +492,31 @@ function confirmarJuego(mensaje, textoSi, textoNo) {
   });
 }
 
+/* Información con popup propio del juego y botón Entendido */
+function infoJuego(texto) {
+  const fondo = document.createElement('div');
+  fondo.className = 'confirm-fondo';
+  fondo.innerHTML = `<div class="confirm-caja" role="dialog" aria-modal="true" aria-label="Información">
+    <svg class="confirm-bote" viewBox="-68 -60 136 140" aria-hidden="true">${bote(0, 20, 1)}</svg>
+    <div class="confirm-titulo">EL TONTO EL BOTE</div>
+    <p class="info-texto">${esc(texto)}</p>
+    <div class="confirm-botones uno">
+      <button class="btn" id="infoEntendido">Entendido</button>
+    </div></div>`;
+  document.body.appendChild(fondo);
+  const cerrar = () => { document.removeEventListener('keydown', tecla); fondo.remove(); };
+  const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
+  document.addEventListener('keydown', tecla);
+  fondo.querySelector('#infoEntendido').onclick = cerrar;
+  fondo.onclick = (e) => { if (e.target === fondo) cerrar(); };
+  fondo.querySelector('#infoEntendido').focus();
+}
+
 /* ---------- Ajustes (rueda dentada) ---------- */
+/* «Picantes» siempre la última, se muestre donde se muestre */
+const picantesAlFinal = (cats) => [...cats].sort((a, b) => (a.id === 'picantes') - (b.id === 'picantes'));
 function abrirAjustes(alCrear) {
-  const cats = estado ? estado.categorias : [];
+  const cats = picantesAlFinal(estado ? estado.categorias : []);
   const sel = new Set(ajustesLocal.categorias || (estado ? estado.ajustes.categorias : cats.map((c) => c.id)));
   ajustesLocal.categorias = [...sel];
   if (estado && ajustesLocal.walkie == null) ajustesLocal.walkie = estado.ajustes.walkie !== false;
@@ -501,20 +533,24 @@ function abrirAjustes(alCrear) {
         <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
         ${esc(c.nombre)}<span class="interruptor"><i></i></span>
       </button>`).join('')}</div>
-    <button class="cat ${ajustesLocal.walkie ? 'activa' : ''}" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">
-      🎙️ Walkie en la sala<span class="interruptor"><i></i></span>
-    </button>
-    <p class="mini">Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.</p>
+    <div class="fila-walkie ${ajustesLocal.walkie ? 'activa' : ''}" id="filaWalkie">
+      <button class="walkie-toggle" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">🎙️ Walkie en la sala</button><button class="btn-info" id="infoWalkie" aria-label="Información sobre el walkie">ℹ️</button>
+      <button class="walkie-toggle" id="opWalkieSwitch" aria-pressed="${!!ajustesLocal.walkie}" aria-label="Activar o apagar el walkie"><span class="interruptor"><i></i></span></button>
+    </div>
     <div class="botones-ajustes">
       <button class="btn verde" id="guardarAjustes">Guardar</button>
       <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
     </div>
   </div></div>`;
-  document.getElementById('opWalkie').onclick = (e) => {
+  const alternarWalkie = () => {
     ajustesLocal.walkie = !ajustesLocal.walkie;
-    e.currentTarget.classList.toggle('activa', ajustesLocal.walkie);
-    e.currentTarget.setAttribute('aria-pressed', String(ajustesLocal.walkie));
+    document.getElementById('filaWalkie').classList.toggle('activa', ajustesLocal.walkie);
+    document.getElementById('opWalkie').setAttribute('aria-pressed', String(ajustesLocal.walkie));
+    document.getElementById('opWalkieSwitch').setAttribute('aria-pressed', String(ajustesLocal.walkie));
   };
+  document.getElementById('opWalkie').onclick = alternarWalkie;
+  document.getElementById('opWalkieSwitch').onclick = alternarWalkie;
+  document.getElementById('infoWalkie').onclick = () => infoJuego('Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.');
   document.getElementById('opTiempo').onchange = (e) => {
     ajustesLocal.tiempo = Number(e.target.value);
   };
@@ -610,7 +646,7 @@ function pintarPortada() {
 
 function pintarSala() {
   const anfitrion = estado.soyAnfitrion;
-  const catsActivas = estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id));
+  const catsActivas = picantesAlFinal(estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id)));
   app.innerHTML = `${cabecera(anfitrion)}
   <div class="cristal centro sala-codigo">
     <div class="mini">Código de la sala — díselo a los demás</div>
