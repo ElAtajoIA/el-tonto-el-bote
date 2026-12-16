@@ -9,12 +9,14 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
-background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);overflow-x:hidden}
+:root{--alto:100dvh}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;height:var(--alto);max-height:var(--alto);
+background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);overflow:hidden;position:fixed;inset:0;width:100%}
 .fondo{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .fondo i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:flota 14s ease-in-out infinite alternate}
 @keyframes flota{from{transform:translateY(-20px) scale(1)}to{transform:translateY(30px) scale(1.15)}}
-main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 40px}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));height:100%;max-height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 h1{font-size:44px;line-height:1.02;margin:10px 0 4px;text-align:center;font-weight:900;letter-spacing:.5px;
 background:linear-gradient(90deg,#fde68a,#f9a8d4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{text-align:center;opacity:.9;font-size:18px;margin:0 0 18px}
@@ -89,19 +91,47 @@ select option{color:#1e1b4b}
 .enlace{background:none;color:#fde68a;font-weight:800;font-size:17px;text-decoration:underline;padding:8px}
 .expulsar{margin-left:8px;background:rgba(244,63,94,.3);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
 .logo-bote{width:110px}
-/* Portada: todo en una pantalla, sin desplazamiento */
-body.portada{height:100svh;overflow:hidden}
-body.portada main{height:100svh;display:flex;flex-direction:column;justify-content:center;
-padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-body.portada .logo-bote{width:clamp(62px,11svh,96px)}
-body.portada h1{font-size:clamp(30px,5.6svh,44px);margin:2px 0}
-body.portada .sub{font-size:clamp(15px,2.3svh,18px);margin:0 0 10px}
-body.portada .cristal{padding:14px 16px;margin-bottom:0}
-body.portada label{margin:8px 0 4px;font-size:16px}
-body.portada label:first-child{margin-top:0}
-body.portada input[type=text]{padding:12px;font-size:20px}
-body.portada .btn{padding:13px;font-size:21px;margin:8px 0}
-body.portada .mini{margin:6px 0 0}
+/* Todas las pantallas fijas: solo se desplazan las listas internas largas */
+.cabecera-juego{flex:none;text-align:center;min-height:0}
+.cabecera-juego .logo-bote{width:clamp(44px,calc(var(--alto)*.075),72px)}
+.cabecera-juego h1{font-size:clamp(24px,calc(var(--alto)*.042),36px);margin:0}
+.cabecera-juego .sub{font-size:clamp(13px,calc(var(--alto)*.02),16px);margin:2px 0 8px}
+body.portada main{justify-content:center}
+body.portada .cabecera-juego .logo-bote{width:clamp(54px,calc(var(--alto)*.105),92px)}
+body.portada .cabecera-juego h1{font-size:clamp(28px,calc(var(--alto)*.052),44px)}
+body.portada .cristal{flex:none}
+.cristal{margin-bottom:10px}
+.zona-lista{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.lista-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:2px}
+.acciones{flex:none}
+.codigo{font-size:clamp(34px,calc(var(--alto)*.06),52px)}
+.jugador{padding:7px 10px;margin:6px 0;font-size:18px}
+.avatar{width:38px;height:38px}
+.btn{padding:14px;margin:7px 0}
+input[type=text]{padding:13px}
+.carta-zona{flex:0 1 auto;min-height:0;width:min(340px,86vw,calc(var(--alto)*.38));margin:4px auto}
+.reloj{margin:4px 0}.reloj svg{width:52px;height:52px}.reloj .numero{font-size:38px}
+.popup{max-height:calc(var(--alto) - env(safe-area-inset-top));display:flex;flex-direction:column;overflow:hidden}
+#opCats{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.popup .btn{flex:none}
+.pastilla{padding:3px 9px;font-size:13px}
+.cristal.centro{flex:none}
+.final-nombre{font-size:clamp(32px,calc(var(--alto)*.06),52px);margin:4px 0}
+@media (max-height:700px){
+ .cabecera-juego .sub{display:none}
+ body.portada .cabecera-juego .sub{display:block}
+ .cristal{padding:12px 14px}
+ label{margin:7px 0 3px}
+ body.portada input[type=text]{padding:10px;font-size:19px}
+ body.portada .btn{padding:11px;font-size:20px;margin:6px 0}
+ .final-nombre{font-size:38px}
+}
+@media (max-height:600px){
+ body.portada .cabecera-juego .logo-bote{width:46px}
+ body.portada .cabecera-juego h1{font-size:26px}
+ body.portada .cabecera-juego .sub{font-size:13px;margin-bottom:6px}
+ body.portada .mini{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -115,6 +145,10 @@ body.portada .mini{margin:6px 0 0}
 <div id="popup"></div>
 <script>
 'use strict';
+/* Alto real visible (barra del navegador / WebView / teclado): la pantalla no se desplaza */
+function ajustarAlto(){const h=(window.visualViewport?window.visualViewport.height:window.innerHeight);document.documentElement.style.setProperty('--alto',h+'px');}
+ajustarAlto();addEventListener('resize',ajustarAlto);addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
+if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);visualViewport.addEventListener('scroll',ajustarAlto);}
 /* ============================================================
    DIRECCIÓN DEL SERVIDOR DE SALAS  ←  SOLO HAY QUE TOCAR ESTA LÍNEA
    Pega entre las comillas la dirección que te dé Cloudflare al
@@ -274,10 +308,10 @@ function abrirAjustes(alCrear) {
 
 /* ---------- Pantallas ---------- */
 function cabecera(conRueda) {
-  return `${conRueda ? '<button class="rueda" id="btnRueda" aria-label="Ajustes">⚙️</button>' : ''}
+  return `${conRueda ? '<button class="rueda" id="btnRueda" aria-label="Ajustes">⚙️</button>' : ''}<div class="cabecera-juego">
   <div class="centro"><svg class="logo-bote" viewBox="-60 -95 120 150">${bote(0, 20, 1)}</svg></div>
   <h1>EL TONTO<br>EL BOTE</h1><p class="sub">Responde como la mayoría… o llévate el punto de tonto</p>
-  ${errorMsg ? `<div class="error">${esc(errorMsg)}</div>` : ''}`;
+  ${errorMsg ? `<div class="error">${esc(errorMsg)}</div>` : ''}</div>`;
 }
 function listaJugadores(conPuntos) {
   return estado.jugadores.map((j) => `<div class="jugador">
@@ -351,7 +385,7 @@ function pintarSala() {
     <span class="pastilla">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span>
     ${catsActivas.map((c) => `<span class="pastilla" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}
   </div>
-  <div class="cristal"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2>${listaJugadores(true)}
+  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2><div class="lista-scroll">${listaJugadores(true)}</div>
     ${estado.jugadores.length < 3 ? '<p class="mini centro">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
   </div>
   ${anfitrion
@@ -390,7 +424,7 @@ function pintarPregunta() {
       <button class="btn verde" id="responder">✅ Responder</button>
     </div>` : ''}
   ${yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
-  <div class="cristal">${listaJugadores(false)}</div>
+  <div class="cristal zona-lista"><div class="lista-scroll">${listaJugadores(false)}</div></div>
   ${estado.soyAnfitrion ? '<button class="btn secundario" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
   const dorso = document.getElementById('dorso');
   if (dorso && !p.volteada) dorso.onclick = () => accion('voltear').catch(() => {});
@@ -430,17 +464,17 @@ function pintarReloj() {
 function pintarRevelacion() {
   const r = estado.resultado;
   app.innerHTML = `${cabecera(false)}
-  <div class="cristal">
+  <div class="cristal zona-lista">
     <div class="mini centro">Ronda ${estado.ronda} · ${esc(estado.pregunta.categoria)}</div>
     <p class="centro" style="font-size:23px;font-weight:800;margin:8px 0">${esc(estado.pregunta.texto)}</p>
     ${r.aviso ? `<div class="aviso">${esc(r.aviso)}</div>` : ''}
-    ${r.grupos.map((g) => `<div class="grupo ${g.suma ? 'raro' : ''}">
+    <div class="lista-scroll">${r.grupos.map((g) => `<div class="grupo ${g.suma ? 'raro' : ''}">
       <span class="respuesta">«${esc(g.texto)}»</span>${g.suma ? '<span class="sello">+1 punto de tonto</span>' : ''}
       <div class="mini">${g.jugadores.map((id) => esc(nombreDe(id))).join(', ')}</div></div>`).join('')}
     ${r.vacios.length ? `<div class="grupo raro"><span class="respuesta">(sin respuesta)</span><span class="sello">+1 punto de tonto</span>
-      <div class="mini">${r.vacios.map((id) => esc(nombreDe(id))).join(', ')}</div></div>` : ''}
+      <div class="mini">${r.vacios.map((id) => esc(nombreDe(id))).join(', ')}</div></div>` : ''}</div>
   </div>
-  <div class="cristal"><h2 style="margin:0 0 8px">Marcador</h2>${listaJugadores(true)}
+  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador</h2><div class="lista-scroll">${listaJugadores(true)}</div>
   <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
   ${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
     : '<p class="centro" style="font-weight:700;font-size:18px">Esperando la siguiente carta…</p>'}
@@ -459,7 +493,7 @@ function pintarFinal() {
     <div class="final-nombre">${nombres.map(esc).join(' y ')}</div>
     <svg viewBox="-60 -95 120 150" style="width:130px">${bote(0, 20, 1)}</svg>
   </div>
-  <div class="cristal"><h2 style="margin:0 0 8px">Marcador final</h2>${listaJugadores(true)}</div>
+  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
   ${estado.soyAnfitrion ? '<button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button>'
     : '<p class="centro" style="font-weight:700;font-size:18px">Esperando a ver si hay revancha…</p>'}
   <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div>`;
