@@ -270,12 +270,12 @@ body.portada .cabecera-juego{flex-wrap:wrap;align-items:center;gap:4px 8px;paddi
 body.portada .cabecera-juego .titulo-cabecera{order:1;flex:1 1 0;min-width:0}
 body.portada .cabecera-juego h1{font-size:min(6.5vw,30px);line-height:1.05;letter-spacing:0;white-space:nowrap}
 body.portada .cabecera-juego .sub{font-size:clamp(14px,4vw,17px);line-height:1.3;margin-top:6px}
-body.portada .cabecera-juego .logo-bote{order:2;width:clamp(84px,26vw,124px);height:auto;flex:none;margin-left:auto}
+body.portada .cabecera-juego .logo-bote{order:2;width:clamp(96px,30vw,140px);height:auto;flex:none;margin-left:auto;align-self:flex-start;margin-top:clamp(36px,9.5vw,46px);background:transparent;border:0;box-shadow:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 body.portada .cabecera-juego .error{order:3}
 @media (max-height:700px){
  body.portada .cabecera-juego h1{font-size:min(6.2vw,28px)}
  body.portada .cabecera-juego .sub{font-size:13.5px}
- body.portada .cabecera-juego .logo-bote{width:clamp(80px,24vw,108px)}
+ body.portada .cabecera-juego .logo-bote{width:clamp(92px,28vw,124px);margin-top:26px}
 }
 /* Rodillo de jugadores (Pedro): como las pastillas de Corazón Fuerte.
    Fila central grande y nítida; las vecinas encogidas, giradas y
@@ -329,7 +329,7 @@ mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px)
 let anchoPrevio=innerWidth;
 function ajustarAlto(){const h=(window.visualViewport?window.visualViewport.height:window.innerHeight);document.documentElement.style.setProperty('--alto',h+'px');}
 ajustarAlto();
-addEventListener('resize',()=>{if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;}ajustarAlto();});
+addEventListener('resize',()=>{if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;}ajustarAlto();ajustarTituloPortada();});
 addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
 if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);}
 /* Candado duro: nada de arrastrar la página; solo se desplazan las listas internas */
@@ -659,6 +659,17 @@ function cabecera(conRueda) {
   <div class="titulo-cabecera"><h1>EL TONTO EL BOTE</h1><p class="sub">Responde como la mayoría… o llévate el punto de tonto</p></div>
   ${errorMsg ? `<div class="error">${esc(errorMsg)}</div>` : ''}</div>`;
 }
+/* Título de portada entero en una línea junto al bote: si con la letra
+   agrandada del móvil no cabe, se encoge lo justo hasta que quepa */
+function ajustarTituloPortada() {
+  const h1 = document.querySelector('body.portada .cabecera-juego h1');
+  if (!h1) return;
+  h1.style.fontSize = '';
+  for (let i = 0; i < 5 && h1.scrollWidth > h1.clientWidth && h1.clientWidth > 0; i++) {
+    const actual = parseFloat(getComputedStyle(h1).fontSize);
+    h1.style.fontSize = Math.max(10, actual * (h1.clientWidth / h1.scrollWidth) * 0.98) + 'px';
+  }
+}
 function listaJugadores(conPuntos) {
   const filas = estado.jugadores.map((j) => `<div class="rodillo-fila" data-jugador="${j.id}"><div class="jugador">
     <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
@@ -839,6 +850,7 @@ function pintarPortada() {
     <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>
   </div>`;
   enlazarCompartir();
+  requestAnimationFrame(ajustarTituloPortada);
   const nombre = () => document.getElementById('nombre').value.trim();
   document.getElementById('crear').onclick = async () => {
     if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
