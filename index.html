@@ -176,6 +176,18 @@ body.portada .cristal{margin-top:auto;margin-bottom:auto}
  .cabecera-juego .logo-bote,body.portada .cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:34px}
  .cabecera-juego h1,body.portada .cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:19px}
 }
+/* Popup propio de confirmación: grande, del juego, sin dirección web */
+.confirm-fondo{position:fixed;inset:0;z-index:80;background:rgba(10,5,30,.78);backdrop-filter:blur(6px);
+display:flex;align-items:center;justify-content:center;padding:20px}
+.confirm-caja{width:100%;max-width:440px;text-align:center;border-radius:30px;padding:26px 22px 22px;
+background:linear-gradient(165deg,#312e81,#581c87 60%,#831843);border:2px solid rgba(255,255,255,.35);
+box-shadow:0 30px 70px rgba(0,0,0,.6);animation:confirmEntra .22s ease-out}
+@keyframes confirmEntra{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.confirm-bote{width:76px;margin:0 auto 4px;display:block}
+.confirm-titulo{font-size:21px;font-weight:900;letter-spacing:.04em;margin:2px 0 0}
+.confirm-texto{font-size:29px;font-weight:900;line-height:1.25;margin:6px 0 22px}
+.confirm-botones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.confirm-botones .btn{margin:0;padding:17px 8px;font-size:20px;min-height:64px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -313,6 +325,35 @@ function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&am
 function yo() { return estado?.jugadores.find((j) => j.id === estado.miId); }
 function nombreDe(id) { return estado?.jugadores.find((j) => j.id === id)?.nombre || '¿?'; }
 
+/* Confirmación con popup propio del juego (nada de mensajes del navegador
+   con la dirección web). Devuelve true si pulsa que sí. */
+function confirmarJuego(mensaje, textoSi, textoNo) {
+  return new Promise((resolver) => {
+    const fondo = document.createElement('div');
+    fondo.className = 'confirm-fondo';
+    fondo.innerHTML = `<div class="confirm-caja" role="alertdialog" aria-modal="true" aria-label="${esc(mensaje)}">
+      <svg class="confirm-bote" viewBox="-60 -95 120 150" aria-hidden="true">${bote(0, 20, 1)}</svg>
+      <div class="confirm-titulo">EL TONTO EL BOTE</div>
+      <p class="confirm-texto">${esc(mensaje)}</p>
+      <div class="confirm-botones">
+        <button class="btn secundario" id="confirmNo">${esc(textoNo || 'No')}</button>
+        <button class="btn" id="confirmSi">${esc(textoSi || 'Sí')}</button>
+      </div></div>`;
+    document.body.appendChild(fondo);
+    const cerrar = (valor) => {
+      document.removeEventListener('keydown', tecla);
+      fondo.remove();
+      resolver(valor);
+    };
+    const tecla = (e) => { if (e.key === 'Escape') cerrar(false); };
+    document.addEventListener('keydown', tecla);
+    fondo.querySelector('#confirmSi').onclick = () => cerrar(true);
+    fondo.querySelector('#confirmNo').onclick = () => cerrar(false);
+    fondo.onclick = (e) => { if (e.target === fondo) cerrar(false); };
+    fondo.querySelector('#confirmNo').focus();
+  });
+}
+
 /* ---------- Ajustes (rueda dentada) ---------- */
 function abrirAjustes(alCrear) {
   const cats = estado ? estado.categorias : [];
@@ -363,7 +404,7 @@ function abrirAjustes(alCrear) {
 function cabecera(conRueda) {
   return `${conRueda ? '<button class="rueda" id="btnRueda" aria-label="Ajustes">⚙️</button>' : ''}<div class="cabecera-juego">
   <svg class="logo-bote" viewBox="-60 -95 120 150">${bote(0, 20, 1)}</svg>
-  <div class="titulo-cabecera"><h1>EL TONTO<br>EL BOTE</h1><p class="sub">Responde como la mayoría… o llévate el punto de tonto</p></div>
+  <div class="titulo-cabecera"><h1>EL TONTO EL BOTE</h1><p class="sub">Responde como la mayoría… o llévate el punto de tonto</p></div>
   ${errorMsg ? `<div class="error">${esc(errorMsg)}</div>` : ''}</div>`;
 }
 function listaJugadores(conPuntos) {
@@ -450,7 +491,7 @@ function pintarSala() {
   const empezar = document.getElementById('empezar');
   if (empezar) empezar.onclick = () => accion('empezar').catch((e) => { errorMsg = e.message; pintar(); });
   const cerrarSala = document.getElementById('cerrarSala');
-  if (cerrarSala) cerrarSala.onclick = async () => { if (confirm('¿Cerrar la sala para todos?')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
+  if (cerrarSala) cerrarSala.onclick = async () => { if (await confirmarJuego('¿Cerrar la sala para todos?', 'Sí, cerrar', 'No, volver')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
 }
 
 function pintarPregunta() {
@@ -555,7 +596,7 @@ function pintarFinal() {
   const rev = document.getElementById('revancha');
   if (rev) rev.onclick = () => accion('revancha').catch(() => {});
   const cerrarSala = document.getElementById('cerrarSala');
-  if (cerrarSala) cerrarSala.onclick = async () => { if (confirm('¿Cerrar la sala para todos?')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
+  if (cerrarSala) cerrarSala.onclick = async () => { if (await confirmarJuego('¿Cerrar la sala para todos?', 'Sí, cerrar', 'No, volver')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
 }
 
 function enlazarComunes() {
@@ -566,8 +607,8 @@ function enlazarComunes() {
   };
   const salir = document.getElementById('salir');
   if (salir) salir.onclick = async () => { await accion('salir').catch(() => {}); borrarSesion(); errorMsg = ''; pintar(); };
-  app.querySelectorAll('[data-expulsar]').forEach((b) => b.onclick = () => {
-    if (confirm(`¿Expulsar a ${nombreDe(b.dataset.expulsar)}?`)) accion('expulsar', { objetivoId: b.dataset.expulsar }).catch(() => {});
+  app.querySelectorAll('[data-expulsar]').forEach((b) => b.onclick = async () => {
+    if (await confirmarJuego(`¿Expulsar a ${nombreDe(b.dataset.expulsar)}?`, 'Sí, expulsar', 'No, dejarle')) accion('expulsar', { objetivoId: b.dataset.expulsar }).catch(() => {});
   });
 }
 
