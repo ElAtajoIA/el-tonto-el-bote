@@ -205,6 +205,12 @@ background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);max-widt
 font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.8);pointer-events:none}
 #walkieEstado .micro-abierto{color:#fda4af}
 body.con-walkie main{padding-bottom:104px}
+/* Compartir la app: botón claro en portada y aviso si se copia el enlace */
+.btn.compartir{padding:12px;font-size:19px;margin:8px 0 2px}
+.aviso-compartir{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+z-index:90;width:min(460px,calc(100vw - 32px));text-align:center;background:#14532d;color:#fff;
+border:2px solid #86efac;border-radius:18px;padding:14px 16px;font-size:18px;font-weight:800;line-height:1.35;
+box-shadow:0 18px 44px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -362,6 +368,62 @@ if (FALTA_SERVIDOR) {
 
 
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+/* Compartir la app de Google Play: selector del móvil si lo hay
+   (en la app Android, puente nativo) y, si no, copiar el enlace. */
+const ENLACE_PLAY = 'https://play.google.com/store/apps/details?id=com.elatajoia.eltontoelbote';
+const TEXTO_COMPARTIR = '🎉 Juega a El tonto el bote: crea una sala, responde como la mayoría… o llévate el punto de tonto.';
+function avisoCompartir(texto) {
+  document.querySelector('.aviso-compartir')?.remove();
+  const aviso = document.createElement('div');
+  aviso.className = 'aviso-compartir';
+  aviso.setAttribute('role', 'status');
+  aviso.textContent = texto;
+  document.body.appendChild(aviso);
+  setTimeout(() => aviso.remove(), 4200);
+}
+async function copiarEnlaceApp() {
+  const texto = `${TEXTO_COMPARTIR}\n${ENLACE_PLAY}`;
+  try {
+    await navigator.clipboard.writeText(texto);
+    avisoCompartir('✅ Enlace copiado. Pégalo donde quieras para invitar a jugar.');
+    return;
+  } catch (e) { /* se prueba el método antiguo */ }
+  const campo = document.createElement('textarea');
+  campo.value = texto;
+  campo.setAttribute('readonly', '');
+  campo.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(campo);
+  campo.select();
+  let copiado = false;
+  try { copiado = document.execCommand('copy'); } catch (e) { copiado = false; }
+  campo.remove();
+  avisoCompartir(copiado
+    ? '✅ Enlace copiado. Pégalo donde quieras para invitar a jugar.'
+    : `Copia este enlace para compartir la app: ${ENLACE_PLAY}`);
+}
+async function compartirApp() {
+  // Dentro del APK, Android abre su selector de apps.
+  if (window.AndroidCompartir && typeof window.AndroidCompartir.compartir === 'function') {
+    try {
+      window.AndroidCompartir.compartir('El tonto el bote', TEXTO_COMPARTIR, ENLACE_PLAY);
+      return;
+    } catch (e) { /* si el puente falla, se sigue con el método web */ }
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'El tonto el bote', text: TEXTO_COMPARTIR, url: ENLACE_PLAY });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return; // lo canceló el usuario
+    }
+  }
+  await copiarEnlaceApp();
+}
+function enlazarCompartir() {
+  const boton = document.getElementById('compartirApp');
+  if (boton) boton.onclick = compartirApp;
+}
 function yo() { return estado?.jugadores.find((j) => j.id === estado.miId); }
 function nombreDe(id) { return estado?.jugadores.find((j) => j.id === id)?.nombre || '¿?'; }
 
@@ -482,7 +544,9 @@ function pintarPortada() {
     <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase">
     <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
     <p class="mini centro">De 3 a 15 jugadores, cada uno desde su móvil. Sin registrarse.</p>
+    <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>
   </div>`;
+  enlazarCompartir();
   const nombre = () => document.getElementById('nombre').value.trim();
   document.getElementById('crear').onclick = async () => {
     if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
@@ -525,7 +589,7 @@ function pintarSala() {
     ? `<button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
        <button class="btn secundario" id="cerrarSala">Cerrar la sala</button>`
     : '<p class="espera">Esperando a que el anfitrión empiece…</p>'}
-  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
   const empezar = document.getElementById('empezar');
   if (empezar) empezar.onclick = () => accion('empezar').catch((e) => { errorMsg = e.message; pintar(); });
@@ -611,7 +675,7 @@ function pintarRevelacion() {
   <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
   <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
     : '<p class="espera">Esperando la siguiente carta…</p>'}
-  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
   const sig = document.getElementById('siguiente');
   if (sig) sig.onclick = () => accion('siguiente').catch((e) => { errorMsg = e.message; pintar(); });
@@ -629,7 +693,7 @@ function pintarFinal() {
   <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
   <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
-  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
   confeti();
   const rev = document.getElementById('revancha');
@@ -639,6 +703,7 @@ function pintarFinal() {
 }
 
 function enlazarComunes() {
+  enlazarCompartir();
   const rueda = document.getElementById('btnRueda');
   if (rueda) rueda.onclick = () => {
     ajustesLocal = { categorias: estado.ajustes.categorias, tiempo: estado.ajustes.tiempo };
