@@ -35,7 +35,8 @@ input[type=text]{width:100%;padding:16px;border-radius:16px;border:2px solid rgb
 background:rgba(0,0,0,.25);color:#fff;font-size:22px;font-weight:700;text-align:center;outline:none}
 input[type=text]:focus{border-color:#fbbf24}
 label{display:block;font-size:17px;font-weight:700;margin:14px 0 6px;opacity:.95}
-.rueda{position:absolute;top:8px;right:12px;width:46px;height:46px;border-radius:50%;font-size:23px;
+.rueda{position:absolute;top:7px;right:16px;width:46px;height:46px;padding:0;border-radius:50%;font-size:23px;line-height:1;
+display:flex;align-items:center;justify-content:center;text-align:center;
 background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;z-index:5}
 .codigo{font-size:52px;font-weight:900;text-align:center;letter-spacing:3px;margin:6px 0}
 .jugador{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);margin:8px 0;font-size:20px;font-weight:700}
@@ -228,7 +229,8 @@ box-shadow:0 18px 44px rgba(0,0,0,.55)}
 max-height:calc(var(--alto) - env(safe-area-inset-top));
 padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .popup.ajustes>*{flex:none}
-.popup.ajustes h2{font-size:clamp(21px,6vw,26px);line-height:1.15;white-space:nowrap;margin:0 0 4px}
+.popup.ajustes h2{display:flex;align-items:center;gap:8px;font-size:clamp(21px,6vw,26px);line-height:1.15;white-space:nowrap;margin:0 0 4px}
+.popup.ajustes h2 .rueda-titulo{flex:none;line-height:1}
 .popup.ajustes .mini{font-size:13px;line-height:1.35;margin:4px 0}
 .popup.ajustes label{font-size:16px;margin:9px 0 4px}
 .popup.ajustes select{padding:10px 12px;font-size:18px}
@@ -248,18 +250,26 @@ padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .fila-walkie.activa .interruptor i{left:29px}
 .info-texto{font-size:19px;font-weight:700;line-height:1.45;margin:10px 0 20px;text-align:left}
 .confirm-botones.uno{grid-template-columns:1fr}
+/* Jugadores (Pedro): nombre y puntos enteros en una línea, sin partirse */
+.jugador{gap:8px;font-size:clamp(15px,4.2vw,16.5px)}
+.jugador .avatar{width:32px;height:32px;flex:none}
+.nombre-jugador{flex:1 1 auto;min-width:0}
+.nombre-linea{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.puntos{flex:none;white-space:nowrap;font-size:clamp(12px,3.4vw,13.5px);line-height:1.25}
+.puntos .barra{display:block;width:100%;margin-top:3px}
+.expulsar{flex:none;margin-left:0;padding:5px 8px;font-size:13px;white-space:nowrap}
 /* Portada (Pedro): el bote grande a la derecha del título y el subtítulo,
    sin tapar texto; el resto de pantallas conserva la cabecera pequeña */
 body.portada .cabecera-juego{flex-wrap:wrap;align-items:center;gap:4px 8px;padding-right:0;margin-bottom:4px}
 body.portada .cabecera-juego .titulo-cabecera{order:1;flex:1 1 0;min-width:0}
-body.portada .cabecera-juego h1{font-size:clamp(27px,7.6vw,36px);line-height:1.05;white-space:normal}
+body.portada .cabecera-juego h1{font-size:min(6.5vw,30px);line-height:1.05;letter-spacing:0;white-space:nowrap}
 body.portada .cabecera-juego .sub{font-size:clamp(14px,4vw,17px);line-height:1.3;margin-top:6px}
-body.portada .cabecera-juego .logo-bote{order:2;width:clamp(104px,29vw,134px);height:auto;flex:none;margin-left:auto}
+body.portada .cabecera-juego .logo-bote{order:2;width:clamp(84px,26vw,124px);height:auto;flex:none;margin-left:auto}
 body.portada .cabecera-juego .error{order:3}
 @media (max-height:700px){
- body.portada .cabecera-juego h1{font-size:clamp(24px,6.8vw,30px)}
+ body.portada .cabecera-juego h1{font-size:min(6.2vw,28px)}
  body.portada .cabecera-juego .sub{font-size:13.5px}
- body.portada .cabecera-juego .logo-bote{width:clamp(88px,25vw,108px)}
+ body.portada .cabecera-juego .logo-bote{width:clamp(80px,24vw,108px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -536,7 +546,7 @@ function abrirAjustes(alCrear) {
   ajustesLocal.categorias = [...sel];
   if (estado && ajustesLocal.walkie == null) ajustesLocal.walkie = estado.ajustes.walkie !== false;
   popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup ajustes" role="dialog" aria-label="Ajustes de la partida">
-    <h2>⚙️ Ajustes de la partida</h2>
+    <h2><span class="rueda-titulo">⚙️</span>Ajustes de la partida</h2>
     ${alCrear && sesion ? `<p class="mini">Tu sala es <strong>${esc(sesion.codigo)}</strong>. Diles el código a los demás para que se unan.</p>` : ''}
     <label for="opTiempo">Tiempo para responder</label>
     <select id="opTiempo">
@@ -597,7 +607,7 @@ function cabecera(conRueda) {
 function listaJugadores(conPuntos) {
   return estado.jugadores.map((j) => `<div class="jugador">
     <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
-    <span>${esc(j.nombre)}${j.esAnfitrion ? ' 👑' : ''}${j.id === estado.miId ? ' (tú)' : ''}
+    <span class="nombre-jugador"><span class="nombre-linea">${esc(j.nombre)}${j.esAnfitrion ? ' 👑' : ''}${j.id === estado.miId ? ' (tú)' : ''}</span>
     ${estado.fase === 'pregunta' ? `<div class="mini">${j.haRespondido ? '✅ Ya ha respondido' : '✍️ Pensando…'}</div>` : ''}</span>
     ${conPuntos ? `<span class="puntos"><strong>${j.puntos}</strong> ${j.puntos === 1 ? 'punto' : 'puntos'} de tonto
       <span class="barra"><i style="width:${Math.min(100, j.puntos * 10)}%;background:${j.color}"></i></span></span>` : ''}
@@ -676,7 +686,7 @@ function pintarSala() {
     ? `<div class="botones-sala"><button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
        <button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>`
     : '<p class="espera">Esperando a que el anfitrión empiece…</p>'}
-  <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
   const empezar = document.getElementById('empezar');
   if (empezar) empezar.onclick = () => accion('empezar').catch((e) => { errorMsg = e.message; pintar(); });
@@ -762,7 +772,7 @@ function pintarRevelacion() {
   <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
   <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
     : '<p class="espera">Esperando la siguiente carta…</p>'}
-  <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
   const sig = document.getElementById('siguiente');
   if (sig) sig.onclick = () => accion('siguiente').catch((e) => { errorMsg = e.message; pintar(); });
@@ -780,7 +790,7 @@ function pintarFinal() {
   <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
   <div class="acciones">${estado.soyAnfitrion ? '<div class="botones-sala"><button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
-  <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
+  <div class="centro"><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
   confeti();
   const rev = document.getElementById('revancha');
