@@ -188,6 +188,23 @@ box-shadow:0 30px 70px rgba(0,0,0,.6);animation:confirmEntra .22s ease-out}
 .confirm-texto{font-size:29px;font-weight:900;line-height:1.25;margin:6px 0 22px}
 .confirm-botones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .confirm-botones .btn{margin:0;padding:17px 8px;font-size:20px;min-height:64px}
+/* Walkie de la sala: barra fija abajo, fuera de #app para que los repintados
+   del juego no corten el botón mientras se mantiene pulsado */
+#walkie{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));
+width:min(520px,calc(100vw - 16px));z-index:45;display:flex;align-items:stretch;gap:8px;
+background:rgba(20,12,50,.82);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:8px;
+backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.5)}
+#walkie[hidden]{display:none}
+#btnWalkie{flex:1 1 auto;border-radius:14px;padding:12px 8px;font-size:18px;font-weight:900;color:#fff;
+background:linear-gradient(135deg,#0d9488,#2563eb);touch-action:none;user-select:none;-webkit-user-select:none}
+#btnWalkie.hablando{background:linear-gradient(135deg,#e11d48,#f59e0b);animation:pulso .6s ease-in-out infinite alternate}
+#btnManosLibres{flex:none;border-radius:14px;padding:12px 10px;font-size:14px;font-weight:800;color:#fff;
+background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);max-width:118px;line-height:1.2}
+#btnManosLibres[aria-pressed="true"]{background:#f59e0b;color:#1e293b;border-color:#fde68a}
+#walkieEstado{position:absolute;left:10px;right:10px;bottom:calc(100% + 6px);text-align:center;
+font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.8);pointer-events:none}
+#walkieEstado .micro-abierto{color:#fda4af}
+body.con-walkie main{padding-bottom:104px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -199,6 +216,11 @@ box-shadow:0 30px 70px rgba(0,0,0,.6);animation:confirmEntra .22s ease-out}
 </div>
 <main id="app"></main>
 <div id="popup"></div>
+<div id="walkie" hidden>
+  <div id="walkieEstado" aria-live="polite"></div>
+  <button id="btnWalkie" aria-label="Walkie: mantén pulsado para hablar">🎙️ Mantén para hablar</button>
+  <button id="btnManosLibres" aria-pressed="false" aria-label="Modo manos libres">👐 Manos libres</button>
+</div>
 <script>
 'use strict';
 /* Alto real visible: la pantalla no se desplaza. Sin escuchar el scroll del
@@ -272,10 +294,11 @@ let respuestaBorrador = '';
 let clavePantalla = '';
 let temporizador = null;
 let desfaseReloj = 0;
+let pantallaAnterior = null;
 
 try { sesion = JSON.parse(localStorage.getItem('tonto-bote-sesion') || 'null'); } catch (e) { sesion = null; }
 function guardarSesion() { try { localStorage.setItem('tonto-bote-sesion', JSON.stringify(sesion)); } catch (e) {} }
-function borrarSesion() { sesion = null; estado = null; try { localStorage.removeItem('tonto-bote-sesion'); } catch (e) {} }
+function borrarSesion() { sesion = null; estado = null; try { localStorage.removeItem('tonto-bote-sesion'); } catch (e) {} pararWalkie(); }
 
 async function api(ruta, cuerpo) {
   if (FALTA_SERVIDOR) throw new Error('Falta poner la dirección del servidor en el index.html (línea const SERVIDOR).');
@@ -297,6 +320,7 @@ async function accion(tipo, extra) {
 function recibirEstado(nuevo) {
   desfaseReloj = nuevo.servidorAhora - Date.now();
   const antes = estado;
+  pantallaAnterior = antes ? { fase: antes.fase, ronda: antes.ronda } : null;
   estado = nuevo;
   if (!antes || antes.fase !== nuevo.fase || antes.ronda !== nuevo.ronda) respuestaBorrador = '';
   pintar();
@@ -372,10 +396,8 @@ function abrirAjustes(alCrear) {
         <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
         ${esc(c.nombre)}<span class="interruptor"><i></i></span>
       </button>`).join('')}</div>
-    <label>Micrófono grupal</label>
-    <div class="opciones"><button class="opcion" disabled style="opacity:.55">🎙️ Próximamente</button>
-    <button class="opcion elegida">Apagado</button></div>
-    <p class="mini">El micro llegará en la siguiente versión, con cancelación de eco y de ruido para que se escuche bien.</p>
+    <label>Walkie de la sala 🎙️</label>
+    <p class="mini">Abajo tienes el botón del walkie: mantén pulsado para hablar y los demás de la sala te oyen en directo. Con «Manos libres» tocas una vez y el micrófono queda abierto hasta que toques otra vez. Solo se oye dentro de la sala, con cancelación de eco y de ruido. El permiso del micrófono se pide solo la primera vez que hablas.</p>
     <button class="btn verde" id="guardarAjustes">Guardar</button>
     <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
   </div></div>`;
@@ -419,13 +441,14 @@ function listaJugadores(conPuntos) {
 }
 
 function pintar() {
+  actualizarWalkie();
   clearInterval(temporizador);
   if (!sesion || !estado) return pintarPortada();
   document.body.classList.remove('portada');
   const clave = [estado.fase, estado.ronda, estado.version, estado.pregunta?.volteada, estado.pregunta?.miRespuesta != null].join('|');
   if (clave === clavePantalla && estado.fase !== 'pregunta') return;
   // Mientras escribes tu respuesta, no repintar por los sondeos (perderías el foco)
-  if (estado.fase === 'pregunta' && antes?.fase === 'pregunta' && antes.ronda === estado.ronda
+  if (estado.fase === 'pregunta' && pantallaAnterior?.fase === 'pregunta' && pantallaAnterior.ronda === estado.ronda
       && document.activeElement?.id === 'respuesta') return;
   clavePantalla = clave;
   ({ sala: pintarSala, pregunta: pintarPregunta, revelacion: pintarRevelacion, final: pintarFinal }[estado.fase] || pintarSala)();
@@ -627,6 +650,231 @@ function confeti() {
     setTimeout(() => s.remove(), 6500);
   }
 }
+
+
+/* ============================================================
+   Walkie de la sala: audio directo entre móviles (WebRTC).
+   El servidor solo pasa la señalización por WebSocket y valida
+   que eres jugador de la sala; el audio no pasa por él ni se
+   guarda. El micrófono se pide solo al hablar por primera vez.
+   ============================================================ */
+const walkie = {
+  ws: null, codigo: null, peers: new Map(), nombres: new Map(),
+  hablando: new Set(), stream: null, transmitiendo: false,
+  manosLibres: false, intento: 0, reconectar: null, tokenHabla: 0,
+};
+const barraWalkie = document.getElementById('walkie');
+const btnWalkie = document.getElementById('btnWalkie');
+const btnManos = document.getElementById('btnManosLibres');
+const estadoWalkie = document.getElementById('walkieEstado');
+
+function pintarEstadoWalkie() {
+  const otros = [...walkie.hablando].filter((id) => id !== sesion?.jugadorId)
+    .map((id) => walkie.nombres.get(id) || nombreDe(id));
+  let texto = '';
+  if (walkie.transmitiendo) texto = '<span class="micro-abierto">🔴 Tu micrófono está abierto</span>';
+  else if (otros.length) texto = '🔊 Está hablando: ' + otros.map(esc).join(', ');
+  estadoWalkie.innerHTML = texto;
+  btnWalkie.classList.toggle('hablando', walkie.transmitiendo);
+  btnWalkie.textContent = walkie.transmitiendo
+    ? (walkie.manosLibres ? '🔴 Hablando… toca para cerrar' : '🔴 Hablando… suelta para cerrar')
+    : (walkie.manosLibres ? '🎙️ Toca para hablar' : '🎙️ Mantén para hablar');
+  btnManos.setAttribute('aria-pressed', String(walkie.manosLibres));
+}
+
+function actualizarWalkie() {
+  const enSala = !!(sesion && estado);
+  barraWalkie.hidden = !enSala;
+  document.body.classList.toggle('con-walkie', enSala);
+  if (!enSala) return;
+  if (walkie.codigo !== sesion.codigo) {
+    pararWalkie();
+    walkie.codigo = sesion.codigo;
+    conectarWalkie();
+  }
+  pintarEstadoWalkie();
+}
+
+function conectarWalkie() {
+  if (!sesion || walkie.ws) return;
+  const base = SERVIDOR_BASE || location.origin;
+  const url = base.replace(/^http/, 'ws') + '/api/walkie?codigo=' + encodeURIComponent(sesion.codigo)
+    + '&jugadorId=' + encodeURIComponent(sesion.jugadorId);
+  let ws;
+  try { ws = new WebSocket(url); } catch (e) { return; }
+  walkie.ws = ws;
+  ws.onopen = () => { walkie.intento = 0; };
+  ws.onmessage = (ev) => {
+    let m;
+    try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m.tipo === 'en-sala') {
+      const presentes = new Set(m.jugadores.map((j) => j.jugadorId));
+      m.jugadores.forEach((j) => { walkie.nombres.set(j.jugadorId, j.nombre); asegurarPeer(j.jugadorId); });
+      for (const id of [...walkie.peers.keys()]) if (!presentes.has(id)) cerrarPeer(id);
+    } else if (m.tipo === 'entro') {
+      walkie.nombres.set(m.de, m.nombre);
+      asegurarPeer(m.de);
+    } else if (m.tipo === 'salio') {
+      cerrarPeer(m.de);
+      walkie.hablando.delete(m.de);
+      pintarEstadoWalkie();
+    } else if (m.tipo === 'hablando') {
+      if (m.nombre) walkie.nombres.set(m.de, m.nombre);
+      if (m.hablando) walkie.hablando.add(m.de); else walkie.hablando.delete(m.de);
+      pintarEstadoWalkie();
+    } else if (m.tipo === 'senal') {
+      recibirSenal(m.de, m.datos).catch(() => {});
+    }
+  };
+  ws.onclose = (ev) => {
+    if (walkie.ws === ws) walkie.ws = null;
+    if (ev.code === 4001) return; // fuera de la sala: no reconectar
+    if (sesion && walkie.codigo === sesion.codigo) {
+      const espera = Math.min(15000, 1000 * 2 ** walkie.intento++);
+      walkie.reconectar = setTimeout(conectarWalkie, espera);
+    }
+  };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+
+function enviarWalkie(mensaje) {
+  if (walkie.ws && walkie.ws.readyState === WebSocket.OPEN) walkie.ws.send(JSON.stringify(mensaje));
+}
+
+function asegurarPeer(id) {
+  if (!sesion || id === sesion.jugadorId) return null;
+  let par = walkie.peers.get(id);
+  if (par) return par;
+  const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+  const transceptor = pc.addTransceiver('audio', { direction: 'sendrecv' });
+  const audio = document.createElement('audio');
+  audio.autoplay = true;
+  audio.playsInline = true;
+  audio.hidden = true;
+  document.body.appendChild(audio);
+  par = { pc, sender: transceptor.sender, audio, reintentos: 0 };
+  walkie.peers.set(id, par);
+  if (walkie.stream) par.sender.replaceTrack(walkie.stream.getAudioTracks()[0]).catch(() => {});
+  pc.ontrack = (ev) => { audio.srcObject = ev.streams[0]; audio.play().catch(() => {}); };
+  pc.onicecandidate = (ev) => {
+    if (ev.candidate) enviarWalkie({ tipo: 'senal', para: id, datos: { candidato: ev.candidate.toJSON() } });
+  };
+  pc.oniceconnectionstatechange = () => {
+    if ((pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'disconnected')
+        && walkie.peers.get(id) === par && par.reintentos < 3) {
+      par.reintentos++;
+      cerrarPeer(id);
+      setTimeout(() => asegurarPeer(id), 800);
+    }
+  };
+  // Ofrece quien tiene el id menor: así no chocan las dos ofertas.
+  if (sesion.jugadorId < id) {
+    pc.createOffer()
+      .then((oferta) => pc.setLocalDescription(oferta))
+      .then(() => enviarWalkie({ tipo: 'senal', para: id, datos: { descripcion: pc.localDescription.toJSON() } }))
+      .catch(() => {});
+  }
+  return par;
+}
+
+async function recibirSenal(de, datos) {
+  const par = asegurarPeer(de);
+  if (!par || !datos) return;
+  const pc = par.pc;
+  if (datos.descripcion) {
+    await pc.setRemoteDescription(datos.descripcion);
+    if (datos.descripcion.type === 'offer') {
+      const respuesta = await pc.createAnswer();
+      await pc.setLocalDescription(respuesta);
+      enviarWalkie({ tipo: 'senal', para: de, datos: { descripcion: pc.localDescription.toJSON() } });
+    }
+  } else if (datos.candidato) {
+    await pc.addIceCandidate(datos.candidato).catch(() => {});
+  }
+}
+
+function cerrarPeer(id) {
+  const par = walkie.peers.get(id);
+  if (!par) return;
+  walkie.peers.delete(id);
+  try { par.pc.close(); } catch (e) {}
+  par.audio.remove();
+}
+
+async function empezarAHablar() {
+  if (walkie.transmitiendo) return;
+  const token = ++walkie.tokenHabla;
+  walkie.transmitiendo = true;
+  pintarEstadoWalkie();
+  try {
+    if (!walkie.stream) {
+      walkie.stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+    }
+  } catch (e) {
+    walkie.transmitiendo = false;
+    errorMsg = 'Sin permiso de micrófono no puedes hablar por el walkie.';
+    pintarEstadoWalkie();
+    pintar();
+    return;
+  }
+  if (token !== walkie.tokenHabla || !walkie.transmitiendo) { pararMicro(); return; }
+  const pista = walkie.stream.getAudioTracks()[0];
+  pista.enabled = true;
+  for (const par of walkie.peers.values()) par.sender.replaceTrack(pista).catch(() => {});
+  enviarWalkie({ tipo: 'hablando', hablando: true });
+  pintarEstadoWalkie();
+}
+
+function pararMicro() {
+  if (walkie.stream) { walkie.stream.getTracks().forEach((t) => t.stop()); walkie.stream = null; }
+  for (const par of walkie.peers.values()) par.sender.replaceTrack(null).catch(() => {});
+}
+
+function dejarDeHablar() {
+  walkie.tokenHabla++;
+  if (!walkie.transmitiendo) return;
+  walkie.transmitiendo = false;
+  pararMicro();
+  enviarWalkie({ tipo: 'hablando', hablando: false });
+  pintarEstadoWalkie();
+}
+
+function pararWalkie() {
+  dejarDeHablar();
+  clearTimeout(walkie.reconectar);
+  if (walkie.ws) { const ws = walkie.ws; walkie.ws = null; try { ws.close(); } catch (e) {} }
+  for (const id of [...walkie.peers.keys()]) cerrarPeer(id);
+  walkie.hablando.clear();
+  walkie.codigo = null;
+  barraWalkie.hidden = true;
+  document.body.classList.remove('con-walkie');
+}
+
+/* Botón: mantener pulsado, o tocar para abrir/cerrar en manos libres */
+btnWalkie.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  btnWalkie.setPointerCapture?.(e.pointerId);
+  if (walkie.manosLibres) {
+    if (walkie.transmitiendo) dejarDeHablar(); else empezarAHablar();
+  } else {
+    empezarAHablar();
+  }
+});
+const soltarWalkie = () => { if (!walkie.manosLibres) dejarDeHablar(); };
+btnWalkie.addEventListener('pointerup', soltarWalkie);
+btnWalkie.addEventListener('pointercancel', soltarWalkie);
+btnWalkie.addEventListener('contextmenu', (e) => e.preventDefault());
+btnManos.onclick = () => {
+  walkie.manosLibres = !walkie.manosLibres;
+  if (!walkie.manosLibres) dejarDeHablar();
+  pintarEstadoWalkie();
+};
+/* Si el navegador bloqueó el audio remoto, cualquier toque lo desbloquea */
+document.addEventListener('pointerdown', () => {
+  for (const par of walkie.peers.values()) if (par.audio.srcObject) par.audio.play().catch(() => {});
+});
 
 /* Arranque: si había sesión, vuelve a la sala */
 if (sesion) { sondear().then(() => { if (!estado) pintar(); }); pintarPortada(); }
