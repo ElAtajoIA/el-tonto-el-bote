@@ -12,12 +12,13 @@ html,body{margin:0;padding:0}
 :root{--alto:100dvh}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;height:var(--alto);max-height:var(--alto);
-background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);overflow:hidden;position:fixed;inset:0;width:100%}
+background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);overflow:hidden;position:fixed;inset:0;width:100%;
+display:flex;flex-direction:column}
 .lista-scroll,#opCats{touch-action:pan-y}
 .fondo{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .fondo i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:flota 14s ease-in-out infinite alternate}
 @keyframes flota{from{transform:translateY(-20px) scale(1)}to{transform:translateY(30px) scale(1.15)}}
-main{position:fixed;inset:0;z-index:1;max-width:520px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));height:var(--alto);max-height:var(--alto);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+main{position:relative;z-index:1;width:100%;max-width:520px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 h1{font-size:44px;line-height:1.02;margin:10px 0 4px;text-align:center;font-weight:900;letter-spacing:.5px;
 background:linear-gradient(90deg,#fde68a,#f9a8d4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{text-align:center;opacity:.9;font-size:18px;margin:0 0 18px}
@@ -34,7 +35,7 @@ input[type=text]{width:100%;padding:16px;border-radius:16px;border:2px solid rgb
 background:rgba(0,0,0,.25);color:#fff;font-size:22px;font-weight:700;text-align:center;outline:none}
 input[type=text]:focus{border-color:#fbbf24}
 label{display:block;font-size:17px;font-weight:700;margin:14px 0 6px;opacity:.95}
-.rueda{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;font-size:26px;
+.rueda{position:absolute;top:8px;right:12px;width:46px;height:46px;border-radius:50%;font-size:23px;
 background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;z-index:5}
 .codigo{font-size:52px;font-weight:900;text-align:center;letter-spacing:3px;margin:6px 0}
 .jugador{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);margin:8px 0;font-size:20px;font-weight:700}
@@ -93,13 +94,7 @@ select option{color:#1e1b4b}
 .expulsar{margin-left:8px;background:rgba(244,63,94,.3);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
 .logo-bote{width:110px}
 /* Todas las pantallas fijas: solo se desplazan las listas internas largas */
-.cabecera-juego{flex:none;text-align:center;min-height:0}
-.cabecera-juego .logo-bote{width:clamp(44px,calc(var(--alto)*.075),72px)}
-.cabecera-juego h1{font-size:clamp(24px,calc(var(--alto)*.042),36px);margin:0}
-.cabecera-juego .sub{font-size:clamp(13px,calc(var(--alto)*.02),16px);margin:2px 0 8px}
 body.portada main{justify-content:center}
-body.portada .cabecera-juego .logo-bote{width:clamp(54px,calc(var(--alto)*.105),92px)}
-body.portada .cabecera-juego h1{font-size:clamp(28px,calc(var(--alto)*.052),44px)}
 body.portada .cristal{flex:none}
 .cristal{margin-bottom:10px}
 .zona-lista{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
@@ -128,19 +123,12 @@ input[type=text]{padding:13px}
  .final-nombre{font-size:38px}
 }
 @media (max-height:600px){
- body.portada .cabecera-juego .logo-bote{width:46px}
- body.portada .cabecera-juego h1{font-size:26px}
- body.portada .cabecera-juego .sub{font-size:13px;margin-bottom:6px}
  body.portada .mini{display:none}
 }
 /* Sala y resto de pantallas con aire: cabecera compacta fuera de portada,
    código en una línea, pastillas ordenadas y nada montado sobre nada */
-body:not(.portada) .cabecera-juego{display:flex;flex-direction:column;align-items:center}
-body:not(.portada) .cabecera-juego .logo-bote{width:42px}
-body:not(.portada) .cabecera-juego h1{font-size:25px;line-height:1.05}
-body:not(.portada) .cabecera-juego h1 br{display:none}
 body:not(.portada) .cabecera-juego .sub{display:none}
-.codigo{font-size:min(11.5vw,46px);white-space:nowrap;letter-spacing:2px;line-height:1.15;margin:4px 0 10px}
+.codigo{font-size:min(10vw,42px);white-space:nowrap;letter-spacing:1px;line-height:1.15;margin:2px 0 8px;max-width:100%}
 .pastillas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
 .pastilla{margin:0;padding:4px 10px;font-size:13px;line-height:1.35}
 .cristal{padding:16px;margin-bottom:12px}
@@ -153,21 +141,19 @@ body:not(.portada) .cabecera-juego .sub{display:none}
 .grupo .respuesta{font-size:21px}
 .aviso{padding:10px;margin:8px 0;font-size:17px}
 @media (max-height:760px){
- body:not(.portada) .cabecera-juego .logo-bote{width:34px}
- body:not(.portada) .cabecera-juego h1{font-size:22px}
  .cristal{padding:12px 14px;margin-bottom:9px}
- .codigo{font-size:min(10.5vw,40px)}
+ .codigo{font-size:min(9.5vw,38px)}
  .btn{padding:12px;font-size:20px}
  .jugador{padding:6px 9px;font-size:17px}
  .avatar{width:34px;height:34px}
 }
 /* Cabecera de Pedro: bote y título pequeños arriba a la izquierda,
    en todas las pantallas, dejando el aire al contenido */
-.cabecera-juego{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;text-align:left;margin-bottom:10px}
+body .cabecera-juego{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;text-align:left;margin-bottom:8px;padding-right:56px;flex:none}
 .cabecera-juego .error{flex:1 1 100%;margin:2px 0 0}
-.cabecera-juego .logo-bote,body.portada .cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:40px;flex:none}
+.cabecera-juego .logo-bote,body.portada .cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:38px;height:40px;flex:none}
 .cabecera-juego .titulo-cabecera{min-width:0}
-.cabecera-juego h1,body.portada .cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:21px;line-height:1.1;text-align:left;margin:0}
+.cabecera-juego h1,body.portada .cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:20px;line-height:1.1;text-align:left;margin:0;white-space:nowrap}
 .cabecera-juego h1 br{display:none}
 .cabecera-juego .sub{text-align:left;font-size:13px;margin:2px 0 0}
 body.portada main{justify-content:flex-start}
@@ -188,10 +174,11 @@ box-shadow:0 30px 70px rgba(0,0,0,.6);animation:confirmEntra .22s ease-out}
 .confirm-texto{font-size:29px;font-weight:900;line-height:1.25;margin:6px 0 22px}
 .confirm-botones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .confirm-botones .btn{margin:0;padding:17px 8px;font-size:20px;min-height:64px}
-/* Walkie de la sala: barra fija abajo, fuera de #app para que los repintados
-   del juego no corten el botón mientras se mantiene pulsado */
-#walkie{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));
-width:min(520px,calc(100vw - 16px));z-index:45;display:flex;align-items:stretch;gap:8px;
+/* Walkie integrado en la pantalla, en la sala y durante la partida:
+   ocupa su hueco abajo y el contenido se encoge, no tapa nada.
+   En el DOM va fuera de #app para que los repintados no corten la pulsación. */
+#walkie{position:relative;z-index:2;flex:none;width:min(520px,calc(100vw - 16px));
+margin:0 auto calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:6px 8px;
 background:rgba(20,12,50,.82);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:8px;
 backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.5)}
 #walkie[hidden]{display:none}
@@ -201,10 +188,34 @@ background:linear-gradient(135deg,#0d9488,#2563eb);touch-action:none;user-select
 #btnManosLibres{flex:none;border-radius:14px;padding:12px 10px;font-size:14px;font-weight:800;color:#fff;
 background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);max-width:118px;line-height:1.2}
 #btnManosLibres[aria-pressed="true"]{background:#f59e0b;color:#1e293b;border-color:#fde68a}
-#walkieEstado{position:absolute;left:10px;right:10px;bottom:calc(100% + 6px);text-align:center;
+#walkieEstado{grid-column:1/-1;min-height:20px;text-align:center;line-height:1.3;
 font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.8);pointer-events:none}
 #walkieEstado .micro-abierto{color:#fda4af}
-body.con-walkie main{padding-bottom:104px}
+/* Sala en móvil de una pantalla: nada tapado por el walkie */
+main{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.cristal.sala-codigo{flex:none;padding:12px 14px;margin-bottom:8px}
+.cristal.sala-codigo .mini{font-size:13px;line-height:1.25}
+.pastillas{gap:5px}
+.pastilla{padding:3px 9px;font-size:12.5px;line-height:1.3}
+.zona-lista{min-height:104px;margin-bottom:8px;padding:12px 14px}
+.zona-lista h2{font-size:19px;line-height:1.2}
+.jugador{padding:6px 9px;margin:5px 0;font-size:16.5px}
+.avatar{width:34px;height:34px;font-size:17px}
+.puntos{font-size:13.5px}.barra{width:84px}
+.acciones{flex:none}
+.espera{font-size:15px;line-height:1.3;margin:0 0 6px}
+.botones-sala{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.botones-sala .btn{margin:0;padding:13px 6px;font-size:18px;line-height:1.2;min-height:52px}
+.acciones .enlace{font-size:15px;padding:6px 8px 2px}
+#btnWalkie{padding:10px 8px;font-size:17px;line-height:1.2;min-height:52px}
+#btnManosLibres{padding:10px 8px;font-size:13.5px;min-height:52px}
+body.con-walkie main{padding-bottom:8px}
+@media (max-height:700px){
+ .cristal.sala-codigo{padding:10px 12px}
+ .pastilla{font-size:12px;padding:2px 8px}
+ .zona-lista{min-height:92px;padding:10px 12px}
+ .botones-sala .btn{min-height:48px;padding:11px 5px;font-size:17px}
+}
 /* Compartir la app: botón claro en portada y aviso si se copia el enlace */
 .btn.compartir{padding:12px;font-size:19px;margin:8px 0 2px}
 .aviso-compartir{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
@@ -311,7 +322,7 @@ const popup = document.getElementById('popup');
 let sesion = null; // {codigo, jugadorId, nombre}
 let estado = null;
 let errorMsg = '';
-let ajustesLocal = { categorias: null, tiempo: 30 };
+let ajustesLocal = { categorias: null, tiempo: 30, walkie: true };
 let respuestaBorrador = '';
 let clavePantalla = '';
 let temporizador = null;
@@ -461,6 +472,7 @@ function abrirAjustes(alCrear) {
   const cats = estado ? estado.categorias : [];
   const sel = new Set(ajustesLocal.categorias || (estado ? estado.ajustes.categorias : cats.map((c) => c.id)));
   ajustesLocal.categorias = [...sel];
+  if (estado && ajustesLocal.walkie == null) ajustesLocal.walkie = estado.ajustes.walkie !== false;
   popup.innerHTML = `<div class="popup-fondo" id="popupFondo"><div class="popup" role="dialog" aria-label="Ajustes de la partida">
     <h2>⚙️ Ajustes de la partida</h2>
     ${alCrear && sesion ? `<p class="mini">Tu sala es <strong>${esc(sesion.codigo)}</strong>. Diles el código a los demás para que se unan.</p>` : ''}
@@ -474,11 +486,19 @@ function abrirAjustes(alCrear) {
         <span class="mini-carta" style="background:linear-gradient(150deg,${c.color},${c.color2})">${escena(c.id)}</span>
         ${esc(c.nombre)}<span class="interruptor"><i></i></span>
       </button>`).join('')}</div>
-    <label>Walkie de la sala 🎙️</label>
-    <p class="mini">Abajo tienes el botón del walkie: mantén pulsado para hablar y los demás de la sala te oyen en directo. Con «Manos libres» tocas una vez y el micrófono queda abierto hasta que toques otra vez. Solo se oye dentro de la sala, con cancelación de eco y de ruido. El permiso del micrófono se pide solo la primera vez que hablas.</p>
+    <label>Walkie en la sala 🎙️</label>
+    <button class="cat ${ajustesLocal.walkie ? 'activa' : ''}" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">
+      🎙️ Walkie en la sala<span class="interruptor"><i></i></span>
+    </button>
+    <p class="mini">Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.</p>
     <button class="btn verde" id="guardarAjustes">Guardar</button>
     <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
   </div></div>`;
+  document.getElementById('opWalkie').onclick = (e) => {
+    ajustesLocal.walkie = !ajustesLocal.walkie;
+    e.currentTarget.classList.toggle('activa', ajustesLocal.walkie);
+    e.currentTarget.setAttribute('aria-pressed', String(ajustesLocal.walkie));
+  };
   document.getElementById('opTiempo').onchange = (e) => {
     ajustesLocal.tiempo = Number(e.target.value);
   };
@@ -494,7 +514,7 @@ function abrirAjustes(alCrear) {
   document.getElementById('guardarAjustes').onclick = async () => {
     cerrar();
     if (sesion && estado?.soyAnfitrion) {
-      try { await accion('ajustes', { categorias: ajustesLocal.categorias, tiempo: ajustesLocal.tiempo }); }
+      try { await accion('ajustes', { categorias: ajustesLocal.categorias, tiempo: ajustesLocal.tiempo, walkie: ajustesLocal.walkie }); }
       catch (e) { errorMsg = e.message; pintar(); }
     }
   };
@@ -554,7 +574,7 @@ function pintarPortada() {
       const d = await api('/api/crear', { nombre: nombre() });
       sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
       guardarSesion(); errorMsg = '';
-      ajustesLocal = { categorias: d.estado.ajustes.categorias, tiempo: d.estado.ajustes.tiempo };
+      ajustesLocal = { categorias: d.estado.ajustes.categorias, tiempo: d.estado.ajustes.tiempo, walkie: d.estado.ajustes.walkie !== false };
       recibirEstado(d.estado);
       abrirAjustes(true);
     } catch (e) { errorMsg = e.message; pintarPortada(); }
@@ -576,18 +596,18 @@ function pintarSala() {
   const anfitrion = estado.soyAnfitrion;
   const catsActivas = estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id));
   app.innerHTML = `${cabecera(anfitrion)}
-  <div class="cristal centro">
+  <div class="cristal centro sala-codigo">
     <div class="mini">Código de la sala — díselo a los demás</div>
     <div class="codigo">${esc(estado.codigo)}</div>
-    <div class="pastillas"><span class="pastilla">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span>
+    <div class="pastillas"><span class="pastilla">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>
     ${catsActivas.map((c) => `<span class="pastilla" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}</div>
   </div>
   <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
   <div class="acciones">
   ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
   ${anfitrion
-    ? `<button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
-       <button class="btn secundario" id="cerrarSala">Cerrar la sala</button>`
+    ? `<div class="botones-sala"><button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
+       <button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>`
     : '<p class="espera">Esperando a que el anfitrión empiece…</p>'}
   <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
@@ -691,7 +711,7 @@ function pintarFinal() {
     <svg viewBox="-68 -60 136 140" style="width:92px">${bote(0, 20, 1)}</svg>
   </div>
   <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2><div class="lista-scroll">${listaJugadores(true)}</div></div>
-  <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button>'
+  <div class="acciones">${estado.soyAnfitrion ? '<div class="botones-sala"><button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
   <div class="centro"><button class="enlace" id="compartirApp">📲 Compartir la app</button><button class="enlace" id="salir">Salir de la sala</button></div></div>`;
   enlazarComunes();
@@ -706,7 +726,7 @@ function enlazarComunes() {
   enlazarCompartir();
   const rueda = document.getElementById('btnRueda');
   if (rueda) rueda.onclick = () => {
-    ajustesLocal = { categorias: estado.ajustes.categorias, tiempo: estado.ajustes.tiempo };
+    ajustesLocal = { categorias: estado.ajustes.categorias, tiempo: estado.ajustes.tiempo, walkie: estado.ajustes.walkie !== false };
     abrirAjustes(false);
   };
   const salir = document.getElementById('salir');
@@ -764,10 +784,10 @@ function pintarEstadoWalkie() {
 }
 
 function actualizarWalkie() {
-  const enSala = !!(sesion && estado);
-  barraWalkie.hidden = !enSala;
-  document.body.classList.toggle('con-walkie', enSala);
-  if (!enSala) return;
+  const enSala = !!(sesion && estado && estado.ajustes && estado.ajustes.walkie !== false);
+  if (!enSala) { if (walkie.ws || walkie.codigo) pararWalkie(); barraWalkie.hidden = true; document.body.classList.remove('con-walkie'); return; }
+  barraWalkie.hidden = false;
+  document.body.classList.add('con-walkie');
   if (walkie.codigo !== sesion.codigo) {
     pararWalkie();
     walkie.codigo = sesion.codigo;
