@@ -1005,6 +1005,18 @@ border-radius:18px;padding:16px 18px;font-size:20px;line-height:1.4;font-weight:
 border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-weight:900;margin-right:10px;flex:none}
 #instalaIphone .btn{max-width:460px}
 #instalaIphone .mini{font-size:17px}
+
+/* Animación del bote al abrir (Pedro): pantalla completa, se salta tocando,
+   Empezar siempre visible, no retrasa nada */
+.animacion-bote{position:fixed;inset:0;z-index:60;background:#1e1b4b;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:opacity .45s}
+.animacion-bote video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.tv .animacion-bote video{object-fit:contain}
+.animacion-bote .velo{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(10,6,32,.88));pointer-events:none}
+.animacion-bote .saltar{position:relative;z-index:2;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000;margin:0 0 8px}
+body.tv .animacion-bote .saltar{font-size:26px}
+.animacion-bote .btn{position:relative;z-index:2;width:min(420px,calc(100vw - 40px));min-height:56px;font-size:21px;margin:0 0 calc(26px + env(safe-area-inset-bottom))}
+body.tv .animacion-bote .btn{max-width:640px;min-height:80px;font-size:32px}
+.animacion-bote.fuera{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1620,6 +1632,25 @@ function pintarInicial() {
   const revisarPista = () => { pistaInicial.hidden = !(cajaInicial.scrollHeight > cajaInicial.clientHeight + 4); };
   requestAnimationFrame(revisarPista); setTimeout(revisarPista, 350);
   document.getElementById('empezarInicial').onclick = () => pintarPortada();
+  // Animación del bote (Pedro): solo al abrir, sin sonido, se salta tocando
+  if (!window.__animacionBoteVista) {
+    window.__animacionBoteVista = true;
+    const capa = document.createElement('div');
+    capa.className = 'animacion-bote';
+    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote.mp4" poster="${SERVIDOR_BASE}/bote-poster.jpg" autoplay muted playsinline preload="auto"></video>
+      <div class="velo"></div><p class="saltar">Toca para saltar</p>
+      <button class="btn" id="empezarAnimacion">▶️ Empezar</button>`;
+    document.body.appendChild(capa);
+    const video = capa.querySelector('video');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.removeAttribute('autoplay');
+    video.play?.().catch(() => {});
+    const cerrar = () => { capa.classList.add('fuera'); video.pause(); setTimeout(() => capa.remove(), 500); };
+    capa.addEventListener('click', cerrar);
+    capa.querySelector('#empezarAnimacion').addEventListener('click', e => { e.stopPropagation(); cerrar(); pintarPortada(); });
+    video.addEventListener('ended', cerrar);
+    setTimeout(cerrar, 9500);
+  }
+
 }
 
 function pintarPortada() {
