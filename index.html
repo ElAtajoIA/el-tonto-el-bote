@@ -730,6 +730,54 @@ body.inicial .pasos li{font-size:min(3.85vw,15.2px);padding:9px 11px}
 .popup.ajustes .cat{font-size:14.6px}
 .confirm-texto{font-size:23.5px}
 .ganador-caja .bote-final{width:82px}
+
+/* ===== v4.7 (Pedro): la v4.6 aún no se lee bien, más grande. Zoom de
+   texto del APK de 98 a 106 y tamaños de página un 6-8 % por encima de
+   la v4.6 (en conjunto, en la app, cerca de un 15 % más grande que la
+   v4.6). Botones enteros sin cortarse: columnas minmax(0,…), nowrap y
+   ajustarBotones() mide el texto real y encoge la letra lo justo; se
+   recupera ancho bajando el relleno lateral de la pantalla. ===== */
+main{gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.cabecera-juego{min-height:49px;gap:10px}
+.cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:20px}
+.cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:36px;height:38px}
+.rueda{top:11px;right:14px;width:46px;height:46px;font-size:24px}
+.cristal{padding:16px;border-radius:22px}
+.cristal.sala-codigo{padding:16px}
+.cristal.sala-codigo .mini{font-size:14px}
+.codigo{font-size:min(10.5vw,45px);margin:4px 0 10px;letter-spacing:1px}
+.rodillo-pastillas{height:50px}
+.rodillo-pastillas .pastilla{min-height:42px;padding:8px 14px;font-size:14.5px}
+.zona-lista{padding:16px}
+.zona-lista h2{font-size:19.5px;margin:0 0 8px}
+.rodillo-fila .jugador{padding:8px 12px;gap:10px}
+.rodillo-fila .avatar{width:35px;height:35px;font-size:16px}
+.nombre-linea{font-size:min(4.3vw,16.5px)}
+.puntos-linea{font-size:min(3.5vw,13.5px);margin-top:2px}
+.nombre-jugador .mini{font-size:14px}
+.espera{font-size:16px;margin:0 0 10px}
+.botones-sala{gap:10px}
+.botones-sala .btn{min-height:52px;padding:11px 4px;font-size:min(4.3vw,17px);letter-spacing:0}
+#walkie{width:min(488px,calc(100vw - 28px));padding:11px;gap:6px 10px;border-radius:20px;margin-bottom:calc(12px + env(safe-area-inset-bottom))}
+#walkieEstado{font-size:14.5px;min-height:21px;line-height:21px}
+#btnWalkie,#btnManosLibres{min-height:52px;padding:11px 4px;letter-spacing:0}
+#btnWalkie{font-size:min(4.3vw,16px)}
+#btnManosLibres{font-size:min(4vw,14px)}
+.btn{min-height:52px;padding:11px 14px;font-size:17.5px}
+.mini{font-size:15.5px}
+body.portada .btn{min-height:54px}
+body.portada input[type=text]{min-height:56px;font-size:18.5px}
+body.portada label{font-size:16px}
+body.portada .cabecera-juego .logo-bote{width:clamp(92px,28vw,132px)}
+body.inicial .cabecera-juego .logo-bote{width:min(24vw,96px)}
+body.inicial .pasos li{font-size:min(4.15vw,16.5px);padding:10px 12px}
+.inicial-jugadores{font-size:min(5.3vw,22.5px)}
+.pregunta{font-size:clamp(21px,6vw,27px);padding:18px}
+.grupo .respuesta{font-size:21.5px}
+.popup.ajustes .cat{font-size:16px}
+.popup.ajustes .mini{font-size:14.5px}
+.confirm-texto{font-size:26px}
+.ganador-caja .bote-final{width:90px}
 </style>
 </head>
 <body>
@@ -1112,10 +1160,10 @@ function ajustarBotones() {
     const rango = document.createRange();
     rango.selectNodeContents(btn);
     for (let i = 0; i < 12; i++) {
-      /* Con la letra agrandada el rango puede mentir: manda también
-         el ancho real de desplazamiento del botón. */
-      const anchoTexto = Math.max(rango.getBoundingClientRect().width,
-        btn.scrollWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      /* Solo el ancho real del texto (rango). No usar scrollWidth: nunca
+         baja del ancho del botón, así que encogía la letra siempre,
+         cupiera o no, y los botones se veían diminutos (v4.7). */
+      const anchoTexto = rango.getBoundingClientRect().width;
       if (anchoTexto <= disponible) break;
       const actual = parseFloat(getComputedStyle(btn).fontSize);
       const nuevo = Math.max(8, actual * (disponible / anchoTexto) * 0.96);
