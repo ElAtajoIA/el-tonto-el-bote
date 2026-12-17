@@ -563,6 +563,47 @@ body.inicial .btn.empezar-inicial{flex:none;margin:0;min-height:54px}
 #btnWalkie,#btnManosLibres{min-width:0;white-space:nowrap;overflow:hidden;padding:10px 6px;line-height:1.15}
 #btnWalkie{font-size:min(4.2vw,16px)}
 #btnManosLibres{font-size:min(3.9vw,14px)}
+
+/* ===== v4.3 (Pedro): textos un poquito más pequeños, sin pasarse ===== */
+.cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:19px}
+.cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:34px;height:36px}
+body.portada .cabecera-juego .logo-bote{width:clamp(88px,27vw,126px)}
+body.inicial .cabecera-juego .logo-bote{width:min(23vw,92px)}
+.codigo{font-size:min(10vw,42px)}
+.zona-lista h2{font-size:18.5px}
+.nombre-linea{font-size:min(4vw,15.5px)}
+.puntos-linea{font-size:min(3.3vw,12.5px)}
+.rodillo-fila .avatar{width:33px;height:33px;font-size:15px}
+.espera{font-size:15px}
+.rodillo-pastillas .pastilla{font-size:13.5px}
+.botones-sala .btn{font-size:min(4vw,16px)}
+#walkieEstado{font-size:13.5px}
+.ganador-caja .bote-final{width:84px}
+
+/* v4.3b: en general más pequeño todo (Pedro), sin pasarse */
+main{gap:10px}
+.cristal{padding:15px}
+.btn{min-height:48px;padding:10px 14px;font-size:16px}
+body.portada .btn{min-height:50px}
+body.portada input[type=text]{min-height:52px;font-size:17px}
+body.portada label{font-size:15px}
+body.inicial .pasos li{font-size:min(3.9vw,15.5px);padding:9px 11px}
+.inicial-jugadores{font-size:min(5vw,21px)}
+.pregunta{font-size:clamp(20px,5.6vw,25px);padding:18px}
+.ronda-reloj .ronda-linea{font-size:14.5px}
+.reloj svg{width:38px;height:38px}.reloj .numero{font-size:27px;min-width:42px}
+.respuesta-caja label{font-size:15px}
+.respuesta-caja input[type=text]{min-height:50px;font-size:17px}
+.pregunta-revelada{font-size:19.5px}
+.grupo .respuesta{font-size:20px}
+.final-nombre{font-size:clamp(32px,10vw,44px)}
+.ganador-caja .corona{font-size:36px}
+.popup.ajustes .cat{font-size:15px}
+.confirm-texto{font-size:24px}
+.botones-sala .btn{min-height:48px}
+#btnWalkie,#btnManosLibres{min-height:48px}
+#btnWalkie{font-size:min(4vw,15px)}#btnManosLibres{font-size:min(3.7vw,13px)}
+.rueda{width:44px;height:44px}
 </style>
 </head>
 <body>
