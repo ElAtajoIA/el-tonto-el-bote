@@ -604,6 +604,47 @@ body.inicial .pasos li{font-size:min(3.9vw,15.5px);padding:9px 11px}
 #btnWalkie,#btnManosLibres{min-height:48px}
 #btnWalkie{font-size:min(4vw,15px)}#btnManosLibres{font-size:min(3.7vw,13px)}
 .rueda{width:44px;height:44px}
+
+/* ===== v4.4 (Pedro): claramente más pequeño de verdad. La bajada de v4.3
+   no se notaba en su móvil y los botones seguían cortados con su letra
+   agrandada. Freno al inflado automático de letra de Android y tamaños
+   un 15-20 % menores en sala, walkie y cabecera. ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.cabecera-juego{min-height:36px;gap:8px}
+.cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:16px}
+.cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:28px;height:30px}
+.rueda{top:8px;right:12px;width:38px;height:38px;font-size:19px}
+.cristal{padding:12px;border-radius:18px}
+.cristal.sala-codigo{padding:12px}
+.cristal.sala-codigo .mini{font-size:11.5px}
+.codigo{font-size:min(8.5vw,34px);margin:2px 0 8px;letter-spacing:1px}
+.rodillo-pastillas{height:38px}
+.rodillo-pastillas .pastilla{min-height:32px;padding:5px 10px;font-size:11.5px}
+.zona-lista{padding:12px}
+.zona-lista h2{font-size:16px;margin:0 0 6px}
+.rodillo-fila .jugador{padding:5px 10px;gap:8px}
+.rodillo-fila .avatar{width:28px;height:28px;font-size:13px}
+.nombre-linea{font-size:min(3.6vw,14px)}
+.puntos-linea{font-size:min(3vw,11.5px);margin-top:2px}
+.espera{font-size:13.5px;margin:0 0 8px}
+.botones-sala{gap:8px}
+.botones-sala .btn{min-height:44px;padding:8px 4px;font-size:min(3.6vw,14.5px);letter-spacing:0}
+#walkie{width:min(488px,calc(100vw - 24px));padding:8px;gap:4px 8px;border-radius:16px;margin-bottom:calc(8px + env(safe-area-inset-bottom))}
+#walkieEstado{font-size:12px;min-height:16px;line-height:16px}
+#btnWalkie,#btnManosLibres{min-height:44px;padding:8px 4px;letter-spacing:0}
+#btnWalkie{font-size:min(3.6vw,14px)}
+#btnManosLibres{font-size:min(3.3vw,12.5px)}
+.btn{min-height:44px;padding:9px 12px;font-size:15px}
+body.portada .btn{min-height:46px}
+body.portada .cabecera-juego .logo-bote{width:clamp(76px,23vw,108px)}
+body.inicial .cabecera-juego .logo-bote{width:min(20vw,80px)}
+body.inicial .pasos li{font-size:min(3.6vw,14.5px);padding:8px 10px}
+.inicial-jugadores{font-size:min(4.6vw,19px)}
+.pregunta{font-size:clamp(18px,5vw,23px);padding:14px}
+.grupo .respuesta{font-size:18px}
+.popup.ajustes .cat{font-size:14px}
+.confirm-texto{font-size:21px}
 </style>
 </head>
 <body>
@@ -985,11 +1026,16 @@ function ajustarBotones() {
     if (disponible <= 0) return;
     const rango = document.createRange();
     rango.selectNodeContents(btn);
-    for (let i = 0; i < 6; i++) {
-      const anchoTexto = rango.getBoundingClientRect().width;
+    for (let i = 0; i < 12; i++) {
+      /* Con la letra agrandada el rango puede mentir: manda también
+         el ancho real de desplazamiento del botón. */
+      const anchoTexto = Math.max(rango.getBoundingClientRect().width,
+        btn.scrollWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
       if (anchoTexto <= disponible) break;
       const actual = parseFloat(getComputedStyle(btn).fontSize);
-      btn.style.fontSize = Math.max(10, actual * (disponible / anchoTexto) * 0.97) + 'px';
+      const nuevo = Math.max(8, actual * (disponible / anchoTexto) * 0.96);
+      if (nuevo >= actual - 0.1) { btn.style.fontSize = Math.max(8, actual - 1) + 'px'; }
+      else btn.style.fontSize = nuevo + 'px';
     }
   });
 }
@@ -1160,7 +1206,7 @@ function pintar() {
   ({ sala: pintarSala, pregunta: pintarPregunta, revelacion: pintarRevelacion, final: pintarFinal }[estado.fase] || pintarSala)();
   enlazarRodilloJugadores();
   enlazarRodilloPastillas();
-  requestAnimationFrame(ajustarBotones);setTimeout(ajustarBotones,350);
+  requestAnimationFrame(ajustarBotones);setTimeout(ajustarBotones,120);setTimeout(ajustarBotones,350);setTimeout(ajustarBotones,900);
 }
 
 function marcarPantalla(nombre) {
