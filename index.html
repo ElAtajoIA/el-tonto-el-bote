@@ -825,6 +825,21 @@ body.pantalla-revelacion .zona-respuestas{flex:1 1 auto;min-height:0}
  .rodillo-pastillas{height:40px}
  .rodillo-pastillas .pastilla{min-height:36px;padding:6px 12px}
 }
+
+/* ===== Inicial (Pedro, 2026-12-17): quedaba un hueco vacío grande abajo
+   dentro de la tarjeta de pasos, «no es estético». Los 6 pasos se
+   reparten ahora todo el alto de la tarjeta en filas iguales, con el
+   texto centrado en su fila. Sin tocar tamaños de letra: en móviles
+   cortos cada fila conserva su alto mínimo de contenido y la tarjeta
+   sigue deslizándose con el dedo; Empezar queda visible abajo. ===== */
+body.inicial .pasos{flex:1 1 auto;grid-auto-rows:1fr;align-content:stretch}
+body.inicial .pasos li{align-items:center}
+/* Y título y bote un poco más grandes para que la cabecera baje un poco
+   (Pedro). Solo en la inicial; el título sigue entero en una línea:
+   ajustarTituloPortada() mide el texto real y lo encoge lo justo si con
+   la letra agrandada no cupiera. */
+body.inicial .cabecera-juego h1{font-size:min(6vw,28px)}
+body.inicial .cabecera-juego .logo-bote{width:min(28vw,112px)}
 </style>
 </head>
 <body>
