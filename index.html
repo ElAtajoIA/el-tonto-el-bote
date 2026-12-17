@@ -1637,7 +1637,7 @@ function pintarInicial() {
     window.__animacionBoteVista = true;
     const capa = document.createElement('div');
     capa.className = 'animacion-bote';
-    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote.mp4" poster="${SERVIDOR_BASE}/bote-poster.jpg" autoplay muted playsinline preload="auto"></video>
+    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote.mp4?v=2" poster="${SERVIDOR_BASE}/bote-poster.jpg?v=2" autoplay muted playsinline preload="auto"></video>
       <div class="velo"></div><p class="saltar">Toca para saltar</p>
       <button class="btn" id="empezarAnimacion">▶️ Empezar</button>`;
     document.body.appendChild(capa);
