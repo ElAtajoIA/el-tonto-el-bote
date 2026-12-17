@@ -645,6 +645,47 @@ body.inicial .pasos li{font-size:min(3.6vw,14.5px);padding:8px 10px}
 .grupo .respuesta{font-size:18px}
 .popup.ajustes .cat{font-size:14px}
 .confirm-texto{font-size:21px}
+
+/* ===== v4.5 (Pedro): la v4.4 se pasó de pequeña. Punto intermedio entre
+   v4.3 y v4.4: cada tamaño a mitad de camino entre ambas, y en el APK
+   el zoom de texto pasa de 85 a 92 (mitad entre 85 y 100). Los botones
+   siguen enteros: columnas minmax(0,…), nowrap y ajustarBotones() mide
+   el texto real y encoge la letra lo justo hasta que quepa. ===== */
+main{gap:9px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.cabecera-juego{min-height:42px;gap:9px}
+.cabecera-juego h1,body:not(.portada) .cabecera-juego h1{font-size:17.5px}
+.cabecera-juego .logo-bote,body:not(.portada) .cabecera-juego .logo-bote{width:31px;height:33px}
+.rueda{top:10px;right:14px;width:41px;height:41px;font-size:21px}
+.cristal{padding:14px;border-radius:19px}
+.cristal.sala-codigo{padding:14px}
+.cristal.sala-codigo .mini{font-size:12.2px}
+.codigo{font-size:min(9.2vw,38px);margin:3px 0 9px}
+.rodillo-pastillas{height:42px}
+.rodillo-pastillas .pastilla{min-height:36px;padding:6px 12px;font-size:12.5px}
+.zona-lista{padding:14px}
+.zona-lista h2{font-size:17.2px;margin:0 0 7px}
+.rodillo-fila .jugador{padding:6px 11px;gap:9px}
+.rodillo-fila .avatar{width:31px;height:31px;font-size:14px}
+.nombre-linea{font-size:min(3.8vw,14.8px)}
+.puntos-linea{font-size:min(3.15vw,12px)}
+.espera{font-size:14.2px;margin:0 0 9px}
+.botones-sala{gap:9px}
+.botones-sala .btn{min-height:46px;padding:9px 5px;font-size:min(3.8vw,15.2px)}
+#walkie{width:min(488px,calc(100vw - 28px));padding:9px;gap:5px 9px;border-radius:18px;margin-bottom:calc(10px + env(safe-area-inset-bottom))}
+#walkieEstado{font-size:12.8px;min-height:18px;line-height:18px}
+#btnWalkie,#btnManosLibres{min-height:46px;padding:9px 5px}
+#btnWalkie{font-size:min(3.8vw,14.5px)}
+#btnManosLibres{font-size:min(3.5vw,12.8px)}
+.btn{min-height:46px;padding:10px 13px;font-size:15.5px}
+body.portada .btn{min-height:48px}
+body.portada .cabecera-juego .logo-bote{width:clamp(82px,25vw,117px)}
+body.inicial .cabecera-juego .logo-bote{width:min(21.5vw,86px)}
+body.inicial .pasos li{font-size:min(3.75vw,15px);padding:8.5px 10.5px}
+.inicial-jugadores{font-size:min(4.8vw,20px)}
+.pregunta{font-size:clamp(19px,5.3vw,24px);padding:16px}
+.grupo .respuesta{font-size:19px}
+.popup.ajustes .cat{font-size:14.5px}
+.confirm-texto{font-size:22.5px}
 </style>
 </head>
 <body>
