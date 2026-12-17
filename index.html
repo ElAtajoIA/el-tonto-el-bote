@@ -958,10 +958,10 @@ body.tv .confirm-bote{width:110px}
 body.tv .confirm-titulo{font-size:30px}
 body.tv .confirm-texto{font-size:40px}
 body.tv .confirm-botones .btn{min-height:76px;font-size:28px}
-/* Walkie en la tele (beta, como en el móvil) */
-body.tv #walkie{width:min(980px,calc(100vw - 6.8vw));padding:16px;gap:10px 16px;margin:0 auto 2.2vh}
-body.tv #walkieEstado{font-size:22px;min-height:30px}
-body.tv #btnWalkie,body.tv #btnManosLibres{min-height:68px;font-size:25px}
+/* Sin walkie en la tele (Pedro, 2026-12-17): la tele no tiene micro;
+   el walkie se queda solo en los móviles. */
+body.tv #walkie,body.tv #btnWalkie,body.tv #btnManosLibres,body.tv .fila-walkie,body.tv .nota-walkie,
+body.tv .pastilla[data-info-pastilla="walkie"],body.tv .paso-walkie{display:none!important}
 
 /* QR en la tele: descarga de la app en la inicial y acceso a la sala.
    En el móvil no se ven (display:none fuera de body.tv). */
@@ -1331,7 +1331,7 @@ function abrirAjustes(alCrear) {
       <button class="walkie-toggle" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">🎙️ Walkie en la sala (beta)</button><button class="btn-info" id="infoWalkie" aria-label="Información sobre el walkie">ℹ️</button>
       <button class="walkie-toggle" id="opWalkieSwitch" aria-pressed="${!!ajustesLocal.walkie}" aria-label="Activar o apagar el walkie"><span class="interruptor"><i></i></span></button>
     </div>
-    <p class="mini" style="margin:6px 2px 0">🎙️ Walkie en beta: estamos probándolo. En algunos móviles puede fallar el altavoz o el manos libres; el juego funciona igual sin él.</p>
+    <p class="mini nota-walkie" style="margin:6px 2px 0">🎙️ Walkie en beta: estamos probándolo. En algunos móviles puede fallar el altavoz o el manos libres; el juego funciona igual sin él.</p>
     <div class="botones-ajustes">
       <button class="btn verde" id="guardarAjustes">Guardar</button>
       <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
@@ -1613,7 +1613,7 @@ function pintarInicial() {
       <li><span class="num">3</span><span>👥 Responde como la mayoría para no sumar.</span></li>
       <li><span class="num">4</span><span>🛢️ El que responde distinto se lleva el punto de tonto.</span></li>
       <li><span class="num">5</span><span>🏁 A los 10 puntos se termina: ese es El Tonto el Bote.</span></li>
-      <li><span class="num">6</span><span>🎙️ Walkie en la sala, si el anfitrión lo elige.</span></li>
+      <li class="paso-walkie"><span class="num">6</span><span>🎙️ Walkie en la sala, si el anfitrión lo elige.</span></li>
     </ol>
     <div class="qr-tv"><div class="qr-titulo">📲 1. Descarga la app en tu móvil</div>
       <div class="qr-par">
@@ -1895,6 +1895,7 @@ function pintarEstadoWalkie() {
 }
 
 function actualizarWalkie() {
+  if (MODO_TV) { barraWalkie.hidden = true; document.body.classList.remove('con-walkie'); return; }
   const enSala = !!(sesion && estado && estado.ajustes && estado.ajustes.walkie !== false);
   if (!enSala) { if (walkie.ws || walkie.codigo) pararWalkie(); barraWalkie.hidden = true; document.body.classList.remove('con-walkie'); return; }
   barraWalkie.hidden = false;
