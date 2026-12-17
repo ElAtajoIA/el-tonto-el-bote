@@ -1,0 +1,15 @@
+{
+  "name": "El tonto el bote",
+  "short_name": "Tonto el Bote",
+  "description": "Juego de preguntas en grupo: responde como la mayoría… o llévate el punto de tonto.",
+  "lang": "es",
+  "start_url": "https://elatajoia.github.io/el-tonto-el-bote/",
+  "scope": "https://elatajoia.github.io/el-tonto-el-bote/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    { "src": "https://elatajoia.github.io/el-tonto-el-bote/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

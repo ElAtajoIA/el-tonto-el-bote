@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1e1b4b">
+<link rel="manifest" href="https://elatajoia.github.io/el-tonto-el-bote/manifest.webmanifest">
+<link rel="apple-touch-icon" href="https://elatajoia.github.io/el-tonto-el-bote/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tonto el Bote">
 <title>El Tonto el Bote</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231e1b4b%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%234c1d95%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23831843%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27l%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238fa1b8%27%2F%3E%3Cstop%20offset%3D%27.25%27%20stop-color%3D%27%23f8fafc%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23c3d0df%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237488a3%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2720%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M24%2026h52l-3%2056q-1%208-10%208H37q-9%200-10-8z%27%20fill%3D%27url%28%23l%29%27%20stroke%3D%27%2364748b%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M26%2040q24%205%2048%200M26%2052q24%205%2048%200M27%2064q23%205%2046%200%27%20stroke%3D%27%238fa1b8%27%20stroke-width%3D%272.4%27%20fill%3D%27none%27%20opacity%3D%27.7%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2726%27%20rx%3D%2726%27%20ry%3D%277%27%20fill%3D%27%23e2e8f0%27%20stroke%3D%27%2364748b%27%20stroke-width%3D%273%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2726%27%20rx%3D%2719%27%20ry%3D%274.4%27%20fill%3D%27%23475569%27%2F%3E%3Cpath%20d%3D%27M33%2040l13%206M67%2040l-13%206%27%20stroke%3D%27%23111827%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2741%27%20cy%3D%2752%27%20r%3D%273.6%27%20fill%3D%27%23111827%27%2F%3E%3Ccircle%20cx%3D%2759%27%20cy%3D%2752%27%20r%3D%273.6%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M36%2060q8%2015%2020%2011%208-3%2013-12%27%20stroke%3D%27%23111827%27%20stroke-width%3D%274%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Crect%20x%3D%2735%27%20y%3D%2776%27%20width%3D%2730%27%20height%3D%2710%27%20rx%3D%274%27%20fill%3D%27%23fff7ed%27%20stroke%3D%27%23ec4899%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -840,6 +845,166 @@ body.inicial .pasos li{align-items:center}
    la letra agrandada no cupiera. */
 body.inicial .cabecera-juego h1{font-size:min(6vw,28px)}
 body.inicial .cabecera-juego .logo-bote{width:min(28vw,112px)}
+
+/* ===== Versión TV (Pedro, 2026-12-17): modo ?tv=1 o tele detectada.
+   Pantalla grande 16:9 legible desde el sofá y navegable con el mando
+   (flechas + OK, foco bien visible). Solo cambia body.tv: el móvil
+   queda exactamente como estaba. ===== */
+body.tv main{max-width:1720px;width:100%;padding:2.4vh 3.4vw 2.4vh;gap:1.8vh}
+body.tv .btn{font-size:27px;min-height:68px;padding:16px 22px;border-radius:20px}
+body.tv input[type=text]{font-size:29px;padding:18px 22px;border-radius:20px}
+body.tv label{font-size:23px;margin:18px 0 8px}
+body.tv .mini{font-size:21px}
+body.tv .espera{font-size:24px;text-align:center}
+body.tv .aviso{font-size:26px;padding:20px}
+body.tv .error{font-size:24px;padding:16px}
+/* Foco del mando: imposible no ver dónde estás */
+body.tv button:focus,body.tv input:focus,body.tv select:focus,body.tv [tabindex]:focus{
+  outline:5px solid #fde68a;outline-offset:3px;box-shadow:0 0 0 9px rgba(253,230,138,.35),0 14px 34px rgba(0,0,0,.45);
+  position:relative;z-index:6}
+body.tv .rueda{width:64px;height:64px;font-size:32px;top:2.2vh;right:3.4vw}
+/* Cabecera */
+body.tv .cabecera-juego{gap:18px;padding-right:84px;margin-bottom:0}
+body.tv .cabecera-juego .logo-bote{width:62px;height:64px}
+body.tv .cabecera-juego h1{font-size:38px}
+body.tv.portada .cabecera-juego{max-width:1180px;width:100%;margin:0 auto}
+body.tv.portada .cabecera-juego h1{font-size:66px}
+body.tv.portada .cabecera-juego .sub{font-size:27px;margin-top:10px}
+body.tv.portada .cabecera-juego .logo-bote{width:190px;height:auto;margin-top:0}
+body.tv.portada main{justify-content:center}
+body.tv.portada .cristal{max-width:920px;width:100%;margin:0 auto;padding:30px 36px}
+body.tv.portada .btn{min-height:72px;font-size:29px}
+body.tv.portada input[type=text]{min-height:72px;font-size:30px}
+body.tv.portada label{font-size:24px}
+/* Inicial: pasos en dos columnas, sin hueco */
+body.tv.inicial .cristal.inicial-caja{max-width:1500px;width:100%;margin:auto;padding:30px 38px}
+body.tv .inicial-jugadores{font-size:38px}
+body.tv.inicial .pasos{grid-template-columns:1fr 1fr;gap:16px}
+body.tv.inicial .pasos li{font-size:27px;padding:20px 22px;line-height:1.35}
+body.tv .empezar-inicial{max-width:640px;width:100%;margin:0 auto;align-self:center;font-size:32px;min-height:80px}
+/* Sala: código gigante a la izquierda, jugadores a la derecha */
+body.tv.pantalla-sala main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto 1fr auto;align-items:stretch}
+body.tv.pantalla-sala .cabecera-juego{grid-column:1/-1}
+body.tv.pantalla-sala .sala-codigo{grid-column:2;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px}
+body.tv.pantalla-sala .sala-codigo .mini{font-size:24px}
+body.tv .codigo{font-size:min(5.4vw,104px);letter-spacing:4px;white-space:nowrap;margin:14px 0 22px}
+body.tv .rodillo-pastillas{height:auto;min-height:64px}
+body.tv .rodillo-pastillas-vista{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;overflow:visible}
+body.tv .rodillo-pastillas-espacio,body.tv .rodillo-pista-lado{display:none}
+body.tv .rodillo-pastillas .pastilla{min-height:52px;padding:12px 20px;font-size:22px}
+body.tv .zona-lista{padding:24px 28px}
+body.tv.pantalla-sala .zona-lista{grid-column:1;grid-row:2}
+body.tv .zona-lista h2{font-size:30px;margin:0 0 14px}
+body.tv.pantalla-sala .acciones,body.tv.pantalla-revelacion .acciones,body.tv.pantalla-final .acciones{grid-column:1/-1}
+body.tv .botones-sala{gap:18px}
+body.tv .botones-sala .btn{min-height:76px;font-size:30px}
+/* Jugadores: lista plana grande, sin efecto rodillo (en la tele manda el mando) */
+body.tv .rodillo-jugadores{flex:1 1 auto;max-height:none;min-height:0}
+body.tv .rodillo-vista{-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+body.tv .rodillo-espacio{display:none}
+body.tv .rodillo-pista{display:none}
+body.tv .rodillo-fila{height:76px;padding:5px 0;transform:none!important;opacity:1!important}
+body.tv .rodillo-fila .jugador{padding:10px 18px;gap:16px;border-radius:20px}
+body.tv .rodillo-fila .avatar{width:50px;height:50px;font-size:24px}
+body.tv .nombre-linea{font-size:27px}
+body.tv .puntos-linea{font-size:20px}
+body.tv .nombre-jugador .mini{font-size:20px}
+body.tv .expulsar{font-size:20px;padding:12px 18px;border-radius:14px}
+/* Pregunta: carta a la izquierda, respuesta y jugadores a la derecha */
+body.tv.pantalla-pregunta main{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto auto auto 1fr auto;align-items:stretch}
+body.tv.pantalla-pregunta .cabecera-juego,body.tv.pantalla-pregunta .ronda-reloj{grid-column:1/-1}
+body.tv.pantalla-pregunta .carta-zona{grid-row:3/5;align-self:center;justify-self:center;width:min(460px,44vh,40vw);max-width:none;height:min(644px,61.6vh,56vw);min-height:0;margin:auto}
+body.tv.pantalla-pregunta .respuesta-caja,body.tv.pantalla-pregunta .aviso{grid-column:2;grid-row:3;align-self:start}
+body.tv.pantalla-pregunta .zona-lista{grid-column:2;grid-row:4;min-height:0}
+body.tv.pantalla-pregunta .btn.forzar{grid-column:1/-1;grid-row:5}
+body.tv .ronda-linea{font-size:26px}
+body.tv .reloj .numero{font-size:54px;min-width:90px}
+body.tv .reloj svg{width:76px;height:76px}
+body.tv .pregunta{font-size:41px;padding:30px;line-height:1.3}
+body.tv .cara .cabecera{font-size:27px;padding:18px}
+body.tv .dorso .nombre-cat{font-size:36px}
+body.tv .dorso .titulo-juego{font-size:20px}
+body.tv .respuesta-caja{padding:24px 28px}
+body.tv .respuesta-caja label{font-size:25px}
+/* Revelación y final: respuestas/ganador a la izquierda, marcador a la derecha */
+body.tv.pantalla-revelacion main,body.tv.pantalla-final main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto 1fr auto;align-items:stretch}
+body.tv.pantalla-revelacion .cabecera-juego,body.tv.pantalla-final .cabecera-juego{grid-column:1/-1}
+body.tv .pregunta-revelada{font-size:36px;line-height:1.3;margin:8px 0 18px}
+body.tv .grupo{padding:18px 22px;margin:0 0 14px;border-radius:22px}
+body.tv .grupo .respuesta{font-size:34px}
+body.tv .grupo .mini{font-size:22px}
+body.tv .sello{font-size:20px;padding:5px 16px}
+body.tv .ganador-caja{display:flex;flex-direction:column;justify-content:center;padding:30px}
+body.tv .ganador-caja .corona{font-size:64px}
+body.tv .final-nombre{font-size:78px}
+body.tv .ganador-caja .bote-final{width:150px;margin:10px auto 0}
+/* Ajustes y confirmaciones centrados y grandes */
+body.tv .popup-fondo{align-items:center;padding:3vh 3vw}
+body.tv .popup{max-width:1180px;width:100%;border-radius:30px;padding:34px 40px;max-height:92dvh}
+body.tv .popup h2{font-size:38px}
+body.tv .popup select{font-size:27px;padding:18px 22px}
+body.tv #opCats{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
+body.tv .popup.ajustes .cat{font-size:25px;padding:14px 16px}
+body.tv .popup.ajustes .mini{font-size:21px}
+body.tv .cat .mini-carta{width:64px;height:84px}
+body.tv .interruptor{width:72px;height:40px}
+body.tv .interruptor i{width:34px;height:34px}
+body.tv .cat.activa .interruptor i,body.tv .fila-walkie.activa .interruptor i{left:35px}
+body.tv .fila-walkie{font-size:25px;padding:14px 16px}
+body.tv .botones-ajustes .btn{min-height:72px;font-size:28px}
+body.tv .confirm-caja{max-width:760px;padding:40px 44px}
+body.tv .confirm-bote{width:110px}
+body.tv .confirm-titulo{font-size:30px}
+body.tv .confirm-texto{font-size:40px}
+body.tv .confirm-botones .btn{min-height:76px;font-size:28px}
+/* Walkie en la tele (beta, como en el móvil) */
+body.tv #walkie{width:min(980px,calc(100vw - 6.8vw));padding:16px;gap:10px 16px;margin:0 auto 2.2vh}
+body.tv #walkieEstado{font-size:22px;min-height:30px}
+body.tv #btnWalkie,body.tv #btnManosLibres{min-height:68px;font-size:25px}
+
+/* QR en la tele: descarga de la app en la inicial y acceso a la sala.
+   En el móvil no se ven (display:none fuera de body.tv). */
+.qr-tv{display:none}
+body.tv .qr-tv{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+body.tv .qr-tv img{width:300px;height:300px;background:#fff;border-radius:24px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+body.tv .qr-tv .qr-titulo{font-size:29px;font-weight:900;line-height:1.25}
+body.tv .qr-tv .qr-mini{font-size:21px;opacity:.92;line-height:1.3}
+body.tv.inicial .cristal.inicial-caja{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:10px 34px;align-items:center}
+body.tv.inicial .inicial-jugadores{grid-column:1/-1}
+body.tv.inicial .pasos{grid-column:1;grid-template-columns:1fr}
+body.tv.inicial .qr-tv{grid-column:2;grid-row:2}
+body.tv.pantalla-sala .qr-tv img{width:224px;height:224px}
+body.tv.pantalla-sala main{padding-top:1.5vh;padding-bottom:1.5vh}
+body.tv.pantalla-sala .codigo{font-size:min(4.7vw,90px);margin:8px 0 14px}
+body.tv.pantalla-sala .qr-tv .qr-titulo{font-size:25px}
+
+/* Dos QR en la inicial de la tele: Android e iPhone, sin explicar diferencia */
+body.tv.inicial .cristal.inicial-caja{grid-template-columns:minmax(0,1fr) 580px}
+body.tv .qr-par{display:flex;gap:26px;justify-content:center}
+body.tv .qr-bloque{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:272px}
+body.tv.inicial .qr-tv img{width:238px;height:238px}
+body.tv.inicial .qr-tv .qr-titulo{font-size:25px}
+body.tv.inicial .qr-tv .qr-mini{font-size:19px}
+/* Aviso suave de descarga/acceso directo en iPhone (web móvil) */
+#avisoIphone{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;
+background:linear-gradient(170deg,#312e81,#581c87);border:1px solid rgba(255,255,255,.35);border-radius:22px;
+padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.5);font-size:17px;line-height:1.4}
+#avisoIphone strong{font-size:19px}
+#avisoIphone .btn{margin:12px 0 0}
+body.tv #avisoIphone{display:none}
+
+/* Pantalla de instalación iPhone (desde el QR de la tele) */
+#instalaIphone{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#1e1b4b,#4c1d95 55%,#831843);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 22px;text-align:center}
+#instalaIphone img{width:120px;height:120px;border-radius:28px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#instalaIphone h2{font-size:32px;margin:0;line-height:1.2}
+#instalaIphone .pasos-instala{list-style:none;margin:0;padding:0;display:grid;gap:12px;width:100%;max-width:460px;text-align:left}
+#instalaIphone .pasos-instala li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+border-radius:18px;padding:16px 18px;font-size:20px;line-height:1.4;font-weight:700}
+#instalaIphone .pasos-instala .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-weight:900;margin-right:10px;flex:none}
+#instalaIphone .btn{max-width:460px}
+#instalaIphone .mini{font-size:17px}
 </style>
 </head>
 <body>
@@ -857,6 +1022,15 @@ body.inicial .cabecera-juego .logo-bote{width:min(28vw,112px)}
 </div>
 <script>
 'use strict';
+/* Modo TV: ?tv=1 (la app de la tele) o navegador de tele detectado.
+   Solo añade la clase tv al body: diseño grande y mando. El móvil,
+   sin ese parámetro y sin ser tele, queda exactamente igual. */
+const MODO_TV = new URLSearchParams(location.search).has('tv')
+  || /Android TV|GoogleTV|SmartTV|SMART-TV|BRAVIA|AFT[A-Z0-9]|CrKey|Web0S|Tizen/i.test(navigator.userAgent);
+if (MODO_TV) document.body.classList.add('tv');
+/* Sala precargada desde el QR de la tele: ?sala=BOTE-1234 */
+const SALA_QR = (() => { const v = (new URLSearchParams(location.search).get('sala') || '').toUpperCase().trim();
+  return /^BOTE-\d{4}$/.test(v) ? v : ''; })();
 /* Alto real visible: la pantalla no se desplaza. Sin escuchar el scroll del
    visualViewport (al arrastrar cambiaba el alto y la página "saltaba"). */
 let anchoPrevio=innerWidth;
@@ -1196,6 +1370,7 @@ function cabecera(conRueda) {
 /* Título de portada entero en una línea junto al bote: si con la letra
    agrandada del móvil no cabe, se encoge lo justo hasta que quepa */
 function ajustarTituloPortada() {
+  if (MODO_TV) return;
   const h1 = document.querySelector('body.portada .cabecera-juego h1');
   if (!h1) return;
   h1.style.fontSize = '';
@@ -1214,6 +1389,7 @@ function ajustarTituloPortada() {
 /* Botones de sala y walkie enteros en una línea: con la letra agrandada
    del móvil se encoge la letra lo justo hasta que el texto quepa. */
 function ajustarBotones() {
+  if (MODO_TV) return;
   document.querySelectorAll('.botones-sala .btn,#btnWalkie,#btnManosLibres').forEach((btn) => {
     if (!btn.clientWidth) return;
     btn.style.fontSize = '';
@@ -1426,6 +1602,16 @@ function pintarInicial() {
       <li><span class="num">5</span><span>🏁 A los 10 puntos se termina: ese es El Tonto el Bote.</span></li>
       <li><span class="num">6</span><span>🎙️ Walkie en la sala, si el anfitrión lo elige.</span></li>
     </ol>
+    <div class="qr-tv"><div class="qr-titulo">📲 1. Descarga la app en tu móvil</div>
+      <div class="qr-par">
+        <div class="qr-bloque"><div class="qr-titulo">Android</div>
+          <img src="${SERVIDOR_BASE}/api/qr.svg?tipo=play" alt="QR para descargar El tonto el bote en Google Play">
+          <div class="qr-mini"><strong>Si no puedes leer el QR, busca «El tonto el bote» en Google Play</strong></div></div>
+        <div class="qr-bloque"><div class="qr-titulo">iPhone</div>
+          <img src="${SERVIDOR_BASE}/api/qr.svg?tipo=web" alt="QR para descargar el acceso directo de El tonto el bote en iPhone">
+          <div class="qr-mini">Escanea y sigue los pasos<br>para dejarlo en tu pantalla.</div></div>
+      </div>
+      <div class="qr-mini">Después crea la sala aquí y cada uno entra con su QR.</div></div>
   </div>
   <button class="btn empezar-inicial" id="empezarInicial">▶️ Empezar</button>`;
   requestAnimationFrame(ajustarTituloPortada);setTimeout(ajustarTituloPortada,350);
@@ -1443,11 +1629,12 @@ function pintarPortada() {
   document.body.classList.remove('inicial');
   app.innerHTML = `${cabecera(false)}
   <div class="cristal">
+    ${SALA_QR ? `<div class="aviso">📲 Sala ${esc(SALA_QR)}: escribe tu nombre y pulsa «Unirme a la sala».</div>` : ''}
     <label for="nombre">Tu nombre</label>
     <input type="text" id="nombre" maxlength="20" placeholder="Ej.: Pedro" value="${esc(sesion?.nombre || '')}" autocomplete="name">
     <button class="btn" id="crear">🎉 Crear sala</button>
     <label for="codigo">¿Te han dado un código?</label>
-    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase">
+    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase" value="${esc(SALA_QR)}">
     <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
     <p class="mini centro">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>
     <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>
@@ -1488,6 +1675,9 @@ function pintarSala() {
     <div class="mini">Código de la sala — díselo a los demás</div>
     <div class="codigo">${esc(estado.codigo)}</div>
     <div class="rodillo-pastillas"><div class="rodillo-pastillas-vista" aria-label="Tiempo, walkie y categorías elegidas: desliza de lado"><div class="rodillo-pastillas-espacio"></div><span class="pastilla" data-info-pastilla="tiempo">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla" data-info-pastilla="walkie">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>${catsActivas.map((c) => `<span class="pastilla" data-info-pastilla="${c.id}" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}<div class="rodillo-pastillas-espacio"></div></div><div class="rodillo-pista-lado">›</div></div>
+    <div class="qr-tv"><div class="qr-titulo">📲 2. Escanea para entrar</div>
+      <img src="${SERVIDOR_BASE}/api/qr.svg?sala=${esc(estado.codigo)}" alt="QR para entrar en la sala ${esc(estado.codigo)}">
+      <div class="qr-mini">O escribe el código en tu móvil.</div></div>
   </div>
   <div class="cristal zona-lista"><h2>Jugadores (${estado.jugadores.length}/25)</h2>${listaJugadores(true)}</div>
   <div class="acciones">
@@ -1512,7 +1702,7 @@ function pintarPregunta() {
   <div class="ronda-reloj"><p class="ronda-linea">Ronda ${estado.ronda} · Respondido ${p.respondidos}/${estado.jugadores.length}</p>
   <div id="zonaReloj"></div></div>
   <div class="carta-zona"><div class="carta ${p.volteada ? 'volteada' : ''}" id="carta">
-    <div class="cara dorso" id="dorso" style="background:linear-gradient(155deg,${p.color},${p.color2})">
+    <div class="cara dorso" id="dorso" ${MODO_TV ? 'tabindex="0" role="button" aria-label="Ver la pregunta"' : ''} style="background:linear-gradient(155deg,${p.color},${p.color2})">
       ${escena(p.categoriaId)}
       <div class="nombre-cat">${esc(p.categoria.toUpperCase())}</div>
       <div class="titulo-juego">EL TONTO EL BOTE</div>
@@ -1532,7 +1722,7 @@ function pintarPregunta() {
   <div class="cristal zona-lista">${listaJugadores(false)}</div>
   ${estado.soyAnfitrion ? '<button class="btn secundario forzar" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
   const dorso = document.getElementById('dorso');
-  if (dorso && !p.volteada) dorso.onclick = () => accion('voltear').catch(() => {});
+  if (dorso && !p.volteada) { dorso.onclick = () => accion('voltear').catch(() => {}); dorso.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dorso.click(); } }; }
   const input = document.getElementById('respuesta');
   if (input) {
     input.oninput = () => { respuestaBorrador = input.value; };
@@ -1866,8 +2056,167 @@ document.addEventListener('pointerdown', () => {
   for (const par of walkie.peers.values()) if (par.audio.srcObject) par.audio.play().catch(() => {});
 });
 
+
+/* ===== Mando de la tele (solo modo TV): flechas para moverse entre
+   botones y campos, OK para pulsar. Sin ratón y sin tocar nada.
+   En un campo de texto, OK abre el teclado en pantalla de la tele
+   (el del sistema) y las flechas siguen moviendo el foco al salir
+   con arriba/abajo cuando el campo no está editando... en la práctica
+   el teclado de Android TV captura las flechas mientras se escribe y
+   al confirmar devuelve el foco al campo; desde ahí, flechas otra vez. */
+if (MODO_TV) {
+  const enfocablesTV = () => [...document.querySelectorAll(
+    'button:not(:disabled), input[type=text], select, [tabindex="0"]')]
+    .filter((el) => el.offsetParent !== null || el === document.activeElement)
+    .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  const enfocarTV = (el) => { if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); } };
+  const moverFocoTV = (dir) => {
+    const lista = enfocablesTV();
+    if (!lista.length) return;
+    const actual = document.activeElement;
+    if (!lista.includes(actual)) { enfocarTV(lista[0]); return; }
+    const r = actual.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let mejor = null, mejorPuntos = Infinity;
+    for (const el of lista) {
+      if (el === actual) continue;
+      const q = el.getBoundingClientRect();
+      const qx = q.left + q.width / 2, qy = q.top + q.height / 2;
+      const dx = qx - cx, dy = qy - cy;
+      const enDireccion = dir === 'izq' ? dx < -8 : dir === 'der' ? dx > 8 : dir === 'arr' ? dy < -8 : dy > 8;
+      if (!enDireccion) continue;
+      const principal = (dir === 'izq' || dir === 'der') ? Math.abs(dx) : Math.abs(dy);
+      const cruzado = (dir === 'izq' || dir === 'der') ? Math.abs(dy) : Math.abs(dx);
+      const puntos = principal + cruzado * 2.2;
+      if (puntos < mejorPuntos) { mejorPuntos = puntos; mejor = el; }
+    }
+    if (mejor) enfocarTV(mejor);
+  };
+  document.addEventListener('keydown', (e) => {
+    const teclas = { ArrowLeft: 'izq', ArrowRight: 'der', ArrowUp: 'arr', ArrowDown: 'aba' };
+    if (teclas[e.key]) {
+      /* Escribiendo en un campo: izquierda/derecha mueven el cursor,
+         arriba/abajo salen del campo hacia el botón siguiente. */
+      const enCampo = document.activeElement && document.activeElement.tagName === 'INPUT';
+      if (enCampo && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+      e.preventDefault();
+      moverFocoTV(teclas[e.key]);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      const el = document.activeElement;
+      if (el && el.tagName === 'BUTTON') { e.preventDefault(); el.click(); }
+      /* En campo de texto, Enter ya responde (respuesta) o lo gestiona
+         el teclado de la tele; no se toca. */
+    }
+  });
+  /* Al repintar una pantalla, si el foco se perdió, al primer botón:
+     así el mando siempre tiene dónde estar sin tocar nada. */
+  new MutationObserver(() => {
+    const activo = document.activeElement;
+    if (activo && activo !== document.body && document.contains(activo)) return;
+    const lista = enfocablesTV();
+    const preferido = lista.find((el) => el.id === 'empezarInicial' || el.id === 'crear'
+      || el.id === 'empezar' || el.id === 'siguiente' || el.id === 'responder'
+      || el.id === 'guardarAjustes' || el.id === 'confirmNo' || el.id === 'infoEntendido') || lista[0];
+    enfocarTV(preferido);
+  }).observe(document.getElementById('app'), { childList: true });
+  const popupTV = document.getElementById('popup');
+  if (popupTV) new MutationObserver(() => {
+    if (!popupTV.firstChild) return;
+    const lista = enfocablesTV().filter((el) => popupTV.contains(el));
+    enfocarTV(lista.find((el) => el.id === 'guardarAjustes') || lista[0]);
+  }).observe(popupTV, { childList: true });
+}
+
+
+
+/* iPhone desde el QR de la tele (?descarga=iphone): pantalla breve
+   «Instalando…» y luego instrucciones claras, solo para iPhone.
+   Sin prometer App Store: es el acceso directo con el icono del bote. */
+(function pantallaInstalaIphone() {
+  if (MODO_TV) return;
+  if (new URLSearchParams(location.search).get('descarga') !== 'iphone') return;
+  const instalado = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (instalado) return;
+  const caja = document.createElement('div');
+  caja.id = 'instalaIphone';
+  caja.innerHTML = '<img src="https://elatajoia.github.io/el-tonto-el-bote/icono-180.png" alt="El tonto el bote">'
+    + '<h2>Instalando El tonto el bote…</h2><p class="mini">Solo para iPhone, un momento.</p>';
+  document.body.appendChild(caja);
+  setTimeout(() => {
+    caja.innerHTML = '<img src="https://elatajoia.github.io/el-tonto-el-bote/icono-180.png" alt="El tonto el bote">'
+      + '<h2>Déjalo en tu pantalla</h2>'
+      + '<ol class="pasos-instala">'
+      + '<li><span class="num">1</span>Toca <strong>Compartir</strong> ⬆️ abajo en Safari.</li>'
+      + '<li><span class="num">2</span>Elige <strong>«Añadir a pantalla de inicio»</strong>.</li>'
+      + '<li><span class="num">3</span>Toca <strong>«Añadir»</strong> arriba a la derecha.</li>'
+      + '<li><span class="num">4</span>Entra desde el <strong>icono del bote</strong> en tu pantalla, como una app.</li>'
+      + '</ol>'
+      + '<button class="btn secundario" id="instalaIphoneJugar">Jugar ahora sin instalar</button>';
+    document.getElementById('instalaIphoneJugar').onclick = () => caja.remove();
+  }, 1400);
+})();
+
+/* Android web: si Chrome ofrece instalar la web como app, botón claro.
+   Solo aparece si el navegador lo permite (beforeinstallprompt). */
+(function promptInstalarAndroid() {
+  if (MODO_TV) return;
+  let evento = null;
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    evento = e;
+    if (document.getElementById('avisoInstalar')) return;
+    const aviso = document.createElement('div');
+    aviso.id = 'avisoInstalar';
+    aviso.style.cssText = 'position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;'
+      + 'background:linear-gradient(170deg,#312e81,#581c87);border:1px solid rgba(255,255,255,.35);border-radius:22px;'
+      + 'padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.5);font-size:17px;line-height:1.4';
+    aviso.innerHTML = '<strong>📲 Instala El tonto el bote</strong><br>'
+      + 'Déjalo en tu pantalla con el icono del bote, como una app.'
+      + '<button class="btn" id="btnInstalarApp" style="margin:12px 0 0">Instalar</button>'
+      + '<button class="btn secundario" id="btnInstalarNo" style="margin:10px 0 0">Ahora no</button>';
+    document.body.appendChild(aviso);
+    document.getElementById('btnInstalarApp').onclick = async () => {
+      aviso.remove();
+      if (evento) { evento.prompt(); await evento.userChoice.catch(() => {}); evento = null; }
+    };
+    document.getElementById('btnInstalarNo').onclick = () => aviso.remove();
+  });
+  /* Service worker mínimo para que Chrome pueda ofrecer la instalación.
+     Solo en el origen oficial; no cachea el juego. */
+  if ('serviceWorker' in navigator && location.hostname === 'elatajoia.github.io') {
+    navigator.serviceWorker.register('/el-tonto-el-bote/sw.js').catch(() => {});
+  }
+})();
+
+/* iPhone: ofrecer el acceso directo en pantalla de inicio con el icono
+   del bote (texto suave de descarga, sin prometer App Store). Solo en
+   Safari/iOS o si viene del QR de la tele (?descarga=iphone), nunca en
+   la tele ni si ya está instalado como acceso directo. */
+(function avisoDescargaIphone() {
+  if (MODO_TV) return;
+  const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const vieneDelQR = new URLSearchParams(location.search).get('descarga') === 'iphone';
+  const instalado = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ((!esIOS && !vieneDelQR) || instalado) return;
+  if (vieneDelQR) return;
+  try { if (localStorage.getItem('avisoIphoneCerrado')) return; } catch (e) {}
+  const aviso = document.createElement('div');
+  aviso.id = 'avisoIphone';
+  aviso.innerHTML = '<strong>📲 Descarga el acceso directo</strong><br>'
+    + 'Toca <strong>Compartir</strong> ⬆️ y después <strong>«Añadir a pantalla de inicio»</strong>. '
+    + 'Quedará en tu pantalla con el icono del bote, como una app.'
+    + '<button class="btn" id="avisoIphoneOk">Entendido</button>';
+  document.body.appendChild(aviso);
+  document.getElementById('avisoIphoneOk').onclick = () => {
+    aviso.remove();
+    try { localStorage.setItem('avisoIphoneCerrado', '1'); } catch (e) {}
+  };
+})();
+
 /* Arranque: si había sesión, vuelve a la sala */
 if (sesion) { sondear().then(() => { if (!estado) pintar(); }); pintarPortada(); }
+else if (SALA_QR) { pintarPortada(); setTimeout(() => document.getElementById('nombre')?.focus(), 350); }
 else pintarInicial();
 </script>
 </body>
