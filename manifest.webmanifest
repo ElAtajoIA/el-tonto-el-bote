@@ -11,13 +11,13 @@
   "theme_color": "#1e1b4b",
   "icons": [
     {
-      "src": "https://elatajoia.github.io/el-tonto-el-bote/icono-512.png?v=2",
+      "src": "https://el-tonto-el-bote.fpsupra76.workers.dev/icono-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://elatajoia.github.io/el-tonto-el-bote/icono-180.png?v=2",
+      "src": "https://el-tonto-el-bote.fpsupra76.workers.dev/icono-180.png?v=2",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
