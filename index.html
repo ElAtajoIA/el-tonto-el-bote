@@ -231,6 +231,15 @@ body.con-walkie main{padding-bottom:8px}
 }
 /* Compartir la app: botón claro en portada y aviso si se copia el enlace */
 .btn.compartir{padding:10px 14px;font-size:18px;margin:7px 0 2px}
+/* Compartir la sala por WhatsApp/Telegram: solo móvil, en la sala de espera */
+.compartir-sala{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.compartir-sala a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+padding:9px 6px;border-radius:14px;color:#fff;text-decoration:none;font-size:min(4.3vw,17px);
+font-weight:800;line-height:1.2;white-space:nowrap}
+.compartir-sala .wa{background:#1faa55;box-shadow:0 8px 20px rgba(31,170,85,.4)}
+.compartir-sala .tg{background:#229ed9;box-shadow:0 8px 20px rgba(34,158,217,.4)}
+.compartir-sala a:active{transform:scale(.97)}
+body.tv .compartir-sala{display:none}
 .aviso-compartir{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
 z-index:90;width:min(460px,calc(100vw - 32px));text-align:center;background:#14532d;color:#fff;
 border:2px solid #86efac;border-radius:18px;padding:14px 16px;font-size:18px;font-weight:800;line-height:1.35;
@@ -1677,7 +1686,7 @@ function pintarInicial() {
     <p class="inicial-jugadores">👥 De <span>3 a 25 jugadores</span></p>
     <p class="inicial-pista" id="inicialPista" hidden>↕ Desliza para ver todos los pasos</p>
     <ol class="pasos">
-      <li><span class="num">1</span><span>🎉 Uno crea la sala y dice el código a los demás.</span></li>
+      <li><span class="num">1</span><span>🎉 Uno crea la sala y comparte el código con los participantes.</span></li>
       <li><span class="num">2</span><span>✍️ Cada uno responde desde su móvil, sin registrarse.</span></li>
       <li><span class="num">3</span><span>👥 Responde como la mayoría para no sumar.</span></li>
       <li><span class="num">4</span><span>🛢️ El que responde distinto se lleva el punto de tonto.</span></li>
@@ -1776,11 +1785,19 @@ function pintarSala() {
   marcarPantalla('sala');
   const anfitrion = estado.soyAnfitrion;
   const catsActivas = picantesAlFinal(estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id)));
+  const enlaceSala = 'https://elatajoia.github.io/el-tonto-el-bote/?sala=' + encodeURIComponent(estado.codigo);
+  const textoInvitacion = `🎉 ¡A jugar a El tonto el bote! Entra en mi sala con el código ${estado.codigo}:`;
+  const enlaceWhatsApp = 'https://wa.me/?text=' + encodeURIComponent(`${textoInvitacion}\n${enlaceSala}`);
+  const enlaceTelegram = 'https://t.me/share/url?url=' + encodeURIComponent(enlaceSala) + '&text=' + encodeURIComponent(textoInvitacion);
   app.innerHTML = `${cabecera(anfitrion)}
   <div class="cristal centro sala-codigo">
-    <div class="mini">Código de la sala — díselo a los demás</div>
+    <div class="mini">Código de la sala — compártelo con los participantes</div>
     <div class="codigo">${esc(estado.codigo)}</div>
     <div class="rodillo-pastillas"><div class="rodillo-pastillas-vista" aria-label="Tiempo, walkie y categorías elegidas: desliza de lado"><div class="rodillo-pastillas-espacio"></div><span class="pastilla" data-info-pastilla="tiempo">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla" data-info-pastilla="walkie">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>${catsActivas.map((c) => `<span class="pastilla" data-info-pastilla="${c.id}" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}<div class="rodillo-pastillas-espacio"></div></div><div class="rodillo-pista-lado">›</div></div>
+    ${MODO_TV ? '' : `<div class="compartir-sala">
+      <a class="wa" href="${enlaceWhatsApp}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="tg" href="${enlaceTelegram}" target="_blank" rel="noopener">✈️ Telegram</a>
+    </div>`}
     <div class="qr-tv"><div class="qr-titulo">📲 2. Escanea para entrar</div>
       <img src="${SERVIDOR_BASE}/api/qr.svg?sala=${esc(estado.codigo)}" alt="QR para entrar en la sala ${esc(estado.codigo)}">
       <div class="qr-mini">O escribe el código en tu móvil.</div></div>
