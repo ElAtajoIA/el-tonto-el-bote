@@ -1786,9 +1786,10 @@ function pintarSala() {
   const anfitrion = estado.soyAnfitrion;
   const catsActivas = picantesAlFinal(estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id)));
   const enlaceSala = 'https://elatajoia.github.io/el-tonto-el-bote/?sala=' + encodeURIComponent(estado.codigo);
-  const textoInvitacion = `🎉 ¡A jugar a El tonto el bote! Entra en mi sala con el código ${estado.codigo}:`;
-  const enlaceWhatsApp = 'https://wa.me/?text=' + encodeURIComponent(`${textoInvitacion}\n${enlaceSala}`);
-  const enlaceTelegram = 'https://t.me/share/url?url=' + encodeURIComponent(enlaceSala) + '&text=' + encodeURIComponent(textoInvitacion);
+  const textoInvitacion = `🎉 ¡Jugamos a El tonto el bote! Entra en mi sala con el código ${estado.codigo}:`;
+  const textoDescarga = `📲 Descarga la app en Google Play: ${ENLACE_PLAY}`;
+  const enlaceWhatsApp = 'https://wa.me/?text=' + encodeURIComponent(`${textoInvitacion}\n${enlaceSala}\n${textoDescarga}`);
+  const enlaceTelegram = 'https://t.me/share/url?url=' + encodeURIComponent(enlaceSala) + '&text=' + encodeURIComponent(`${textoInvitacion}\n${textoDescarga}`);
   app.innerHTML = `${cabecera(anfitrion)}
   <div class="cristal centro sala-codigo">
     <div class="mini">Código de la sala — compártelo con los participantes</div>
