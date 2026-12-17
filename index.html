@@ -321,6 +321,218 @@ body.inicial .btn.empezar-inicial{flex:none;margin:2px 0 auto;min-height:52px;fo
  body.inicial .cristal.inicial-caja{padding:10px 13px}
  .inicial-jugadores{margin-bottom:7px}
 }
+
+/* ===== Aire en todas las pantallas (Pedro: nada apelotonado) =====
+   Ritmo 8/12/16, toques de 48-56 px, una cosa protagonista por pantalla
+   (código, carta o ganador) y el resto tranquilo. Sin scroll de página:
+   solo se mueven los rodillos y las listas internas. */
+main{padding:12px 16px calc(16px + env(safe-area-inset-bottom));gap:12px}
+.cristal{margin-bottom:0;padding:18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+.btn{min-height:52px;margin:8px 0;padding:12px 16px}
+.mini{opacity:.94}
+.cabecera-juego{margin-bottom:0;min-height:48px}
+.rueda{top:12px;width:48px;height:48px}
+.acciones{flex:none;margin-top:auto}
+.espera{margin:0 0 10px;font-size:16px;line-height:1.35}
+/* Walkie: muelle cómodo abajo, con su línea de estado siempre presente
+   para que no salte ni quede pegado a los botones ni al borde */
+#walkie{width:min(488px,calc(100vw - 32px));margin:4px auto calc(12px + env(safe-area-inset-bottom));
+padding:10px;gap:6px 10px;border-radius:20px}
+#walkieEstado{display:block;min-height:20px;font-size:14px;line-height:20px}
+#walkieEstado:empty{display:block}
+#btnWalkie{min-height:52px;padding:10px 12px;font-size:16px;border-radius:14px}
+#btnManosLibres{min-height:52px;padding:10px 12px;font-size:14px;border-radius:14px;max-width:132px}
+body.con-walkie main{padding-bottom:4px}
+/* Rodillo de jugadores: 3 filas de 56 px, nombre entero y puntos debajo */
+.rodillo-jugadores{flex:none;height:168px;min-height:168px}
+.rodillo-vista{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 56px),transparent);
+mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.rodillo-espacio{height:56px}
+.rodillo-fila{height:56px;padding:4px 0}
+.rodillo-fila .jugador{padding:6px 12px;gap:10px;border-radius:16px}
+.rodillo-fila .avatar{width:36px;height:36px;font-size:16px}
+.nombre-linea{font-size:min(4.4vw,17px);line-height:1.2}
+.puntos-linea{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:min(3.5vw,13.5px);font-weight:700;white-space:nowrap}
+.puntos-linea .barra{flex:1 1 auto;width:auto;height:6px;margin:0}
+.nombre-jugador .mini{font-size:13px;margin-top:3px}
+.expulsar{min-height:44px;padding:6px 12px;font-size:13px;border-radius:12px}
+.rodillo-pista{right:10px;bottom:6px;font-size:12.5px}
+/* Sala: código protagonista, categorías con toque cómodo, jugadores sin caja gigante */
+.cristal.sala-codigo{padding:18px 16px 16px}
+.codigo{font-size:min(11vw,48px);margin:6px 0 12px}
+.rodillo-pastillas{height:48px;margin-top:0}
+.rodillo-pastillas-vista{gap:8px}
+.rodillo-pastillas .pastilla{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;font-size:14px;
+text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.zona-lista{flex:none;min-height:0;padding:16px}
+.zona-lista h2{font-size:20px;line-height:1.25;margin:0 0 10px}
+.botones-sala{gap:12px}
+.botones-sala .btn{min-height:52px;padding:12px 8px;font-size:min(4.4vw,17px)}
+/* Inicial y portada: pasos y formulario respirando */
+body.inicial .cristal.inicial-caja{padding:18px;margin-bottom:0}
+.inicial-jugadores{margin:0 0 14px}
+.pasos{gap:10px}
+.pasos li{padding:12px 14px;border-radius:16px}
+body.inicial .btn.empezar-inicial{min-height:56px;margin:0 0 auto}
+body.portada .cristal{padding:20px}
+body.portada label{margin:16px 0 8px}
+body.portada label:first-child{margin-top:0}
+body.portada input[type=text]{min-height:56px;padding:14px}
+body.portada .btn{min-height:54px;margin:12px 0 0}
+body.portada .mini{margin:14px 0 0;line-height:1.4}
+body.portada .btn.compartir{margin-top:12px}
+/* Pregunta: la carta manda y se encoge sin montarse sobre la respuesta */
+.ronda-linea{text-align:center;font-weight:800;font-size:16px;line-height:1.3;margin:0}
+#zonaReloj{min-height:52px;display:flex;align-items:center;justify-content:center}
+.reloj{margin:0;gap:10px}
+.reloj svg{width:48px;height:48px}
+.reloj .numero{font-size:34px;min-width:52px}
+.carta-zona{flex:1 1 auto;min-height:170px;width:min(340px,88vw);margin:0 auto}
+.carta{height:100%;aspect-ratio:auto}
+.pregunta{font-size:clamp(22px,6vw,27px);padding:22px}
+.respuesta-caja{flex:none;padding:16px}
+.respuesta-caja label{margin:0 0 8px;font-size:16px;line-height:1.35}
+.respuesta-caja input[type=text]{min-height:54px;padding:12px}
+.respuesta-caja .btn{margin:12px 0 0}
+.aviso{flex:none;padding:14px 16px;margin:0;line-height:1.4}
+body.pantalla-pregunta .zona-lista{padding:12px 14px}
+body.pantalla-pregunta .rodillo-jugadores{height:clamp(112px,19dvh,168px);min-height:112px}
+.btn.forzar{flex:none;min-height:48px;margin:0;font-size:17px}
+/* Revelación: respuestas con sitio y marcador de 3 filas */
+body.pantalla-revelacion .zona-respuestas{flex:1 1 auto;min-height:0}
+.pregunta-revelada{text-align:center;font-size:22px;font-weight:800;line-height:1.3;margin:8px 0 14px}
+.grupo{padding:14px 16px;margin:0 0 10px;border-radius:18px}
+.grupo .respuesta{font-size:22px;line-height:1.25}
+.grupo .mini{margin-top:4px;line-height:1.35}
+.nota-marcador{text-align:center;margin:10px 0 0;line-height:1.35}
+body.pantalla-revelacion .acciones{margin-top:0}
+/* Final: ganador protagonista y marcador tranquilo */
+.ganador-caja{padding:22px 18px}
+.ganador-caja .corona{font-size:46px;line-height:1.1}
+.ganador-caja .bote-final{width:104px;margin-top:6px}
+/* Ajustes: filas y toques de 44-52 px, categorías con scroll interno */
+.popup.ajustes{padding:20px 18px calc(16px + env(safe-area-inset-bottom))}
+.popup.ajustes h2{margin:0 0 8px}
+.popup.ajustes label{margin:14px 0 6px}
+.popup.ajustes select{min-height:52px;padding:12px}
+.popup.ajustes .cat{padding:10px 12px;margin:0 0 8px;gap:10px;border-radius:18px}
+.popup.ajustes .cat .mini-carta{width:44px;height:56px}
+.cat .btn-info{width:44px;height:44px}
+.cat-switch{min-height:48px;min-width:64px;display:flex;align-items:center;justify-content:flex-end}
+.fila-walkie{padding:10px 12px;margin:10px 0 0}
+#opWalkieSwitch{min-height:48px}
+.botones-ajustes{gap:12px;margin-top:12px}
+.botones-ajustes .btn{min-height:52px}
+/* Confirmaciones e información */
+.confirm-caja{padding:28px 22px 24px}
+.confirm-texto{font-size:27px;margin:10px 0 24px}
+.confirm-botones{gap:12px}
+.confirm-botones .btn{min-height:56px}
+.info-texto{line-height:1.5;margin:12px 0 22px}
+@media (max-height:700px){
+ main{gap:10px;padding-top:10px}
+ .cristal.sala-codigo{padding:14px 14px 12px}
+ .codigo{font-size:min(10vw,42px);margin:4px 0 10px}
+ .rodillo-pastillas{height:44px}
+ .zona-lista{padding:14px}
+ .botones-sala .btn{min-height:50px}
+ #btnWalkie,#btnManosLibres{min-height:50px}
+ .pasos{gap:8px}.pasos li{padding:10px 12px}
+ body.portada .cristal{padding:16px}
+ body.portada label{margin:12px 0 6px}
+ body.portada input[type=text]{min-height:52px}
+ body.portada .btn{min-height:50px;margin-top:10px}
+ .carta-zona{min-height:140px}
+ .pregunta{padding:16px}
+ .ganador-caja{padding:16px}
+ .ganador-caja .bote-final{width:84px}
+}
+
+/* Rodillo que se llena: alto según jugadores (hasta 5 filas) y la fila
+   central es la del medio del grupo, sin hueco vacío arriba */
+.rodillo-jugadores{height:var(--rodillo-alto,168px);min-height:0}
+body.pantalla-pregunta .rodillo-jugadores{height:min(var(--rodillo-alto,168px),112px);min-height:0}
+/* Walkie en una línea, sin partir el texto */
+#walkie{grid-template-columns:1.4fr .9fr}
+#btnWalkie{white-space:nowrap;font-size:15.5px}
+#btnManosLibres{white-space:nowrap;font-size:13.5px;max-width:none}
+/* Pregunta compacta: ronda y reloj en una fila, carta flexible */
+.ronda-reloj{display:flex;align-items:center;justify-content:center;gap:14px;min-height:48px}
+.ronda-reloj .ronda-linea{text-align:left}
+#zonaReloj{min-height:44px}
+.reloj svg{width:42px;height:42px}
+.reloj .numero{font-size:30px;min-width:46px}
+.carta-zona{min-height:120px}
+.cara .cabecera{padding:12px}
+.respuesta-caja{padding:14px 16px}
+.ganador-caja{padding:18px}
+.ganador-caja .corona{font-size:40px}
+.ganador-caja .bote-final{width:92px}
+.final-nombre{font-size:clamp(36px,11vw,48px)}
+.popup.ajustes .cat{padding:8px 12px}
+.popup.ajustes .cat .mini-carta{width:40px;height:50px}
+@media (max-height:800px){
+ .rodillo-jugadores{height:min(var(--rodillo-alto,168px),224px)}
+ body.pantalla-pregunta .rodillo-jugadores{height:min(var(--rodillo-alto,168px),112px)}
+}
+@media (max-height:700px){
+ .rodillo-jugadores{height:min(var(--rodillo-alto,168px),168px)}
+ /* En pantallas bajas manda la carta: el estado de jugadores ya va en la línea de ronda */
+ body.pantalla-pregunta .zona-lista{display:none}
+ .ronda-reloj{min-height:42px}
+ .respuesta-caja{padding:12px 14px}
+ .respuesta-caja input[type=text]{min-height:50px}
+ .respuesta-caja .btn{min-height:50px;margin-top:10px}
+ .btn.forzar{min-height:46px}
+ .ganador-caja .bote-final{width:76px}
+}
+
+#btnWalkie{min-width:0;font-size:clamp(14px,4vw,15.5px);padding:10px 8px}
+#btnManosLibres{min-width:0;white-space:normal;line-height:1.15;padding:8px}
+.ronda-reloj .ronda-linea{white-space:nowrap;font-size:15.5px}
+.respuesta-caja input[type=text]{font-size:19px}
+
+#walkie{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}
+body.pantalla-revelacion .rodillo-jugadores,body.pantalla-final .rodillo-jugadores{height:min(var(--rodillo-alto,168px),224px)}
+body.pantalla-pregunta .rodillo-jugadores{height:min(var(--rodillo-alto,168px),84px)}
+body.pantalla-pregunta .rodillo-vista{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+@media (max-height:700px){
+ body.pantalla-revelacion .rodillo-jugadores,body.pantalla-final .rodillo-jugadores{height:min(var(--rodillo-alto,168px),168px)}
+ .cabecera-juego{min-height:40px}
+ body.inicial .cabecera-juego .logo-bote{width:72px;margin-top:8px}
+ body.inicial .cristal.inicial-caja{padding:12px 14px}
+ .inicial-jugadores{font-size:19px;margin-bottom:8px}
+ .pasos{gap:6px}.pasos li{padding:8px 10px;font-size:14px}
+ .pasos .num{width:24px;height:24px}
+ body.inicial .btn.empear-inicial,body.inicial .btn.empezar-inicial{min-height:50px}
+ .pregunta{font-size:clamp(20px,5.6vw,26px);padding:14px;line-height:1.25}
+ .cara .cabecera{padding:10px;font-size:19px}
+ .popup.ajustes .cat{font-size:15.5px;gap:8px;padding:8px 10px}
+ .popup.ajustes .cat .mini-carta{width:36px;height:45px}
+ .cat .btn-info{width:40px;height:40px}
+ .cat-switch{min-width:56px}
+}
+
+body.pantalla-revelacion .rodillo-jugadores,body.pantalla-final .rodillo-jugadores{height:min(var(--rodillo-alto,168px),168px)}
+#btnWalkie{font-size:clamp(13px,3.8vw,15.5px);padding:10px 6px;overflow:hidden}
+
+.pregunta-revelada{font-size:21px;margin:6px 0 12px}
+.grupo{padding:12px 14px}
+@media (max-height:800px){
+ body.pantalla-pregunta .zona-lista{display:none}
+ .ganador-caja{padding:14px}
+ .ganador-caja .corona{font-size:32px}
+ .ganador-caja .bote-final{width:72px}
+ .final-nombre{font-size:40px}
+}
+@media (max-height:700px){
+ .popup.ajustes .cat{font-size:15px;gap:6px}
+ .popup.ajustes .cat .mini-carta{width:32px;height:40px}
+ .cat .btn-info{width:36px;height:36px}
+ .cat-switch{min-width:52px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -689,20 +901,20 @@ function listaJugadores(conPuntos) {
   const filas = estado.jugadores.map((j) => `<div class="rodillo-fila" data-jugador="${j.id}"><div class="jugador">
     <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
     <span class="nombre-jugador"><span class="nombre-linea">${esc(j.nombre)}${j.esAnfitrion ? ' 👑' : ''}${j.id === estado.miId ? ' (tú)' : ''}</span>
-    ${estado.fase === 'pregunta' ? `<div class="mini">${j.haRespondido ? '✅ Ya ha respondido' : '✍️ Pensando…'}</div>` : ''}</span>
-    ${conPuntos ? `<span class="puntos"><strong>${j.puntos}</strong> ${j.puntos === 1 ? 'punto' : 'puntos'} de tonto
-      <span class="barra"><i style="width:${Math.min(100, j.puntos * 10)}%;background:${j.color}"></i></span></span>` : ''}
+    ${estado.fase === 'pregunta' ? `<div class="mini">${j.haRespondido ? '✅ Ya ha respondido' : '✍️ Pensando…'}</div>` : ''}
+    ${conPuntos ? `<span class="puntos-linea"><span><strong>${j.puntos}</strong> ${j.puntos === 1 ? 'punto' : 'puntos'} de tonto</span>
+      <span class="barra"><i style="width:${Math.min(100, j.puntos * 10)}%;background:${j.color}"></i></span></span>` : ''}</span>
     ${estado.soyAnfitrion && j.id !== estado.miId && estado.fase === 'sala' ? `<button class="expulsar" data-expulsar="${j.id}">Expulsar</button>` : ''}
   </div></div>`).join('');
-  return `<div class="rodillo-jugadores"><div class="rodillo-vista" role="list" aria-label="Jugadores: desliza para verlos en rodillo"><div class="rodillo-espacio"></div>${filas}<div class="rodillo-espacio"></div></div>${estado.jugadores.length > 3 ? '<div class="rodillo-pista">↕ desliza</div>' : ''}</div>`;
+  return `<div class="rodillo-jugadores" style="--rodillo-alto:${Math.min(estado.jugadores.length, 5) * 56}px"><div class="rodillo-vista" role="list" aria-label="Jugadores: desliza para verlos en rodillo"><div class="rodillo-espacio"></div>${filas}<div class="rodillo-espacio"></div></div>${estado.jugadores.length > 3 ? '<div class="rodillo-pista">↕ desliza</div>' : ''}</div>`;
 }
 
 /* Rodillo de jugadores: mismo patrón que la rueda de pastillas de
    Corazón Fuerte (efecto por distancia al centro, ajuste al soltar
    y tocar una fila la centra). La posición se recuerda entre repintados. */
-let rodilloJugadorIdx = 0;
+let rodilloJugadorIdx = null;
 let rodilloPastillaIdx = 0;
-const RODILLO_FILA = 44;
+const RODILLO_FILA = 56;
 const rodilloSinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rodilloEfectoJugadores(vista) {
   if (rodilloSinMovimiento()) return;
@@ -711,9 +923,9 @@ function rodilloEfectoJugadores(vista) {
     const c = fila.offsetTop + RODILLO_FILA / 2;
     const off = (c - centro) / RODILLO_FILA;
     const a = Math.abs(off);
-    const escala = 1 - Math.min(0.42, a * 0.2);
-    const op = 1 - Math.min(0.72, a * 0.32);
-    const giro = Math.max(-22, Math.min(22, -off * 16));
+    const escala = 1 - Math.min(0.22, a * 0.11);
+    const op = 1 - Math.min(0.55, a * 0.27);
+    const giro = Math.max(-16, Math.min(16, -off * 11));
     fila.style.transform = `perspective(500px) rotateX(${giro}deg) scale(${escala.toFixed(3)})`;
     fila.style.opacity = op.toFixed(2);
   });
@@ -727,6 +939,10 @@ function enlazarRodilloJugadores() {
       vista.querySelectorAll('.rodillo-espacio').forEach((sp) => { sp.style.height = e; });
     };
     ajustarEspacios();
+    if (rodilloJugadorIdx == null) {
+      const visibles = Math.max(1, Math.round(vista.clientHeight / RODILLO_FILA));
+      rodilloJugadorIdx = Math.floor((Math.min(filas.length, visibles) - 1) / 2);
+    }
     rodilloJugadorIdx = Math.max(0, Math.min(filas.length - 1, rodilloJugadorIdx));
     vista.scrollTop = rodilloJugadorIdx * RODILLO_FILA;
     rodilloEfectoJugadores(vista);
@@ -850,7 +1066,13 @@ function pintar() {
   enlazarRodilloPastillas();
 }
 
+function marcarPantalla(nombre) {
+  if (nombre && !document.body.classList.contains('pantalla-' + nombre)) rodilloJugadorIdx = null;
+  document.body.classList.remove('pantalla-sala', 'pantalla-pregunta', 'pantalla-revelacion', 'pantalla-final');
+  if (nombre) document.body.classList.add('pantalla-' + nombre);
+}
 function pintarInicial() {
+  marcarPantalla(null);
   clavePantalla = 'inicial';
   document.body.classList.add('portada', 'inicial');
   app.innerHTML = `${cabecera(false)}
@@ -871,6 +1093,7 @@ function pintarInicial() {
 }
 
 function pintarPortada() {
+  marcarPantalla(null);
   clavePantalla = 'portada';
   document.body.classList.add('portada');
   document.body.classList.remove('inicial');
@@ -913,6 +1136,7 @@ function pintarPortada() {
 }
 
 function pintarSala() {
+  marcarPantalla('sala');
   const anfitrion = estado.soyAnfitrion;
   const catsActivas = picantesAlFinal(estado.categorias.filter((c) => estado.ajustes.categorias.includes(c.id)));
   app.innerHTML = `${cabecera(anfitrion)}
@@ -921,7 +1145,7 @@ function pintarSala() {
     <div class="codigo">${esc(estado.codigo)}</div>
     <div class="rodillo-pastillas"><div class="rodillo-pastillas-vista" aria-label="Tiempo, walkie y categorías elegidas: desliza de lado"><div class="rodillo-pastillas-espacio"></div><span class="pastilla" data-info-pastilla="tiempo">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla" data-info-pastilla="walkie">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>${catsActivas.map((c) => `<span class="pastilla" data-info-pastilla="${c.id}" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}<div class="rodillo-pastillas-espacio"></div></div><div class="rodillo-pista-lado">›</div></div>
   </div>
-  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Jugadores (${estado.jugadores.length}/15)</h2>${listaJugadores(true)}</div>
+  <div class="cristal zona-lista"><h2>Jugadores (${estado.jugadores.length}/15)</h2>${listaJugadores(true)}</div>
   <div class="acciones">
   ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
   ${anfitrion
@@ -937,11 +1161,12 @@ function pintarSala() {
 }
 
 function pintarPregunta() {
+  marcarPantalla('pregunta');
   const p = estado.pregunta;
   const yaRespondi = p.miRespuesta != null;
   app.innerHTML = `${cabecera(false)}
-  <p class="centro" style="font-weight:800;font-size:18px;margin:0">Ronda ${estado.ronda} · Han respondido ${p.respondidos} de ${estado.jugadores.length}</p>
-  <div id="zonaReloj"></div>
+  <div class="ronda-reloj"><p class="ronda-linea">Ronda ${estado.ronda} · Respondido ${p.respondidos}/${estado.jugadores.length}</p>
+  <div id="zonaReloj"></div></div>
   <div class="carta-zona"><div class="carta ${p.volteada ? 'volteada' : ''}" id="carta">
     <div class="cara dorso" id="dorso" style="background:linear-gradient(155deg,${p.color},${p.color2})">
       ${escena(p.categoriaId)}
@@ -954,14 +1179,14 @@ function pintarPregunta() {
       <div class="pregunta">${esc(p.texto || '')}</div>
     </div>
   </div></div>
-  ${p.volteada && !yaRespondi ? `<div class="cristal">
-      <label for="respuesta">Tu respuesta (corta, lo primero que se te ocurra)</label>
-      <input type="text" id="respuesta" maxlength="60" placeholder="Escribe aquí…" value="${esc(respuestaBorrador)}" autocomplete="off">
+  ${p.volteada && !yaRespondi ? `<div class="cristal respuesta-caja">
+      <label for="respuesta">Tu respuesta</label>
+      <input type="text" id="respuesta" maxlength="60" placeholder="Lo primero que pienses…" value="${esc(respuestaBorrador)}" autocomplete="off">
       <button class="btn verde" id="responder">✅ Responder</button>
     </div>` : ''}
   ${yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
   <div class="cristal zona-lista">${listaJugadores(false)}</div>
-  ${estado.soyAnfitrion ? '<button class="btn secundario" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
+  ${estado.soyAnfitrion ? '<button class="btn secundario forzar" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
   const dorso = document.getElementById('dorso');
   if (dorso && !p.volteada) dorso.onclick = () => accion('voltear').catch(() => {});
   const input = document.getElementById('respuesta');
@@ -998,11 +1223,12 @@ function pintarReloj() {
 }
 
 function pintarRevelacion() {
+  marcarPantalla('revelacion');
   const r = estado.resultado;
   app.innerHTML = `${cabecera(false)}
-  <div class="cristal zona-lista">
+  <div class="cristal zona-lista zona-respuestas">
     <div class="mini centro">Ronda ${estado.ronda} · ${esc(estado.pregunta.categoria)}</div>
-    <p class="centro" style="font-size:23px;font-weight:800;margin:8px 0">${esc(estado.pregunta.texto)}</p>
+    <p class="pregunta-revelada">${esc(estado.pregunta.texto)}</p>
     ${r.aviso ? `<div class="aviso">${esc(r.aviso)}</div>` : ''}
     <div class="lista-scroll">${r.grupos.map((g) => `<div class="grupo ${g.suma ? 'raro' : ''}">
       <span class="respuesta">«${esc(g.texto)}»</span>${g.suma ? '<span class="sello">+1 punto de tonto</span>' : ''}
@@ -1010,8 +1236,8 @@ function pintarRevelacion() {
     ${r.vacios.length ? `<div class="grupo raro"><span class="respuesta">(sin respuesta)</span><span class="sello">+1 punto de tonto</span>
       <div class="mini">${r.vacios.map((id) => esc(nombreDe(id))).join(', ')}</div></div>` : ''}</div>
   </div>
-  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador</h2>${listaJugadores(true)}
-  <p class="mini centro">El primero que llegue a 10 puntos es El Tonto el Bote.</p></div>
+  <div class="cristal zona-lista"><h2>Marcador</h2>${listaJugadores(true)}
+</div>
   <div class="acciones">${estado.soyAnfitrion ? '<button class="btn" id="siguiente">🃏 Siguiente carta</button>'
     : '<p class="espera">Esperando la siguiente carta…</p>'}
   </div>`;
@@ -1021,15 +1247,16 @@ function pintarRevelacion() {
 }
 
 function pintarFinal() {
+  marcarPantalla('final');
   const nombres = estado.ganadores.map(nombreDe);
   app.innerHTML = `${cabecera(false)}
-  <div class="cristal centro">
-    <div style="font-size:44px;line-height:1.1">👑</div>
+  <div class="cristal centro ganador-caja">
+    <div class="corona">👑</div>
     <div class="mini">Y el tonto del bote es…</div>
     <div class="final-nombre">${nombres.map(esc).join(' y ')}</div>
-    <svg viewBox="-68 -60 136 140" style="width:92px">${bote(0, 20, 1)}</svg>
+    <svg class="bote-final" viewBox="-68 -60 136 140">${bote(0, 20, 1)}</svg>
   </div>
-  <div class="cristal zona-lista"><h2 style="margin:0 0 8px">Marcador final</h2>${listaJugadores(true)}</div>
+  <div class="cristal zona-lista"><h2>Marcador final</h2>${listaJugadores(true)}</div>
   <div class="acciones">${estado.soyAnfitrion ? '<div class="botones-sala"><button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
   </div>`;
@@ -1089,7 +1316,7 @@ const estadoWalkie = document.getElementById('walkieEstado');
 function pintarEstadoWalkie() {
   const otros = [...walkie.hablando].filter((id) => id !== sesion?.jugadorId)
     .map((id) => walkie.nombres.get(id) || nombreDe(id));
-  let texto = '';
+  let texto = '🎙️ Walkie de la sala';
   if (walkie.transmitiendo) texto = '<span class="micro-abierto">🔴 Tu micrófono está abierto</span>';
   else if (otros.length) texto = '🔊 Está hablando: ' + otros.map(esc).join(', ');
   estadoWalkie.innerHTML = texto;
