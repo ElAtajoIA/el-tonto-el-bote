@@ -1017,6 +1017,20 @@ body.tv .animacion-bote .saltar{font-size:26px}
 .animacion-bote .btn{position:relative;z-index:2;width:min(420px,calc(100vw - 40px));min-height:56px;font-size:21px;margin:0 0 calc(26px + env(safe-area-inset-bottom))}
 body.tv .animacion-bote .btn{max-width:640px;min-height:80px;font-size:32px}
 .animacion-bote.fuera{opacity:0;pointer-events:none}
+
+/* Privacidad dentro de la app (LG webOS, 2026-12-17): botón visible solo
+   en la pantalla inicial de la tele, alcanzable con flechas/OK, sin tapar
+   los QR ni Empezar. En el móvil no se ve. */
+.privacidad-tv{display:none}
+body.tv.inicial .privacidad-tv{display:block;width:auto;align-self:center;margin:10px auto 0;
+  padding:12px 34px;font-size:24px;min-height:60px;border-radius:18px}
+body.tv .confirm-caja.privacidad-caja{max-width:1150px;width:100%;max-height:92dvh;
+  display:flex;flex-direction:column}
+.privacidad-texto{overflow-y:auto;text-align:left;font-size:21px;line-height:1.4;
+  margin:10px 0 16px;padding-right:10px}
+.privacidad-texto h3{font-size:24px;margin:14px 0 5px}
+.privacidad-texto p{margin:0 0 10px}
+.privacidad-texto .privacidad-url{font-size:20px;opacity:.9;word-break:break-all}
 </style>
 </head>
 <body>
@@ -1245,6 +1259,7 @@ function nombreDe(id) { return estado?.jugadores.find((j) => j.id === id)?.nombr
 /* Confirmación con popup propio del juego (nada de mensajes del navegador
    con la dirección web). Devuelve true si pulsa que sí. */
 function confirmarJuego(mensaje, textoSi, textoNo) {
+  const focoPrevio = document.activeElement;
   return new Promise((resolver) => {
     const fondo = document.createElement('div');
     fondo.className = 'confirm-fondo';
@@ -1260,6 +1275,7 @@ function confirmarJuego(mensaje, textoSi, textoNo) {
     const cerrar = (valor) => {
       document.removeEventListener('keydown', tecla);
       fondo.remove();
+      if (focoPrevio && document.contains(focoPrevio)) focoPrevio.focus({ preventScroll: true });
       resolver(valor);
     };
     const tecla = (e) => { if (e.key === 'Escape') cerrar(false); };
@@ -1273,6 +1289,7 @@ function confirmarJuego(mensaje, textoSi, textoNo) {
 
 /* Información con popup propio del juego y botón Entendido */
 function infoJuego(texto) {
+  const focoPrevio = document.activeElement;
   const fondo = document.createElement('div');
   fondo.className = 'confirm-fondo';
   fondo.innerHTML = `<div class="confirm-caja" role="dialog" aria-modal="true" aria-label="Información">
@@ -1283,12 +1300,61 @@ function infoJuego(texto) {
       <button class="btn" id="infoEntendido">Entendido</button>
     </div></div>`;
   document.body.appendChild(fondo);
-  const cerrar = () => { document.removeEventListener('keydown', tecla); fondo.remove(); };
+  const cerrar = () => {
+    document.removeEventListener('keydown', tecla); fondo.remove();
+    if (focoPrevio && document.contains(focoPrevio)) focoPrevio.focus({ preventScroll: true });
+  };
   const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
   document.addEventListener('keydown', tecla);
   fondo.querySelector('#infoEntendido').onclick = cerrar;
   fondo.onclick = (e) => { if (e.target === fondo) cerrar(); };
   fondo.querySelector('#infoEntendido').focus();
+}
+
+/* Política de privacidad dentro de la app (solo tele, LG webOS): se lee
+   sin salir de la página, así no se pierde la sala. Atrás o «Cerrar»
+   vuelve a la pantalla inicial. Texto = privacidad.html. */
+function abrirPrivacidadTV() {
+  if (document.getElementById('privacidadFondo')) return;
+  const fondo = document.createElement('div');
+  fondo.className = 'confirm-fondo';
+  fondo.id = 'privacidadFondo';
+  fondo.innerHTML = `<div class="confirm-caja privacidad-caja" role="dialog" aria-modal="true" aria-label="Política de Privacidad">
+    <div class="confirm-titulo">EL TONTO EL BOTE</div>
+    <p class="confirm-texto">Política de Privacidad</p>
+    <div class="privacidad-texto" id="privacidadTexto">
+      <p>Última actualización: 16 de diciembre de 2026.</p>
+      <p>El tonto el bote es un juego de preguntas en grupo. No pide registro ni cuenta.</p>
+      <h3>Qué datos se usan</h3>
+      <p>El nombre de jugador que escribes y tus respuestas se envían al servidor de salas del juego solo para que la partida funcione: crear la sala, revelar las respuestas a la vez y llevar el marcador. La sala y sus datos desaparecen al terminar la partida.</p>
+      <h3>Qué no hacemos</h3>
+      <p>No recogemos datos personales, no hay publicidad, no hay compras dentro de la app y no vendemos ni compartimos datos con terceros.</p>
+      <h3>Permisos</h3>
+      <p>La app usa conexión a internet para cargar el juego y conectar con el servidor de salas. En la tele no hay micrófono ni walkie: el walkie es solo de los móviles, y allí el permiso se pide solo si hablas por él; el audio va directo entre los móviles de la sala, no pasa por el servidor ni se graba ni se guarda.</p>
+      <h3>Contacto</h3>
+      <p>info@ambitoweb.es</p>
+      <p class="privacidad-url">https://elatajoia.github.io/el-tonto-el-bote/privacidad.html</p>
+    </div>
+    <div class="confirm-botones uno">
+      <button class="btn" id="privacidadCerrar">Cerrar</button>
+    </div></div>`;
+  document.body.appendChild(fondo);
+  const cerrar = () => {
+    fondo.remove();
+    const btn = document.getElementById('btnPrivacidadTV') || document.getElementById('empezarInicial');
+    if (btn) btn.focus({ preventScroll: true });
+  };
+  fondo.querySelector('#privacidadCerrar').onclick = cerrar;
+  fondo.onclick = (e) => { if (e.target === fondo) cerrar(); };
+  /* Flechas arriba/abajo desplazan el texto si no cabe entero */
+  fondo.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const texto = document.getElementById('privacidadTexto');
+    if (!texto || texto.scrollHeight <= texto.clientHeight + 4) return;
+    e.preventDefault(); e.stopPropagation();
+    texto.scrollTop += (e.key === 'ArrowDown' ? 1 : -1) * Math.round(texto.clientHeight * 0.7);
+  });
+  fondo.querySelector('#privacidadCerrar').focus();
 }
 
 /* ---------- Ajustes (rueda dentada) ---------- */
@@ -1361,7 +1427,10 @@ function abrirAjustes(alCrear) {
     fila.classList.toggle('activa', sel.has(id));
     fila.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(sel.has(id))));
   });
-  const cerrar = () => { popup.innerHTML = ''; };
+  const cerrar = () => {
+    popup.innerHTML = '';
+    if (MODO_TV) (document.getElementById('btnRueda') || document.getElementById('empezar'))?.focus({ preventScroll: true });
+  };
   document.getElementById('cerrarAjustes').onclick = cerrar;
   document.getElementById('popupFondo').onclick = (e) => { if (e.target.id === 'popupFondo') cerrar(); };
   document.getElementById('guardarAjustes').onclick = async () => {
@@ -1626,13 +1695,15 @@ function pintarInicial() {
       </div>
       <div class="qr-mini">Después crea la sala aquí y cada uno entra con su QR.</div></div>
   </div>
-  <button class="btn empezar-inicial" id="empezarInicial">▶️ Empezar</button>`;
+  <button class="btn empezar-inicial" id="empezarInicial">▶️ Empezar</button>
+  <button class="btn secundario privacidad-tv" id="btnPrivacidadTV">🔒 Privacidad</button>`;
   requestAnimationFrame(ajustarTituloPortada);setTimeout(ajustarTituloPortada,350);
   const cajaInicial = document.querySelector('.inicial-caja');
   const pistaInicial = document.getElementById('inicialPista');
   const revisarPista = () => { pistaInicial.hidden = !(cajaInicial.scrollHeight > cajaInicial.clientHeight + 4); };
   requestAnimationFrame(revisarPista); setTimeout(revisarPista, 350);
   document.getElementById('empezarInicial').onclick = () => pintarPortada();
+  document.getElementById('btnPrivacidadTV').onclick = () => abrirPrivacidadTV();
   // Animación del bote (Pedro): solo al abrir, sin sonido, se salta tocando
   if (!window.__animacionBoteVista) {
     window.__animacionBoteVista = true;
@@ -1645,7 +1716,10 @@ function pintarInicial() {
     const video = capa.querySelector('video');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.removeAttribute('autoplay');
     video.play?.().catch(() => {});
-    const cerrar = () => { capa.classList.add('fuera'); video.pause(); setTimeout(() => capa.remove(), 500); };
+    const cerrar = () => {
+      capa.classList.add('fuera'); video.pause(); setTimeout(() => capa.remove(), 500);
+      if (MODO_TV) document.getElementById('empezarInicial')?.focus({ preventScroll: true });
+    };
     capa.addEventListener('click', cerrar);
     capa.querySelector('#empezarAnimacion').addEventListener('click', e => { e.stopPropagation(); cerrar(); pintarPortada(); });
     video.addEventListener('ended', cerrar);
@@ -2098,10 +2172,17 @@ document.addEventListener('pointerdown', () => {
    el teclado de Android TV captura las flechas mientras se escribe y
    al confirmar devuelve el foco al campo; desde ahí, flechas otra vez. */
 if (MODO_TV) {
-  const enfocablesTV = () => [...document.querySelectorAll(
-    'button:not(:disabled), input[type=text], select, [tabindex="0"]')]
-    .filter((el) => el.offsetParent !== null || el === document.activeElement)
-    .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  const enfocablesTV = () => {
+    /* Con una capa abierta (animación, confirmación, privacidad o
+       Ajustes), el foco del mando no se escapa a lo de detrás. */
+    const capa = document.querySelector('.animacion-bote:not(.fuera), .confirm-fondo')
+      || document.getElementById('popupFondo');
+    return [...document.querySelectorAll(
+      'button:not(:disabled), input[type=text], select, [tabindex="0"]')]
+      .filter((el) => !capa || capa.contains(el))
+      .filter((el) => el.offsetParent !== null || el === document.activeElement)
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  };
   const enfocarTV = (el) => { if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); } };
   const moverFocoTV = (dir) => {
     const lista = enfocablesTV();
@@ -2125,6 +2206,75 @@ if (MODO_TV) {
     }
     if (mejor) enfocarTV(mejor);
   };
+  /* Botón Atrás del mando (LG webOS 2026-12-17): tecla 461 de webOS
+     (y Escape/Backspace fuera de un campo, para probar y para otros
+     mandos). Cierra lo que haya abierto y vuelve atrás por pantallas;
+     solo en la pantalla inicial no se intercepta, para que la tele
+     salga de la app como pide LG. Devuelve true si lo ha manejado. */
+  const enfocarPreferidoTV = () => {
+    const lista = enfocablesTV();
+    enfocarTV(lista.find((el) => el.id === 'empezarInicial' || el.id === 'crear'
+      || el.id === 'empezar' || el.id === 'siguiente' || el.id === 'btnRueda') || lista[0]);
+  };
+  async function atrasTV() {
+    const animacion = document.querySelector('.animacion-bote:not(.fuera)');
+    if (animacion) { animacion.click(); return true; }
+    const privacidad = document.getElementById('privacidadFondo');
+    if (privacidad) { document.getElementById('privacidadCerrar')?.click(); return true; }
+    const confirmacion = document.querySelector('.confirm-fondo');
+    if (confirmacion) {
+      (confirmacion.querySelector('#confirmNo') || confirmacion.querySelector('#infoEntendido'))?.click();
+      return true;
+    }
+    if (document.getElementById('popupFondo')) {
+      popup.innerHTML = '';
+      enfocarPreferidoTV();
+      return true;
+    }
+    if (document.body.classList.contains('inicial')) return false; /* entrada: salir */
+    if (!sesion || !estado) { pintarInicial(); return true; } /* portada -> inicial */
+    if (estado.fase === 'sala' || estado.fase === 'final') {
+      if (estado.soyAnfitrion) {
+        if (await confirmarJuego('¿Cerrar la sala para todos?', 'Sí, cerrar', 'No, volver')) {
+          await accion('cerrar').catch(() => {});
+          borrarSesion();
+          pintarInicial();
+        }
+      } else {
+        infoJuego('Estás en la sala de otro jugador. Cuando el anfitrión cierre la sala o empiece la partida, esta pantalla cambiará sola.');
+      }
+      return true;
+    }
+    /* pregunta / revelación: la ronda no se deshace con Atrás */
+    infoJuego('La partida está en marcha: el botón Atrás no deshace la ronda. Al terminar podrás cerrar la sala.');
+    return true;
+  }
+  const esTeclaAtras = (e) => e.keyCode === 461 || e.which === 461 || e.keyCode === 10009
+    || e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack'
+    || (e.key === 'Backspace' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || ''));
+  document.addEventListener('keydown', (e) => {
+    if (!esTeclaAtras(e)) return;
+    if (document.body.classList.contains('inicial')
+        && !document.querySelector('.animacion-bote:not(.fuera), .confirm-fondo, #popupFondo')) {
+      return; /* pantalla de entrada: comportamiento por defecto (salir) */
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    atrasTV();
+  }, true);
+  /* Respaldo con historial: si la tele convierte Atrás en «volver» del
+     navegador, un estado guardián lo recoge sin salir de la app; en la
+     inicial se deja pasar para salir de verdad. */
+  try {
+    history.pushState({ tontoTV: 1 }, '', location.href);
+    addEventListener('popstate', async () => {
+      if (await atrasTV()) {
+        try { history.pushState({ tontoTV: 1 }, '', location.href); } catch (err) {}
+      } else {
+        history.back();
+      }
+    });
+  } catch (err) { /* sin historial, manda la tecla 461 */ }
   document.addEventListener('keydown', (e) => {
     const teclas = { ArrowLeft: 'izq', ArrowRight: 'der', ArrowUp: 'arr', ArrowDown: 'aba' };
     if (teclas[e.key]) {
