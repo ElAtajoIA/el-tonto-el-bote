@@ -534,6 +534,25 @@ body.pantalla-revelacion .rodillo-jugadores,body.pantalla-final .rodillo-jugador
  .cat-switch{min-width:52px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Inicial v4.1 (Pedro): con la letra agrandada no cabía y no se movía.
+   La tarjeta se encoge a la pantalla, los pasos se desplazan con el dedo
+   dentro de ella y el botón Empezar queda siempre visible abajo. ===== */
+body.inicial main{gap:10px;padding-top:10px}
+body.inicial .cabecera-juego{flex:none}
+body.inicial .cabecera-juego .logo-bote{width:min(25vw,100px);margin-top:14px}
+body.inicial .cabecera-juego h1,body.portada .cabecera-juego h1{font-size:min(5vw,24px)}
+body.inicial .cabecera-juego .sub{font-size:min(3.9vw,16px);line-height:1.3}
+body.inicial .cristal.inicial-caja{flex:1 1 auto;min-height:0;margin:0;padding:14px;
+display:flex;flex-direction:column;overflow-y:auto;touch-action:pan-y;
+-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.inicial-jugadores{flex:none;font-size:min(5.4vw,23px);margin:0 0 10px;line-height:1.2}
+.inicial-pista{flex:none;text-align:center;font-size:min(3.6vw,14px);font-weight:700;opacity:.85;margin:0 0 8px}
+body.inicial .cristal.inicial-caja{overflow-x:hidden;scrollbar-width:none}
+body.inicial .cristal.inicial-caja::-webkit-scrollbar{display:none}
+body.inicial .pasos{flex:none;touch-action:pan-y;padding-right:2px;gap:8px;align-content:start}
+body.inicial .pasos li{font-size:min(4.1vw,16.5px);padding:10px 12px;line-height:1.3}
+body.inicial .btn.empezar-inicial{flex:none;margin:0;min-height:54px}
 </style>
 </head>
 <body>
@@ -561,7 +580,7 @@ addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
 if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);}
 /* Candado duro: nada de arrastrar la página; solo se desplazan las listas internas */
 document.addEventListener('touchmove',e=>{
-  if(e.target.closest('.lista-scroll,#opCats,.rodillo-vista,.rodillo-pastillas-vista'))return;
+  if(e.target.closest('.lista-scroll,#opCats,.rodillo-vista,.rodillo-pastillas-vista,.pasos,.inicial-caja'))return;
   e.preventDefault();
 },{passive:false});
 /* ============================================================
@@ -892,9 +911,15 @@ function ajustarTituloPortada() {
   const h1 = document.querySelector('body.portada .cabecera-juego h1');
   if (!h1) return;
   h1.style.fontSize = '';
-  for (let i = 0; i < 5 && h1.scrollWidth > h1.clientWidth && h1.clientWidth > 0; i++) {
+  const disponible = h1.parentElement.clientWidth;
+  if (!disponible) return;
+  const rango = document.createRange();
+  rango.selectNodeContents(h1);
+  for (let i = 0; i < 6; i++) {
+    const anchoTexto = rango.getBoundingClientRect().width;
+    if (anchoTexto <= disponible) break;
     const actual = parseFloat(getComputedStyle(h1).fontSize);
-    h1.style.fontSize = Math.max(10, actual * (h1.clientWidth / h1.scrollWidth) * 0.98) + 'px';
+    h1.style.fontSize = Math.max(10, actual * (disponible / anchoTexto) * 0.97) + 'px';
   }
 }
 function listaJugadores(conPuntos) {
@@ -1078,6 +1103,7 @@ function pintarInicial() {
   app.innerHTML = `${cabecera(false)}
   <div class="cristal inicial-caja">
     <p class="inicial-jugadores">👥 De <span>3 a 15 jugadores</span></p>
+    <p class="inicial-pista" id="inicialPista" hidden>↕ Desliza para ver todos los pasos</p>
     <ol class="pasos">
       <li><span class="num">1</span><span>🎉 Uno crea la sala y dice el código a los demás.</span></li>
       <li><span class="num">2</span><span>✍️ Cada uno responde desde su móvil, sin registrarse.</span></li>
@@ -1088,7 +1114,11 @@ function pintarInicial() {
     </ol>
   </div>
   <button class="btn empezar-inicial" id="empezarInicial">▶️ Empezar</button>`;
-  requestAnimationFrame(ajustarTituloPortada);
+  requestAnimationFrame(ajustarTituloPortada);setTimeout(ajustarTituloPortada,350);
+  const cajaInicial = document.querySelector('.inicial-caja');
+  const pistaInicial = document.getElementById('inicialPista');
+  const revisarPista = () => { pistaInicial.hidden = !(cajaInicial.scrollHeight > cajaInicial.clientHeight + 4); };
+  requestAnimationFrame(revisarPista); setTimeout(revisarPista, 350);
   document.getElementById('empezarInicial').onclick = () => pintarPortada();
 }
 
@@ -1109,7 +1139,7 @@ function pintarPortada() {
     <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>
   </div>`;
   enlazarCompartir();
-  requestAnimationFrame(ajustarTituloPortada);
+  requestAnimationFrame(ajustarTituloPortada);setTimeout(ajustarTituloPortada,350);
   const nombre = () => document.getElementById('nombre').value.trim();
   document.getElementById('crear').onclick = async () => {
     if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
