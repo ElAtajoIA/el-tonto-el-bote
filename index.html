@@ -1141,9 +1141,10 @@ function abrirAjustes(alCrear) {
         <button class="cat-switch" data-cat="${c.id}" aria-pressed="${sel.has(c.id)}" aria-label="Activar o apagar ${esc(c.nombre)}"><span class="interruptor"><i></i></span></button>
       </div>`).join('')}</div>
     <div class="fila-walkie ${ajustesLocal.walkie ? 'activa' : ''}" id="filaWalkie">
-      <button class="walkie-toggle" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">🎙️ Walkie en la sala</button><button class="btn-info" id="infoWalkie" aria-label="Información sobre el walkie">ℹ️</button>
+      <button class="walkie-toggle" id="opWalkie" aria-pressed="${!!ajustesLocal.walkie}">🎙️ Walkie en la sala (beta)</button><button class="btn-info" id="infoWalkie" aria-label="Información sobre el walkie">ℹ️</button>
       <button class="walkie-toggle" id="opWalkieSwitch" aria-pressed="${!!ajustesLocal.walkie}" aria-label="Activar o apagar el walkie"><span class="interruptor"><i></i></span></button>
     </div>
+    <p class="mini" style="margin:6px 2px 0">🎙️ Walkie en beta: estamos probándolo. En algunos móviles puede fallar el altavoz o el manos libres; el juego funciona igual sin él.</p>
     <div class="botones-ajustes">
       <button class="btn verde" id="guardarAjustes">Guardar</button>
       <button class="btn secundario" id="cerrarAjustes">Cerrar</button>
@@ -1157,7 +1158,7 @@ function abrirAjustes(alCrear) {
   };
   document.getElementById('opWalkie').onclick = alternarWalkie;
   document.getElementById('opWalkieSwitch').onclick = alternarWalkie;
-  document.getElementById('infoWalkie').onclick = () => infoJuego('Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.');
+  document.getElementById('infoWalkie').onclick = () => infoJuego('🎙️ Walkie en beta: estamos probándolo. En algunos móviles puede fallar el altavoz o el manos libres; el juego funciona igual sin él. Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.');
   document.getElementById('opTiempo').onchange = (e) => {
     ajustesLocal.tiempo = Number(e.target.value);
   };
