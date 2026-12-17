@@ -1415,7 +1415,7 @@ function pintarInicial() {
   document.body.classList.add('portada', 'inicial');
   app.innerHTML = `${cabecera(false)}
   <div class="cristal inicial-caja">
-    <p class="inicial-jugadores">👥 De <span>3 a 15 jugadores</span></p>
+    <p class="inicial-jugadores">👥 De <span>3 a 25 jugadores</span></p>
     <p class="inicial-pista" id="inicialPista" hidden>↕ Desliza para ver todos los pasos</p>
     <ol class="pasos">
       <li><span class="num">1</span><span>🎉 Uno crea la sala y dice el código a los demás.</span></li>
@@ -1448,7 +1448,7 @@ function pintarPortada() {
     <label for="codigo">¿Te han dado un código?</label>
     <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase">
     <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
-    <p class="mini centro">De 3 a 15 jugadores, cada uno desde su móvil. Sin registrarse.</p>
+    <p class="mini centro">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>
     <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>
   </div>`;
   enlazarCompartir();
@@ -1488,7 +1488,7 @@ function pintarSala() {
     <div class="codigo">${esc(estado.codigo)}</div>
     <div class="rodillo-pastillas"><div class="rodillo-pastillas-vista" aria-label="Tiempo, walkie y categorías elegidas: desliza de lado"><div class="rodillo-pastillas-espacio"></div><span class="pastilla" data-info-pastilla="tiempo">⏱️ ${estado.ajustes.tiempo === 0 ? 'Sin tiempo' : estado.ajustes.tiempo + ' segundos'}</span><span class="pastilla" data-info-pastilla="walkie">${estado.ajustes.walkie === false ? '🔇 Sin walkie' : '🎙️ Walkie'}</span>${catsActivas.map((c) => `<span class="pastilla" data-info-pastilla="${c.id}" style="background:${c.color}">${esc(c.nombre)}</span>`).join('')}<div class="rodillo-pastillas-espacio"></div></div><div class="rodillo-pista-lado">›</div></div>
   </div>
-  <div class="cristal zona-lista"><h2>Jugadores (${estado.jugadores.length}/15)</h2>${listaJugadores(true)}</div>
+  <div class="cristal zona-lista"><h2>Jugadores (${estado.jugadores.length}/25)</h2>${listaJugadores(true)}</div>
   <div class="acciones">
   ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
   ${anfitrion
