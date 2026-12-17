@@ -10,6 +10,17 @@
   "background_color": "#1e1b4b",
   "theme_color": "#1e1b4b",
   "icons": [
-    { "src": "https://elatajoia.github.io/el-tonto-el-bote/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "https://elatajoia.github.io/el-tonto-el-bote/icono-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://elatajoia.github.io/el-tonto-el-bote/icono-180.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
