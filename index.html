@@ -1009,8 +1009,7 @@ border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-weight
 /* Animación del bote al abrir (Pedro): pantalla completa, se salta tocando,
    Empezar siempre visible, no retrasa nada */
 .animacion-bote{position:fixed;inset:0;z-index:60;background:#1e1b4b;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:opacity .45s}
-.animacion-bote video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-body.tv .animacion-bote video{object-fit:contain}
+.animacion-bote video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .animacion-bote .velo{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(10,6,32,.88));pointer-events:none}
 .animacion-bote .saltar{position:relative;z-index:2;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000;margin:0 0 8px}
 body.tv .animacion-bote .saltar{font-size:26px}
@@ -1637,7 +1636,7 @@ function pintarInicial() {
     window.__animacionBoteVista = true;
     const capa = document.createElement('div');
     capa.className = 'animacion-bote';
-    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote.mp4?v=2" poster="${SERVIDOR_BASE}/bote-poster.jpg?v=2" autoplay muted playsinline preload="auto"></video>
+    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote-${MODO_TV?'tv':'movil'}.mp4?v=3" poster="${SERVIDOR_BASE}/bote-poster-${MODO_TV?'tv':'movil'}.jpg?v=3" autoplay muted playsinline preload="auto"></video>
       <div class="velo"></div><p class="saltar">Toca para saltar</p>
       <button class="btn" id="empezarAnimacion">▶️ Empezar</button>`;
     document.body.appendChild(capa);
