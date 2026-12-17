@@ -553,6 +553,16 @@ body.inicial .cristal.inicial-caja::-webkit-scrollbar{display:none}
 body.inicial .pasos{flex:none;touch-action:pan-y;padding-right:2px;gap:8px;align-content:start}
 body.inicial .pasos li{font-size:min(4.1vw,16.5px);padding:10px 12px;line-height:1.3}
 body.inicial .btn.empezar-inicial{flex:none;margin:0;min-height:54px}
+
+/* ===== v4.2 (Pedro): con la letra agrandada «Cerrar la sala» se salía por la
+   derecha y el walkie se cortaba. Columnas que no pueden empujar fuera
+   (minmax(0,…)), texto en una línea y ajuste de letra medido en JS. ===== */
+.botones-sala{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:10px;width:100%}
+.botones-sala .btn{min-width:0;white-space:nowrap;overflow:hidden;padding:10px 6px;font-size:min(4.2vw,17px)}
+#walkie{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}
+#btnWalkie,#btnManosLibres{min-width:0;white-space:nowrap;overflow:hidden;padding:10px 6px;line-height:1.15}
+#btnWalkie{font-size:min(4.2vw,16px)}
+#btnManosLibres{font-size:min(3.9vw,14px)}
 </style>
 </head>
 <body>
@@ -575,7 +585,7 @@ body.inicial .btn.empezar-inicial{flex:none;margin:0;min-height:54px}
 let anchoPrevio=innerWidth;
 function ajustarAlto(){const h=(window.visualViewport?window.visualViewport.height:window.innerHeight);document.documentElement.style.setProperty('--alto',h+'px');}
 ajustarAlto();
-addEventListener('resize',()=>{if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;}ajustarAlto();ajustarTituloPortada();});
+addEventListener('resize',()=>{if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;}ajustarAlto();ajustarTituloPortada();ajustarBotones();});
 addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
 if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);}
 /* Candado duro: nada de arrastrar la página; solo se desplazan las listas internas */
@@ -922,6 +932,26 @@ function ajustarTituloPortada() {
     h1.style.fontSize = Math.max(10, actual * (disponible / anchoTexto) * 0.97) + 'px';
   }
 }
+
+/* Botones de sala y walkie enteros en una línea: con la letra agrandada
+   del móvil se encoge la letra lo justo hasta que el texto quepa. */
+function ajustarBotones() {
+  document.querySelectorAll('.botones-sala .btn,#btnWalkie,#btnManosLibres').forEach((btn) => {
+    if (!btn.clientWidth) return;
+    btn.style.fontSize = '';
+    const cs = getComputedStyle(btn);
+    const disponible = btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    if (disponible <= 0) return;
+    const rango = document.createRange();
+    rango.selectNodeContents(btn);
+    for (let i = 0; i < 6; i++) {
+      const anchoTexto = rango.getBoundingClientRect().width;
+      if (anchoTexto <= disponible) break;
+      const actual = parseFloat(getComputedStyle(btn).fontSize);
+      btn.style.fontSize = Math.max(10, actual * (disponible / anchoTexto) * 0.97) + 'px';
+    }
+  });
+}
 function listaJugadores(conPuntos) {
   const filas = estado.jugadores.map((j) => `<div class="rodillo-fila" data-jugador="${j.id}"><div class="jugador">
     <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
@@ -1089,6 +1119,7 @@ function pintar() {
   ({ sala: pintarSala, pregunta: pintarPregunta, revelacion: pintarRevelacion, final: pintarFinal }[estado.fase] || pintarSala)();
   enlazarRodilloJugadores();
   enlazarRodilloPastillas();
+  requestAnimationFrame(ajustarBotones);setTimeout(ajustarBotones,350);
 }
 
 function marcarPantalla(nombre) {
@@ -1355,6 +1386,7 @@ function pintarEstadoWalkie() {
     ? (walkie.manosLibres ? '🔴 Hablando… toca para cerrar' : '🔴 Hablando… suelta para cerrar')
     : (walkie.manosLibres ? '🎙️ Toca para hablar' : '🎙️ Mantén para hablar');
   btnManos.setAttribute('aria-pressed', String(walkie.manosLibres));
+  ajustarBotones();
 }
 
 function actualizarWalkie() {
