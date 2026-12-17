@@ -778,6 +778,53 @@ body.inicial .pasos li{font-size:min(4.15vw,16.5px);padding:10px 12px}
 .popup.ajustes .mini{font-size:14.5px}
 .confirm-texto{font-size:26px}
 .ganador-caja .bote-final{width:90px}
+
+/* ===== v4.8 (Pedro): móviles cortos. A 640 px de alto los botones de la
+   sala quedaban tapados por el walkie: la caja de jugadores tenía alto
+   fijo y empujaba los botones fuera de la pantalla. Ahora esa caja es la
+   que se encoge (el rodillo se desplaza por dentro) y los botones y el
+   walkie siempre caben. En pantallas altas no cambia nada: el tamaño
+   que Pedro aprobó en su móvil queda igual. ===== */
+.cabecera-juego,.cristal.sala-codigo,.acciones{flex:none}
+.zona-lista{flex:0 1 auto;min-height:0;overflow:hidden}
+.zona-lista h2{flex:none}
+.rodillo-jugadores{flex:1 1 var(--rodillo-alto,168px);height:auto;min-height:0;max-height:var(--rodillo-alto,168px)}
+body.pantalla-revelacion .rodillo-jugadores,body.pantalla-final .rodillo-jugadores{flex-basis:min(var(--rodillo-alto,168px),168px);max-height:min(var(--rodillo-alto,168px),168px)}
+body.pantalla-pregunta .rodillo-jugadores{flex-basis:min(var(--rodillo-alto,168px),84px);max-height:min(var(--rodillo-alto,168px),84px)}
+body.pantalla-revelacion .zona-respuestas{flex:1 1 auto;min-height:0}
+@media (max-height:760px){
+ main{gap:8px;padding-top:10px}
+ .cristal.sala-codigo{padding:12px 14px}
+ .codigo{margin:2px 0 6px}
+ .rodillo-pastillas{height:44px}
+ .zona-lista{padding:12px 14px}
+ .zona-lista h2{margin:0 0 6px}
+ .espera{margin:0 0 8px}
+ .botones-sala .btn{min-height:50px}
+ #walkie{padding:9px;margin-bottom:calc(8px + env(safe-area-inset-bottom))}
+ #btnWalkie,#btnManosLibres{min-height:48px}
+ .carta-zona{min-height:0}
+ .ronda-reloj{min-height:40px}
+ .reloj svg{width:36px;height:36px}
+ .cara .cabecera{padding:8px}
+ .pregunta{font-size:clamp(19px,5.6vw,24px);padding:12px;line-height:1.25;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
+ .respuesta-caja{padding:12px 14px}
+ .respuesta-caja input[type=text]{min-height:48px}
+ .respuesta-caja .btn{min-height:48px;margin-top:10px}
+ .btn.forzar{min-height:46px}
+ .pregunta-revelada{font-size:19px;margin:4px 0 8px;max-height:42%;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
+ .grupo{padding:10px 12px;margin:0 0 8px}
+ .ganador-caja{padding:12px}
+ .ganador-caja .corona{font-size:28px}
+ .ganador-caja .bote-final{width:56px}
+ .final-nombre{font-size:36px}
+}
+@media (max-height:680px){
+ .cabecera-juego{min-height:44px}
+ .codigo{font-size:min(10vw,40px)}
+ .rodillo-pastillas{height:40px}
+ .rodillo-pastillas .pastilla{min-height:36px;padding:6px 12px}
+}
 </style>
 </head>
 <body>
@@ -805,7 +852,7 @@ addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
 if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);}
 /* Candado duro: nada de arrastrar la página; solo se desplazan las listas internas */
 document.addEventListener('touchmove',e=>{
-  if(e.target.closest('.lista-scroll,#opCats,.rodillo-vista,.rodillo-pastillas-vista,.pasos,.inicial-caja'))return;
+  if(e.target.closest('.lista-scroll,#opCats,.rodillo-vista,.rodillo-pastillas-vista,.pasos,.inicial-caja,.pregunta,.pregunta-revelada'))return;
   e.preventDefault();
 },{passive:false});
 /* ============================================================
