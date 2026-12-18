@@ -1027,12 +1027,12 @@ border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-weight
 #instalaIphone .btn{max-width:460px}
 #instalaIphone .mini{font-size:17px}
 
-/* Animación del bote al abrir (Pedro): pantalla completa, se salta tocando,
-   Empezar siempre visible, no retrasa nada */
+/* Animación del bote al abrir (Pedro): pantalla completa, tocar solo
+   activa/silencia el sonido, solo Empezar salta y siempre está visible */
 .animacion-bote{position:fixed;inset:0;z-index:60;background:#1e1b4b;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:opacity .45s}
-.animacion-bote video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+.animacion-bote video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0;pointer-events:none}
 .animacion-bote .velo{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(10,6,32,.88));pointer-events:none}
-.animacion-bote .saltar{position:relative;z-index:2;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000;margin:0 0 8px}
+.animacion-bote .saltar{position:relative;z-index:2;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000;margin:0 0 8px;pointer-events:none}
 body.tv .animacion-bote .saltar{font-size:26px}
 .animacion-bote .btn{position:relative;z-index:2;width:min(420px,calc(100vw - 40px));min-height:56px;font-size:21px;margin:0 0 calc(26px + env(safe-area-inset-bottom))}
 body.tv .animacion-bote .btn{max-width:640px;min-height:80px;font-size:32px}
@@ -1752,7 +1752,24 @@ function pintarInicial() {
       if (MODO_TV) document.getElementById('empezarInicial')?.focus({ preventScroll: true });
     };
     capa.addEventListener('cerrarAnimacion', cerrar);
-    capa.addEventListener('click', () => {
+    /* Tocar SOLO alterna el sonido, nunca salta (Pedro, móvil real
+       2026-12-18: tocaba y se iba al menú). En Android/iPhone un toque
+       genera touchstart/touchend y DESPUÉS un click sintético: si se
+       atiende a los dos, el sonido se alterna dos veces y ese click
+       tardío puede caer sobre lo que haya debajo. Por eso: el toque
+       se atiende en touchend con preventDefault (mata el click
+       sintético), el click solo manda si no viene de un toque, y un
+       toque que empezó fuera del botón jamás puede pulsar Empezar.
+       El vídeo lleva pointer-events:none para que el WebView no le
+       dé su comportamiento nativo al tocarlo. Y ni el fin del vídeo
+       ni ningún temporizador cierran la animación: solo Empezar. */
+    let ultimoToqueSonido = 0;
+    let toqueEmpezoEnBoton = false;
+    let toqueFueraDelBoton = 0;
+    const alternarSonido = () => {
+      const ahora = Date.now();
+      if (ahora - ultimoToqueSonido < 350) return; /* touch+click: uno solo */
+      ultimoToqueSonido = ahora;
       if (video.muted) {
         video.muted = false; video.removeAttribute('muted'); video.volume = 1;
         video.play?.().catch(() => {});
@@ -1761,10 +1778,31 @@ function pintarInicial() {
         video.muted = true;
         ayuda.textContent = MODO_TV ? '🔇 Pulsa OK para oírlo' : '🔇 Toca para oírlo';
       }
+    };
+    capa.addEventListener('touchstart', e => {
+      toqueEmpezoEnBoton = !!e.target.closest('#empezarAnimacion');
+      if (!toqueEmpezoEnBoton) toqueFueraDelBoton = Date.now();
+    }, { passive: true });
+    capa.addEventListener('touchend', e => {
+      if (e.target.closest('#empezarAnimacion')) return; /* Empezar: su click */
+      e.preventDefault(); /* sin click sintético detrás */
+      e.stopPropagation();
+      alternarSonido();
+    }, { passive: false });
+    capa.addEventListener('click', e => {
+      if (e.target.closest('#empezarAnimacion')) return;
+      if (Date.now() - toqueFueraDelBoton < 700) return; /* click del toque */
+      alternarSonido();
     });
-    capa.querySelector('#empezarAnimacion').addEventListener('click', e => { e.stopPropagation(); cerrar(); pintarPortada(); });
-    video.addEventListener('ended', cerrar);
-    setTimeout(cerrar, 9500);
+    capa.querySelector('#empezarAnimacion').addEventListener('click', e => {
+      e.stopPropagation();
+      /* Un toque que empezó en la pantalla no puede acabar en Empezar */
+      if (!toqueEmpezoEnBoton && Date.now() - toqueFueraDelBoton < 700) return;
+      cerrar(); /* revela la pantalla inicial que hay detrás */
+    });
+    video.addEventListener('ended', () => {
+      ayuda.textContent = MODO_TV ? '▶️ Pulsa Empezar' : '▶️ Toca Empezar';
+    });
   }
 
 }
