@@ -1037,6 +1037,7 @@ body.tv .animacion-bote .saltar{font-size:26px}
 .animacion-bote .btn{position:relative;z-index:2;width:min(420px,calc(100vw - 40px));min-height:56px;font-size:21px;margin:0 0 calc(26px + env(safe-area-inset-bottom))}
 body.tv .animacion-bote .btn{max-width:640px;min-height:80px;font-size:32px}
 .animacion-bote.fuera{opacity:0;pointer-events:none}
+.animacion-bote:focus{outline:none}
 
 /* Privacidad dentro de la app (LG webOS, 2026-12-17): botón visible solo
    en la pantalla inicial de la tele, alcanzable con flechas/OK, sin tapar
@@ -1726,23 +1727,41 @@ function pintarInicial() {
   requestAnimationFrame(revisarPista); setTimeout(revisarPista, 350);
   document.getElementById('empezarInicial').onclick = () => pintarPortada();
   document.getElementById('btnPrivacidadTV').onclick = () => abrirPrivacidadTV();
-  // Animación del bote (Pedro): solo al abrir, sin sonido, se salta tocando
+  // Animación del bote (Pedro): solo al abrir, arranca sin sonido (el
+  // navegador no deja sonido automático); tocar la pantalla activa el
+  // sonido sin saltar el vídeo, y tocar otra vez lo silencia. Solo el
+  // botón Empezar salta. En tele, OK activa/silencia y Atrás cierra.
   if (!window.__animacionBoteVista) {
     window.__animacionBoteVista = true;
     const capa = document.createElement('div');
     capa.className = 'animacion-bote';
-    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote-${MODO_TV?'tv':'movil'}.mp4?v=3" poster="${SERVIDOR_BASE}/bote-poster-${MODO_TV?'tv':'movil'}.jpg?v=3" autoplay muted playsinline preload="auto"></video>
-      <div class="velo"></div><p class="saltar">Toca para saltar</p>
+    if (MODO_TV) capa.tabIndex = 0;
+    capa.innerHTML = `<video src="${SERVIDOR_BASE}/bote-${MODO_TV?'tv':'movil'}.mp4?v=4" poster="${SERVIDOR_BASE}/bote-poster-${MODO_TV?'tv':'movil'}.jpg?v=3" autoplay muted playsinline preload="auto"></video>
+      <div class="velo"></div><p class="saltar">${MODO_TV ? '🔊 Pulsa OK para oírlo' : '🔊 Toca para oírlo'}</p>
       <button class="btn" id="empezarAnimacion">▶️ Empezar</button>`;
     document.body.appendChild(capa);
     const video = capa.querySelector('video');
+    const ayuda = capa.querySelector('.saltar');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.removeAttribute('autoplay');
     video.play?.().catch(() => {});
+    if (MODO_TV) capa.focus({ preventScroll: true });
+    let cerrada = false;
     const cerrar = () => {
+      if (cerrada) return; cerrada = true;
       capa.classList.add('fuera'); video.pause(); setTimeout(() => capa.remove(), 500);
       if (MODO_TV) document.getElementById('empezarInicial')?.focus({ preventScroll: true });
     };
-    capa.addEventListener('click', cerrar);
+    capa.addEventListener('cerrarAnimacion', cerrar);
+    capa.addEventListener('click', () => {
+      if (video.muted) {
+        video.muted = false; video.removeAttribute('muted'); video.volume = 1;
+        video.play?.().catch(() => {});
+        ayuda.textContent = MODO_TV ? '🔊 Sonando · OK para silenciar' : '🔊 Sonando · toca para silenciar';
+      } else {
+        video.muted = true;
+        ayuda.textContent = MODO_TV ? '🔇 Pulsa OK para oírlo' : '🔇 Toca para oírlo';
+      }
+    });
     capa.querySelector('#empezarAnimacion').addEventListener('click', e => { e.stopPropagation(); cerrar(); pintarPortada(); });
     video.addEventListener('ended', cerrar);
     setTimeout(cerrar, 9500);
@@ -2249,7 +2268,7 @@ if (MODO_TV) {
   };
   async function atrasTV() {
     const animacion = document.querySelector('.animacion-bote:not(.fuera)');
-    if (animacion) { animacion.click(); return true; }
+    if (animacion) { animacion.dispatchEvent(new Event('cerrarAnimacion')); return true; }
     const privacidad = document.getElementById('privacidadFondo');
     if (privacidad) { document.getElementById('privacidadCerrar')?.click(); return true; }
     const confirmacion = document.querySelector('.confirm-fondo');
@@ -2317,7 +2336,7 @@ if (MODO_TV) {
       moverFocoTV(teclas[e.key]);
     } else if (e.key === 'Enter' || e.key === ' ') {
       const el = document.activeElement;
-      if (el && el.tagName === 'BUTTON') { e.preventDefault(); el.click(); }
+      if (el && (el.tagName === 'BUTTON' || el.classList.contains('animacion-bote'))) { e.preventDefault(); el.click(); }
       /* En campo de texto, Enter ya responde (respuesta) o lo gestiona
          el teclado de la tele; no se toca. */
     }
