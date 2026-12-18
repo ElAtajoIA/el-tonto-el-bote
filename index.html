@@ -971,6 +971,17 @@ body.tv .confirm-botones .btn{min-height:76px;font-size:28px}
    el walkie se queda solo en los móviles. */
 body.tv #walkie,body.tv #btnWalkie,body.tv #btnManosLibres,body.tv .fila-walkie,body.tv .nota-walkie,
 body.tv .pastilla[data-info-pastilla="walkie"],body.tv .paso-walkie{display:none!important}
+/* Popup navideño temporal: árbol del juego, nieve y botón ¡A jugar! */
+.confirm-caja.navidad-caja{position:relative;overflow:hidden;max-width:460px;
+background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 2px,transparent 3px),radial-gradient(circle at 84% 12%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 68% 30%,rgba(255,255,255,.75) 0 1.6px,transparent 2.6px),radial-gradient(circle at 24% 42%,rgba(255,255,255,.7) 0 1.6px,transparent 2.6px),radial-gradient(circle at 90% 52%,rgba(255,255,255,.8) 0 2px,transparent 3px),linear-gradient(165deg,#14532d,#166534 45%,#7f1d1d);border-color:rgba(250,204,21,.65)}
+.navidad-arbol{width:min(230px,62vw);margin:0 auto;display:block}
+.navidad-arbol .escena{width:100%;height:auto;display:block}
+.navidad-titulo{font-size:30px;font-weight:900;line-height:1.15;margin:2px 0 8px}
+.navidad-texto{font-size:19px;font-weight:700;line-height:1.45;margin:0 0 20px}
+body.tv .confirm-caja.navidad-caja{max-width:820px}
+body.tv .navidad-arbol{width:340px}
+body.tv .navidad-titulo{font-size:46px}
+body.tv .navidad-texto{font-size:29px}
 
 /* QR en la tele: descarga de la app en la inicial y acceso a la sala.
    En el móvil no se ven (display:none fuera de body.tv). */
@@ -2243,7 +2254,7 @@ if (MODO_TV) {
     if (privacidad) { document.getElementById('privacidadCerrar')?.click(); return true; }
     const confirmacion = document.querySelector('.confirm-fondo');
     if (confirmacion) {
-      (confirmacion.querySelector('#confirmNo') || confirmacion.querySelector('#infoEntendido'))?.click();
+      (confirmacion.querySelector('#confirmNo') || confirmacion.querySelector('#infoEntendido') || confirmacion.querySelector('#navidadAJugar'))?.click();
       return true;
     }
     if (document.getElementById('popupFondo')) {
@@ -2417,14 +2428,40 @@ if (MODO_TV) {
   };
 })();
 
-/* Novedad temporal: categoría Navidad, solo hasta el 10 de enero de 2027 */
+/* Novedad temporal: popup navideño, solo hasta el 10 de enero de 2027.
+   Clave nueva: lo ven también quienes vieron el aviso sencillo. */
 (function novedadNavidad() {
   try {
     const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
     if (hoy < '2026-12-18' || hoy > '2027-01-10') return;
-    if (localStorage.getItem('novedadNavidad2026')) return;
-    localStorage.setItem('novedadNavidad2026', '1');
-    setTimeout(() => { if (!document.querySelector('.popup-fondo')) infoJuego('🎄 Categoría Navidad solo estas semanas'); }, 900);
+    if (localStorage.getItem('popupNavidad2026')) return;
+    const mostrar = () => {
+      if (document.querySelector('.animacion-bote:not(.fuera), .confirm-fondo, .popup-fondo, #instalaIphone')) {
+        setTimeout(mostrar, 1200); return;
+      }
+      try { localStorage.setItem('popupNavidad2026', '1'); } catch (e) {}
+      const focoPrevio = document.activeElement;
+      const fondo = document.createElement('div');
+      fondo.className = 'confirm-fondo';
+      fondo.innerHTML = `<div class="confirm-caja navidad-caja" role="dialog" aria-modal="true" aria-label="Preguntas especiales de Navidad">
+        <div class="navidad-arbol" aria-hidden="true">${ESCENAS.navidad}</div>
+        <div class="navidad-titulo">🎄 ¡Preguntas especiales de Navidad!</div>
+        <p class="navidad-texto">24 preguntas nuevas de las uvas, el turrón y los Reyes, solo estas semanas hasta el 10 de enero. La categoría Navidad ya viene activada en Ajustes.</p>
+        <div class="confirm-botones uno">
+          <button class="btn" id="navidadAJugar">¡A jugar!</button>
+        </div></div>`;
+      document.body.appendChild(fondo);
+      const cerrar = () => {
+        document.removeEventListener('keydown', tecla); fondo.remove();
+        if (focoPrevio && document.contains(focoPrevio)) focoPrevio.focus({ preventScroll: true });
+      };
+      const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
+      document.addEventListener('keydown', tecla);
+      fondo.querySelector('#navidadAJugar').onclick = cerrar;
+      fondo.onclick = (e) => { if (e.target === fondo) cerrar(); };
+      fondo.querySelector('#navidadAJugar').focus();
+    };
+    setTimeout(mostrar, 900);
   } catch (e) {}
 })();
 
