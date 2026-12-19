@@ -1623,7 +1623,9 @@ function ajustarBotones() {
   });
 }
 function listaJugadores(conPuntos) {
-  const filas = estado.jugadores.map((j) => `<div class="rodillo-fila" data-jugador="${j.id}"><div class="jugador">
+  // Marcador por orden de puntos: quien más puntos de tonto tiene, arriba.
+  const ordenados = conPuntos ? [...estado.jugadores].sort((a, b) => b.puntos - a.puntos) : estado.jugadores;
+  const filas = ordenados.map((j) => `<div class="rodillo-fila" data-jugador="${j.id}"><div class="jugador">
     <span class="avatar" style="background:${j.color}">${esc(j.nombre.slice(0, 1).toUpperCase())}</span>
     <span class="nombre-jugador"><span class="nombre-linea">${esc(j.nombre)}${j.esAnfitrion ? ' 👑' : ''}${j.id === estado.miId ? ' (tú)' : ''}</span>
     ${estado.fase === 'pregunta' ? `<div class="mini">${j.haRespondido ? '✅ Ya ha respondido' : '✍️ Pensando…'}</div>` : ''}
