@@ -860,7 +860,8 @@ body.inicial .cabecera-juego .logo-bote{width:min(28vw,112px)}
    Pantalla grande 16:9 legible desde el sofá y navegable con el mando
    (flechas + OK, foco bien visible). Solo cambia body.tv: el móvil
    queda exactamente como estaba. ===== */
-body.tv main{max-width:1720px;width:100%;padding:2.4vh 3.4vw 2.4vh;gap:1.8vh}
+body.tv{height:calc(var(--alto)/var(--escala-tv,1));max-height:calc(var(--alto)/var(--escala-tv,1))}
+body.tv main{max-width:1720px;width:100%;padding:26px 65px;gap:19px}
 body.tv .btn{font-size:27px;min-height:68px;padding:16px 22px;border-radius:20px}
 body.tv input[type=text]{font-size:29px;padding:18px 22px;border-radius:20px}
 body.tv label{font-size:23px;margin:18px 0 8px}
@@ -872,7 +873,7 @@ body.tv .error{font-size:24px;padding:16px}
 body.tv button:focus,body.tv input:focus,body.tv select:focus,body.tv [tabindex]:focus{
   outline:5px solid #fde68a;outline-offset:3px;box-shadow:0 0 0 9px rgba(253,230,138,.35),0 14px 34px rgba(0,0,0,.45);
   position:relative;z-index:6}
-body.tv .rueda{width:64px;height:64px;font-size:32px;top:2.2vh;right:3.4vw}
+body.tv .rueda{width:64px;height:64px;font-size:32px;top:24px;right:65px}
 /* Cabecera */
 body.tv .cabecera-juego{gap:18px;padding-right:84px;margin-bottom:0}
 body.tv .cabecera-juego .logo-bote{width:62px;height:64px}
@@ -897,7 +898,7 @@ body.tv.pantalla-sala main{display:grid;grid-template-columns:minmax(0,.92fr) mi
 body.tv.pantalla-sala .cabecera-juego{grid-column:1/-1}
 body.tv.pantalla-sala .sala-codigo{grid-column:2;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px}
 body.tv.pantalla-sala .sala-codigo .mini{font-size:24px}
-body.tv .codigo{font-size:min(5.4vw,104px);letter-spacing:4px;white-space:nowrap;margin:14px 0 22px}
+body.tv .codigo{font-size:104px;letter-spacing:4px;white-space:nowrap;margin:14px 0 22px}
 body.tv .rodillo-pastillas{height:auto;min-height:64px}
 body.tv .rodillo-pastillas-vista{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;overflow:visible}
 body.tv .rodillo-pastillas-espacio,body.tv .rodillo-pista-lado{display:none}
@@ -923,7 +924,7 @@ body.tv .expulsar{font-size:20px;padding:12px 18px;border-radius:14px}
 /* Pregunta: carta a la izquierda, respuesta y jugadores a la derecha */
 body.tv.pantalla-pregunta main{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto auto auto 1fr auto;align-items:stretch}
 body.tv.pantalla-pregunta .cabecera-juego,body.tv.pantalla-pregunta .ronda-reloj{grid-column:1/-1}
-body.tv.pantalla-pregunta .carta-zona{grid-row:3/5;align-self:center;justify-self:center;width:min(460px,44vh,40vw);max-width:none;height:min(644px,61.6vh,56vw);min-height:0;margin:auto}
+body.tv.pantalla-pregunta .carta-zona{grid-row:3/5;align-self:center;justify-self:center;width:460px;max-width:none;height:644px;min-height:0;margin:auto}
 body.tv.pantalla-pregunta .respuesta-caja,body.tv.pantalla-pregunta .aviso{grid-column:2;grid-row:3;align-self:start}
 body.tv.pantalla-pregunta .zona-lista{grid-column:2;grid-row:4;min-height:0}
 body.tv.pantalla-pregunta .btn.forzar{grid-column:1/-1;grid-row:5}
@@ -949,8 +950,8 @@ body.tv .ganador-caja .corona{font-size:64px}
 body.tv .final-nombre{font-size:78px}
 body.tv .ganador-caja .bote-final{width:150px;margin:10px auto 0}
 /* Ajustes y confirmaciones centrados y grandes */
-body.tv .popup-fondo{align-items:center;padding:3vh 3vw}
-body.tv .popup{max-width:1180px;width:100%;border-radius:30px;padding:34px 40px;max-height:92dvh}
+body.tv .popup-fondo{align-items:center;padding:32px 58px}
+body.tv .popup{max-width:1180px;width:100%;border-radius:30px;padding:34px 40px;max-height:994px}
 body.tv .popup h2{font-size:38px}
 body.tv .popup select{font-size:27px;padding:18px 22px}
 body.tv #opCats{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
@@ -995,8 +996,8 @@ body.tv.inicial .inicial-jugadores{grid-column:1/-1}
 body.tv.inicial .pasos{grid-column:1;grid-template-columns:1fr}
 body.tv.inicial .qr-tv{grid-column:2;grid-row:2}
 body.tv.pantalla-sala .qr-tv img{width:224px;height:224px}
-body.tv.pantalla-sala main{padding-top:1.5vh;padding-bottom:1.5vh}
-body.tv.pantalla-sala .codigo{font-size:min(4.7vw,90px);margin:8px 0 14px}
+body.tv.pantalla-sala main{padding-top:16px;padding-bottom:16px}
+body.tv.pantalla-sala .codigo{font-size:90px;margin:8px 0 14px}
 body.tv.pantalla-sala .qr-tv .qr-titulo{font-size:25px}
 
 /* Dos QR en la inicial de la tele: Android e iPhone, sin explicar diferencia */
@@ -1035,7 +1036,7 @@ border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-weight
 .animacion-bote .saltar{position:relative;z-index:2;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000;margin:0 0 8px;pointer-events:none}
 body.tv .animacion-bote .saltar{font-size:26px}
 .animacion-bote .btn{position:relative;z-index:2;width:min(420px,calc(100vw - 40px));min-height:56px;font-size:21px;margin:0 0 calc(26px + env(safe-area-inset-bottom))}
-body.tv .animacion-bote .btn{max-width:640px;min-height:80px;font-size:32px}
+body.tv .animacion-bote .btn{width:640px;max-width:640px;min-height:80px;font-size:32px}
 .animacion-bote.fuera{opacity:0;pointer-events:none}
 .animacion-bote:focus{outline:none}
 
@@ -1045,7 +1046,30 @@ body.tv .animacion-bote .btn{max-width:640px;min-height:80px;font-size:32px}
 .privacidad-tv{display:none}
 body.tv.inicial .privacidad-tv{display:block;width:auto;align-self:center;margin:10px auto 0;
   padding:12px 34px;font-size:24px;min-height:60px;border-radius:18px}
-body.tv .confirm-caja.privacidad-caja{max-width:1150px;width:100%;max-height:92dvh;
+/* Tele real de Pedro (2026-12-19): cada pantalla en su sitio exacto.
+   Sin fila/columna explícitas, la rueda de ajustes y la pista de pasos
+   empujaban la cabecera y las listas fuera de su sitio (todo apelotonado). */
+body.tv.inicial .inicial-pista{display:none}
+body.tv.inicial .pasos{grid-row:2}
+body.tv.pantalla-sala .cabecera-juego{grid-row:1}
+body.tv.pantalla-sala .sala-codigo{grid-row:2}
+body.tv.pantalla-sala .acciones{grid-row:3}
+body.tv.pantalla-pregunta .cabecera-juego{grid-row:1}
+body.tv.pantalla-pregunta .ronda-reloj{grid-row:2}
+body.tv.pantalla-pregunta .carta-zona{grid-column:1}
+body.tv.pantalla-revelacion .cabecera-juego,body.tv.pantalla-final .cabecera-juego{grid-row:1}
+body.tv.pantalla-revelacion .zona-respuestas,body.tv.pantalla-final .ganador-caja{grid-column:1;grid-row:2}
+body.tv.pantalla-revelacion .zona-lista:not(.zona-respuestas),body.tv.pantalla-final .zona-lista{grid-column:2;grid-row:2}
+body.tv.pantalla-revelacion .acciones,body.tv.pantalla-final .acciones{grid-row:3}
+body.tv .popup.ajustes{height:auto;max-height:994px}
+body.tv.inicial .pasos{gap:12px;grid-auto-rows:auto}
+body.tv.inicial .pasos li{font-size:24px;padding:14px 18px}
+body.tv.pantalla-pregunta .zona-lista{display:flex}
+body.tv .rodillo-jugadores{height:auto}
+body.tv .grupo.raro{animation:none}
+body.tv .rodillo-fila{height:64px}
+body.tv .rodillo-fila .avatar{width:44px;height:44px}
+body.tv .confirm-caja.privacidad-caja{max-width:1150px;width:100%;max-height:994px;
   display:flex;flex-direction:column}
 .privacidad-texto{overflow-y:auto;text-align:left;font-size:21px;line-height:1.4;
   margin:10px 0 16px;padding-right:10px}
@@ -1075,6 +1099,20 @@ body.tv .confirm-caja.privacidad-caja{max-width:1150px;width:100%;max-height:92d
 const MODO_TV = new URLSearchParams(location.search).has('tv')
   || /Android TV|GoogleTV|SmartTV|SMART-TV|BRAVIA|AFT[A-Z0-9]|CrKey|Web0S|Tizen/i.test(navigator.userAgent);
 if (MODO_TV) document.body.classList.add('tv');
+/* El diseño de tele está hecho para 1920×1080, pero muchas teles y el
+   Fire Stick dan un lienzo CSS menor (960×540, 1280×720…): sin escalar,
+   todo se ve gigante y los botones tapan los textos (visto en la tele
+   real de Pedro el 2026-12-19). Se escala la página entera en la misma
+   proporción en TODAS las pantallas de tele; a 1920×1080 o más, escala 1. */
+function ajustarEscalaTV(){
+  if(!MODO_TV)return;
+  const escala=Math.min(1,innerWidth/1920,innerHeight/1080);
+  document.documentElement.style.setProperty('--escala-tv',escala);
+  document.body.style.zoom=escala;
+}
+ajustarEscalaTV();
+addEventListener('resize',ajustarEscalaTV);
+addEventListener('orientationchange',()=>setTimeout(ajustarEscalaTV,60));
 /* Sala precargada desde el QR de la tele: ?sala=BOTE-1234 */
 const SALA_QR = (() => { const v = (new URLSearchParams(location.search).get('sala') || '').toUpperCase().trim();
   return /^BOTE-\d{4}$/.test(v) ? v : ''; })();
