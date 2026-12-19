@@ -1095,6 +1095,30 @@ body.teclado.pantalla-pregunta:not(.tv) .respuesta-caja{padding:10px 14px}
 body.teclado.pantalla-pregunta:not(.tv) .respuesta-caja label{margin:0 0 4px}
 body.teclado.pantalla-pregunta:not(.tv) .respuesta-caja input[type=text]{min-height:54px;font-size:20px}
 body.teclado.pantalla-pregunta:not(.tv) .respuesta-caja .btn{min-height:52px;margin-top:10px}
+
+/* Final: también se ve la última pregunta y sus respuestas (Pedro,
+   2026-12-19: al salir el tonto del bote no se veía la respuesta). */
+body.pantalla-final:not(.tv) .ganador-caja{padding:10px 16px}
+body.pantalla-final:not(.tv) .ganador-caja .corona{font-size:30px}
+body.pantalla-final:not(.tv) .final-nombre{font-size:clamp(28px,8vw,40px);margin:2px 0}
+body.pantalla-final:not(.tv) .ganador-caja .bote-final{width:54px}
+.final-respuestas{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.final-respuestas .pregunta-revelada{font-size:19px;margin:4px 0 8px;max-height:none}
+.final-respuestas .lista-scroll{overflow-y:auto;min-height:0;touch-action:pan-y}
+body.pantalla-final:not(.tv) .rodillo-jugadores{height:min(var(--rodillo-alto,140px),140px)}
+body.tv.pantalla-final main{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,.85fr)}
+body.tv.pantalla-final .final-respuestas{grid-column:2;grid-row:2;min-height:0}
+body.tv.pantalla-final .zona-lista:not(.final-respuestas){grid-column:3;grid-row:2}
+body.tv.pantalla-final .final-respuestas .pregunta-revelada{font-size:26px}
+
+body.pantalla-final:not(.tv) .ganador-caja{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;text-align:center}
+body.pantalla-final:not(.tv) .ganador-caja .corona{grid-column:1;grid-row:1/3}
+body.pantalla-final:not(.tv) .ganador-caja .mini{grid-column:2;grid-row:1}
+body.pantalla-final:not(.tv) .final-nombre{grid-column:2;grid-row:2}
+body.pantalla-final:not(.tv) .ganador-caja .bote-final{grid-column:3;grid-row:1/3;width:52px;margin:0}
+body.pantalla-final:not(.tv) .final-respuestas .pregunta-revelada{font-size:18px}
+body.pantalla-final:not(.tv) .final-respuestas .grupo{padding:8px 12px;margin-bottom:6px}
+body.pantalla-final:not(.tv) .rodillo-jugadores{height:min(var(--rodillo-alto,168px),168px)}
 </style>
 </head>
 <body>
@@ -2046,6 +2070,7 @@ function pintarRevelacion() {
 function pintarFinal() {
   marcarPantalla('final');
   const nombres = estado.ganadores.map(nombreDe);
+  const r = estado.resultado;
   app.innerHTML = `${cabecera(false)}
   <div class="cristal centro ganador-caja">
     <div class="corona">👑</div>
@@ -2053,6 +2078,16 @@ function pintarFinal() {
     <div class="final-nombre">${nombres.map(esc).join(' y ')}</div>
     <img class="bote-final" src="${LOGO_BOTE}" alt="El tonto el bote">
   </div>
+  ${r && estado.pregunta ? `<div class="cristal zona-lista zona-respuestas final-respuestas">
+    <div class="mini centro">Última pregunta · Ronda ${estado.ronda} · ${esc(estado.pregunta.categoria)}</div>
+    <p class="pregunta-revelada">${esc(estado.pregunta.texto)}</p>
+    ${r.aviso ? `<div class="aviso">${esc(r.aviso)}</div>` : ''}
+    <div class="lista-scroll">${r.grupos.map((g) => `<div class="grupo ${g.suma ? 'raro' : ''}">
+      <span class="respuesta">«${esc(g.texto)}»</span>${g.suma ? '<span class="sello">+1 punto de tonto</span>' : ''}
+      <div class="mini">${g.jugadores.map((id) => esc(nombreDe(id))).join(', ')}</div></div>`).join('')}
+    ${r.vacios.length ? `<div class="grupo raro"><span class="respuesta">(sin respuesta)</span><span class="sello">+1 punto de tonto</span>
+      <div class="mini">${r.vacios.map((id) => esc(nombreDe(id))).join(', ')}</div></div>` : ''}</div>
+  </div>` : ''}
   <div class="cristal zona-lista"><h2>Marcador final</h2>${listaJugadores(true)}</div>
   <div class="acciones">${estado.soyAnfitrion ? '<div class="botones-sala"><button class="btn" id="revancha">🔁 Revancha</button><button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>'
     : '<p class="espera">Esperando a ver si hay revancha…</p>'}
