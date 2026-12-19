@@ -1914,7 +1914,7 @@ function pintarPortada() {
     <p class="centro" style="font-size:24px;font-weight:700;line-height:1.35;margin:0 0 18px">📺 La tele no juega: crea la sala, enseña las preguntas y las respuestas, y manda la partida. Los jugadores entran desde sus móviles.</p>
     <button class="btn" id="crear">🎉 Crear sala en la tele</button>
     <label for="codigo">¿Ya hay una sala creada?</label>
-    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase" value="${esc(SALA_QR)}">
+    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" inputmode="numeric" autocomplete="off" style="text-transform:uppercase" value="${esc(SALA_QR || 'BOTE-')}">
     <button class="btn verde" id="unirse">📺 Entrar como pantalla</button>
     <p class="centro" style="font-size:21px;margin:14px 0 0">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>` : `
     ${SALA_QR ? `<div class="aviso">📲 Sala ${esc(SALA_QR)}: escribe tu nombre y pulsa «Unirme a la sala».</div>` : ''}
@@ -1922,7 +1922,7 @@ function pintarPortada() {
     <input type="text" id="nombre" maxlength="20" placeholder="Ej.: Pedro" value="${esc(sesion?.nombre || '')}" autocomplete="name">
     <button class="btn" id="crear">🎉 Crear sala</button>
     <label for="codigo">¿Te han dado un código?</label>
-    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase" value="${esc(SALA_QR)}">
+    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" inputmode="numeric" autocomplete="off" style="text-transform:uppercase" value="${esc(SALA_QR || 'BOTE-')}">
     <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
     <p class="mini centro">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>
     <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>`}
@@ -1944,7 +1944,8 @@ function pintarPortada() {
   document.getElementById('unirse').onclick = async () => {
     if (!MODO_TV && !nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
     let codigo = document.getElementById('codigo').value.trim().toUpperCase();
-    if (/^\d{4}$/.test(codigo)) codigo = 'BOTE-' + codigo;
+    const digitos = codigo.replace(/\D/g, '');
+    if (digitos.length === 4) codigo = 'BOTE-' + digitos;
     try {
       const d = await api('/api/unirse', { codigo, nombre: nombre(), esTele: MODO_TV, jugadorId: sesion?.codigo === codigo ? sesion.jugadorId : undefined });
       sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
