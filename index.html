@@ -1998,7 +1998,8 @@ function pintarPregunta() {
   app.innerHTML = `${cabecera(false)}
   <div class="ronda-reloj"><p class="ronda-linea">Ronda ${estado.ronda} · Respondido ${p.respondidos}/${estado.jugadores.length}</p>
   <div id="zonaReloj"></div></div>
-  <div class="carta-zona"><div class="carta ${p.volteada ? 'volteada' : ''}" id="carta">
+  ${!MODO_TV && estado.hayPantalla ? `<div class="aviso">📺 La pregunta está en la tele.<br><span class="mini">Escribe tu respuesta aquí abajo.</span></div>` : ''}
+  ${MODO_TV || !estado.hayPantalla ? `<div class="carta-zona"><div class="carta ${p.volteada ? 'volteada' : ''}" id="carta">
     <div class="cara dorso" id="dorso" ${MODO_TV ? 'tabindex="0" role="button" aria-label="Ver la pregunta"' : ''} style="background:linear-gradient(155deg,${p.color},${p.color2})">
       ${escena(p.categoriaId)}
       <div class="nombre-cat">${esc(p.categoria.toUpperCase())}</div>
@@ -2009,9 +2010,9 @@ function pintarPregunta() {
       <div class="cabecera" style="background:linear-gradient(90deg,${p.color},${p.color2})">${esc(p.categoria.toUpperCase())}</div>
       <div class="pregunta">${esc(p.texto || '')}</div>
     </div>
-  </div></div>
+  </div></div>` : ''}
   ${MODO_TV ? `<div class="aviso">📱 Responded desde vuestros móviles.<br><span class="mini">La tele enseña la pregunta y, al revelar, las respuestas.</span></div>` : ''}
-  ${!MODO_TV && p.volteada && !yaRespondi ? `<div class="cristal respuesta-caja">
+  ${!MODO_TV && (p.volteada || estado.hayPantalla) && !yaRespondi ? `<div class="cristal respuesta-caja">
       <label for="respuesta">Tu respuesta</label>
       <input type="text" id="respuesta" maxlength="60" placeholder="Lo primero que pienses…" value="${esc(respuestaBorrador)}" autocomplete="off">
       <button class="btn verde" id="responder">✅ Responder</button>
