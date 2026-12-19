@@ -1784,14 +1784,13 @@ function enlazarRodilloPastillas() {
 
 function pintar() {
   actualizarWalkie();
-  clearInterval(temporizador);
   if (!sesion || !estado) return pintarPortada();
   document.body.classList.remove('portada', 'inicial');
   const clave = [estado.fase, estado.ronda, estado.version, estado.pregunta?.volteada, estado.pregunta?.miRespuesta != null].join('|');
   if (clave === clavePantalla && estado.fase !== 'pregunta') return;
   // Mientras escribes tu respuesta, no repintar por los sondeos (perderías el foco)
   if (estado.fase === 'pregunta' && pantallaAnterior?.fase === 'pregunta' && pantallaAnterior.ronda === estado.ronda
-      && document.activeElement?.id === 'respuesta') return;
+      && document.activeElement?.id === 'respuesta') { pintarReloj(); return; }
   clavePantalla = clave;
   ({ sala: pintarSala, pregunta: pintarPregunta, revelacion: pintarRevelacion, final: pintarFinal }[estado.fase] || pintarSala)();
   enlazarRodilloJugadores();
@@ -2073,6 +2072,7 @@ function pintarReloj() {
   if (!zona || !estado.pregunta?.deadline) return;
   const total = estado.ajustes.tiempo * 1000;
   const tick = () => {
+    if (!zona.isConnected || estado.fase !== 'pregunta') { clearInterval(temporizador); return; }
     const queda = Math.max(0, estado.pregunta.deadline - (Date.now() + desfaseReloj));
     const seg = Math.ceil(queda / 1000);
     const frac = total ? queda / total : 0;
