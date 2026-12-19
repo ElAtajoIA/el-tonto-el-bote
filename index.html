@@ -1852,6 +1852,13 @@ function pintarPortada() {
   document.body.classList.remove('inicial');
   app.innerHTML = `${cabecera(false)}
   <div class="cristal">
+    ${MODO_TV ? `
+    <p class="centro" style="font-size:24px;font-weight:700;line-height:1.35;margin:0 0 18px">📺 La tele no juega: crea la sala, enseña las preguntas y las respuestas, y manda la partida. Los jugadores entran desde sus móviles.</p>
+    <button class="btn" id="crear">🎉 Crear sala en la tele</button>
+    <label for="codigo">¿Ya hay una sala creada?</label>
+    <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase" value="${esc(SALA_QR)}">
+    <button class="btn verde" id="unirse">📺 Entrar como pantalla</button>
+    <p class="centro" style="font-size:21px;margin:14px 0 0">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>` : `
     ${SALA_QR ? `<div class="aviso">📲 Sala ${esc(SALA_QR)}: escribe tu nombre y pulsa «Unirme a la sala».</div>` : ''}
     <label for="nombre">Tu nombre</label>
     <input type="text" id="nombre" maxlength="20" placeholder="Ej.: Pedro" value="${esc(sesion?.nombre || '')}" autocomplete="name">
@@ -1860,28 +1867,28 @@ function pintarPortada() {
     <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" style="text-transform:uppercase" value="${esc(SALA_QR)}">
     <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
     <p class="mini centro">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>
-    <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>
+    <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>`}
   </div>`;
   enlazarCompartir();
   requestAnimationFrame(ajustarTituloPortada);setTimeout(ajustarTituloPortada,350);
-  const nombre = () => document.getElementById('nombre').value.trim();
+  const nombre = () => MODO_TV ? '' : document.getElementById('nombre').value.trim();
   document.getElementById('crear').onclick = async () => {
-    if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
+    if (!MODO_TV && !nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
     try {
-      const d = await api('/api/crear', { nombre: nombre() });
+      const d = await api('/api/crear', { nombre: nombre(), esTele: MODO_TV });
       sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
       guardarSesion(); errorMsg = '';
       ajustesLocal = { categorias: d.estado.ajustes.categorias, tiempo: d.estado.ajustes.tiempo, walkie: d.estado.ajustes.walkie !== false };
       recibirEstado(d.estado);
-      abrirAjustes(true);
+      if (!MODO_TV) abrirAjustes(true);
     } catch (e) { errorMsg = e.message; pintarPortada(); }
   };
   document.getElementById('unirse').onclick = async () => {
-    if (!nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
+    if (!MODO_TV && !nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
     let codigo = document.getElementById('codigo').value.trim().toUpperCase();
     if (/^\d{4}$/.test(codigo)) codigo = 'BOTE-' + codigo;
     try {
-      const d = await api('/api/unirse', { codigo, nombre: nombre(), jugadorId: sesion?.codigo === codigo ? sesion.jugadorId : undefined });
+      const d = await api('/api/unirse', { codigo, nombre: nombre(), esTele: MODO_TV, jugadorId: sesion?.codigo === codigo ? sesion.jugadorId : undefined });
       sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
       guardarSesion(); errorMsg = '';
       recibirEstado(d.estado);
@@ -1913,7 +1920,7 @@ function pintarSala() {
   </div>
   <div class="cristal zona-lista"><h2>Jugadores (${estado.jugadores.length}/25)</h2>${listaJugadores(true)}</div>
   <div class="acciones">
-  ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores… hacen falta al menos 3.</p>' : ''}
+  ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores en sus móviles… hacen falta al menos 3.</p>' : ''}
   ${anfitrion
     ? `<div class="botones-sala"><button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
        <button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>`
@@ -1945,12 +1952,13 @@ function pintarPregunta() {
       <div class="pregunta">${esc(p.texto || '')}</div>
     </div>
   </div></div>
-  ${p.volteada && !yaRespondi ? `<div class="cristal respuesta-caja">
+  ${MODO_TV ? `<div class="aviso">📱 Responded desde vuestros móviles.<br><span class="mini">La tele enseña la pregunta y, al revelar, las respuestas.</span></div>` : ''}
+  ${!MODO_TV && p.volteada && !yaRespondi ? `<div class="cristal respuesta-caja">
       <label for="respuesta">Tu respuesta</label>
       <input type="text" id="respuesta" maxlength="60" placeholder="Lo primero que pienses…" value="${esc(respuestaBorrador)}" autocomplete="off">
       <button class="btn verde" id="responder">✅ Responder</button>
     </div>` : ''}
-  ${yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
+  ${!MODO_TV && yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
   <div class="cristal zona-lista">${listaJugadores(false)}</div>
   ${estado.soyAnfitrion ? '<button class="btn secundario forzar" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
   const dorso = document.getElementById('dorso');
