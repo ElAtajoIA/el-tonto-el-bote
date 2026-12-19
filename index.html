@@ -1933,7 +1933,7 @@ function pintarPortada() {
   document.getElementById('crear').onclick = async () => {
     if (!MODO_TV && !nombre()) { errorMsg = 'Escribe tu nombre primero'; return pintarPortada(); }
     try {
-      const d = await api('/api/crear', { nombre: nombre(), esTele: MODO_TV });
+      const d = await api('/api/crear', { nombre: nombre(), esTele: MODO_TV, evitar: preguntasVistas() });
       sesion = { codigo: d.codigo, jugadorId: d.jugadorId, nombre: nombre() };
       guardarSesion(); errorMsg = '';
       ajustesLocal = { categorias: d.estado.ajustes.categorias, tiempo: d.estado.ajustes.tiempo, walkie: d.estado.ajustes.walkie !== false };
@@ -1991,9 +1991,21 @@ function pintarSala() {
   if (cerrarSala) cerrarSala.onclick = async () => { if (await confirmarJuego('¿Cerrar la sala para todos?', 'Sí, cerrar', 'No, volver')) { await accion('cerrar').catch(() => {}); borrarSesion(); pintar(); } };
 }
 
+function recordarPregunta(texto) {
+  if (!texto) return;
+  try {
+    const vistas = JSON.parse(localStorage.getItem('preguntasVistas') || '[]');
+    if (!vistas.includes(texto)) { vistas.push(texto); localStorage.setItem('preguntasVistas', JSON.stringify(vistas.slice(-400))); }
+  } catch (e) { /* sin almacenamiento */ }
+}
+function preguntasVistas() {
+  try { return JSON.parse(localStorage.getItem('preguntasVistas') || '[]'); } catch (e) { return []; }
+}
+
 function pintarPregunta() {
   marcarPantalla('pregunta');
   const p = estado.pregunta;
+  recordarPregunta(p.texto);
   const yaRespondi = p.miRespuesta != null;
   app.innerHTML = `${cabecera(false)}
   <div class="ronda-reloj"><p class="ronda-linea">Ronda ${estado.ronda} · Respondido ${p.respondidos}/${estado.jugadores.length}</p>
