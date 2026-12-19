@@ -1167,8 +1167,19 @@ ajustarAlto();
 addEventListener('resize',()=>{if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;}ajustarAlto();ajustarTituloPortada();ajustarBotones();});
 addEventListener('orientationchange',()=>setTimeout(ajustarAlto,60));
 if(window.visualViewport){visualViewport.addEventListener('resize',ajustarAlto);}
-document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[type=text]'))document.body.classList.add('teclado');});
-document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input[type=text]'))document.body.classList.remove('teclado');},80));
+/* Solo encoger a mano si el teclado tapa sin encoger la pantalla. En los
+   Poco X3 la pantalla ya se encoge sola y encoger otra vez dejaba la tarjeta
+   diminuta (Pedro, 2026-12-19); en el tercer móvil el teclado tapa encima. */
+let altoSinTeclado = window.visualViewport ? visualViewport.height : innerHeight;
+function revisarTeclado() {
+  const enfocado = document.activeElement && document.activeElement.matches && document.activeElement.matches('input[type=text]');
+  const visible = window.visualViewport ? visualViewport.height : innerHeight;
+  if (!enfocado) { altoSinTeclado = Math.max(altoSinTeclado, visible); document.body.classList.remove('teclado'); return; }
+  document.body.classList.toggle('teclado', visible > altoSinTeclado * 0.78);
+}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[type=text]')){setTimeout(revisarTeclado,350);setTimeout(revisarTeclado,900);}});
+document.addEventListener('focusout',()=>setTimeout(revisarTeclado,80));
+if(window.visualViewport){visualViewport.addEventListener('resize',revisarTeclado);}
 /* Candado duro: nada de arrastrar la página; solo se desplazan las listas internas */
 document.addEventListener('touchmove',e=>{
   if(e.target.closest('.lista-scroll,#opCats,.rodillo-vista,.rodillo-pastillas-vista,.pasos,.inicial-caja,.pregunta,.pregunta-revelada'))return;
