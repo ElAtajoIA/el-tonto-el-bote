@@ -2021,21 +2021,24 @@ function preguntasVistas() {
   try { return JSON.parse(localStorage.getItem('preguntasVistas') || '[]'); } catch (e) { return []; }
 }
 
+let ultimaRondaCartaTV = 0;
 function pintarPregunta() {
   marcarPantalla('pregunta');
   const p = estado.pregunta;
   recordarPregunta(p.texto);
+  const girarEnTV = MODO_TV && ultimaRondaCartaTV !== estado.ronda;
+  if (MODO_TV) ultimaRondaCartaTV = estado.ronda;
   const yaRespondi = p.miRespuesta != null;
   app.innerHTML = `${cabecera(false)}
   <div class="ronda-reloj"><p class="ronda-linea">Ronda ${estado.ronda} · Respondido ${p.respondidos}/${estado.jugadores.length}</p>
   <div id="zonaReloj"></div></div>
   ${!MODO_TV && estado.hayPantalla ? `<div class="aviso">📺 La pregunta está en la tele.<br><span class="mini">Escribe tu respuesta aquí abajo.</span></div>` : ''}
-  ${MODO_TV || !estado.hayPantalla ? `<div class="carta-zona"><div class="carta ${p.volteada ? 'volteada' : ''}" id="carta">
+  ${MODO_TV || !estado.hayPantalla ? `<div class="carta-zona"><div class="carta ${p.volteada && !girarEnTV ? 'volteada' : ''}" id="carta">
     <div class="cara dorso" id="dorso" ${MODO_TV ? 'tabindex="0" role="button" aria-label="Ver la pregunta"' : ''} style="background:linear-gradient(155deg,${p.color},${p.color2})">
       ${escena(p.categoriaId)}
       <div class="nombre-cat">${esc(p.categoria.toUpperCase())}</div>
       <div class="titulo-juego">EL TONTO EL BOTE</div>
-      <div class="mini" style="margin-top:8px">👆 Toca la carta para ver la pregunta</div>
+      <div class="mini" style="margin-top:8px">${MODO_TV ? 'Preparados…' : '👆 Toca la carta para ver la pregunta'}</div>
     </div>
     <div class="cara frente">
       <div class="cabecera" style="background:linear-gradient(90deg,${p.color},${p.color2})">${esc(p.categoria.toUpperCase())}</div>
@@ -2051,6 +2054,7 @@ function pintarPregunta() {
   ${!MODO_TV && yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
   <div class="cristal zona-lista">${listaJugadores(false)}</div>
   ${estado.soyAnfitrion ? '<button class="btn secundario forzar" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
+  if (girarEnTV) setTimeout(() => document.getElementById('carta')?.classList.add('volteada'), 1100);
   const dorso = document.getElementById('dorso');
   if (dorso && !p.volteada) { dorso.onclick = () => accion('voltear').catch(() => {}); dorso.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dorso.click(); } }; }
   const input = document.getElementById('respuesta');
