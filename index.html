@@ -1281,7 +1281,7 @@ let pantallaAnterior = null;
 
 try { sesion = JSON.parse(localStorage.getItem('tonto-bote-sesion') || 'null'); } catch (e) { sesion = null; }
 function guardarSesion() { try { localStorage.setItem('tonto-bote-sesion', JSON.stringify(sesion)); } catch (e) {} }
-function borrarSesion() { sesion = null; estado = null; try { localStorage.removeItem('tonto-bote-sesion'); } catch (e) {} pararWalkie(); }
+function borrarSesion() { sesion = null; estado = null; try { localStorage.removeItem('tonto-bote-sesion'); } catch (e) {} pararEstadoWs(); pararWalkie(); }
 
 async function api(ruta, cuerpo) {
   if (FALTA_SERVIDOR) throw new Error('Falta poner la dirección del servidor en el index.html (línea const SERVIDOR).');
@@ -1306,6 +1306,7 @@ function recibirEstado(nuevo) {
   const antes = estado;
   pantallaAnterior = antes ? { fase: antes.fase, ronda: antes.ronda } : null;
   estado = nuevo;
+  asegurarEstadoWs();
   if (!antes || antes.fase !== nuevo.fase || antes.ronda !== nuevo.ronda) respuestaBorrador = '';
   const clave = [nuevo.version, nuevo.fase, nuevo.ronda, nuevo.soyAnfitrion, nuevo.hayPantalla,
     nuevo.pregunta?.volteada, nuevo.pregunta?.respondidos, nuevo.pregunta?.miRespuesta,
@@ -1323,7 +1324,97 @@ async function sondear() {
     if (/no existe|No estás/.test(e.message)) { borrarSesion(); errorMsg = 'La sala se ha cerrado.'; pintar(); }
   }
 }
-setInterval(sondear, 1000);
+
+/* Mesa viva sin sondeo (Pedro, 2026-12-21): el servidor empuja el estado por
+   WebSocket solo cuando cambia algo (jugadores, respuestas, fase, marcador).
+   Nada de sondear cada segundo: solo si el socket cae hay respaldo con espera
+   creciente (2/5/15/30 s) y reconexión automática hasta que vuelve. */
+const estadoWs = { ws: null, codigo: null, jugadorId: null, intento: 0, reconectar: null, respaldo: null, ping: null, ultimo: 0 };
+const ESPERAS_RESPALDO = [2000, 5000, 15000, 30000];
+function asegurarEstadoWs() {
+  if (!sesion) return;
+  if (estadoWs.codigo !== sesion.codigo || estadoWs.jugadorId !== sesion.jugadorId) {
+    pararEstadoWs();
+    estadoWs.codigo = sesion.codigo;
+    estadoWs.jugadorId = sesion.jugadorId;
+    conectarEstadoWs();
+  } else if (!estadoWs.ws && !estadoWs.reconectar) conectarEstadoWs();
+}
+function conectarEstadoWs() {
+  if (!sesion || estadoWs.ws) return;
+  const base = SERVIDOR_BASE || location.origin;
+  const url = base.replace(/^http/, 'ws') + '/api/estado-ws?codigo=' + encodeURIComponent(sesion.codigo)
+    + '&jugadorId=' + encodeURIComponent(sesion.jugadorId);
+  let ws;
+  try { ws = new WebSocket(url); } catch (e) { programarRespaldo(); return; }
+  estadoWs.ws = ws;
+  ws.onopen = () => {
+    estadoWs.intento = 0;
+    estadoWs.ultimo = Date.now();
+    clearTimeout(estadoWs.reconectar); estadoWs.reconectar = null;
+    clearTimeout(estadoWs.respaldo); estadoWs.respaldo = null;
+    // «ping»/«pong» lo responde Cloudflare sin despertar la sala; si en 75 s
+    // no llega nada, el socket está muerto aunque parezca abierto: a reconectar.
+    clearInterval(estadoWs.ping);
+    estadoWs.ping = setInterval(() => {
+      if (Date.now() - estadoWs.ultimo > 75000) { try { ws.close(); } catch (e) {} return; }
+      try { ws.send('ping'); } catch (e) {}
+    }, 30000);
+  };
+  ws.onmessage = (ev) => {
+    estadoWs.ultimo = Date.now();
+    if (ev.data === 'pong') return;
+    let m;
+    try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m.tipo === 'estado' && m.estado) recibirEstado(m.estado);
+    else if (m.tipo === 'fuera') { borrarSesion(); errorMsg = m.error || 'La sala se ha cerrado.'; pintar(); }
+  };
+  ws.onclose = (ev) => {
+    if (estadoWs.ws === ws) estadoWs.ws = null;
+    clearInterval(estadoWs.ping);
+    if (!sesion || estadoWs.codigo !== sesion.codigo) return;
+    if (ev.code === 4001) return; // fuera de la sala: el aviso «fuera» ya lo contó
+    programarRespaldo();
+  };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+function programarRespaldo() {
+  if (!sesion) return;
+  const espera = ESPERAS_RESPALDO[Math.min(estadoWs.intento, ESPERAS_RESPALDO.length - 1)];
+  estadoWs.intento++;
+  clearTimeout(estadoWs.reconectar);
+  clearTimeout(estadoWs.respaldo);
+  estadoWs.reconectar = setTimeout(() => { estadoWs.reconectar = null; conectarEstadoWs(); }, espera);
+  estadoWs.respaldo = setTimeout(() => {
+    estadoWs.respaldo = null;
+    sondear();
+    if (!estadoWs.ws || estadoWs.ws.readyState !== WebSocket.OPEN) programarRespaldo();
+  }, espera);
+}
+function pararEstadoWs() {
+  clearTimeout(estadoWs.reconectar); estadoWs.reconectar = null;
+  clearTimeout(estadoWs.respaldo); estadoWs.respaldo = null;
+  clearInterval(estadoWs.ping);
+  if (estadoWs.ws) { const ws = estadoWs.ws; estadoWs.ws = null; try { ws.close(); } catch (e) {} }
+  estadoWs.codigo = null;
+  estadoWs.jugadorId = null;
+  estadoWs.intento = 0;
+}
+/* Al volver a primer plano o recuperar red: reconectar ya o pedir el estado,
+   por si el socket murió dormido sin avisar. */
+function despertarEstadoWs() {
+  if (!sesion) return;
+  estadoWs.intento = 0;
+  if (estadoWs.ws && estadoWs.ws.readyState === WebSocket.OPEN) {
+    if (Date.now() - estadoWs.ultimo > 75000) { try { estadoWs.ws.close(); } catch (e) {} return; }
+    try { estadoWs.ws.send(JSON.stringify({ tipo: 'resync' })); } catch (e) {}
+  } else {
+    clearTimeout(estadoWs.reconectar); estadoWs.reconectar = null;
+    conectarEstadoWs();
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') despertarEstadoWs(); });
+window.addEventListener('online', despertarEstadoWs);
 
 if (FALTA_SERVIDOR) {
   const aviso = document.createElement('div');
@@ -2630,10 +2721,45 @@ if (MODO_TV) {
     };
     document.getElementById('btnInstalarNo').onclick = () => aviso.remove();
   });
-  /* Service worker mínimo para que Chrome pueda ofrecer la instalación.
-     Solo en el origen oficial; no cachea el juego. */
+  /* Service worker para que Chrome pueda ofrecer la instalación y para
+     guardar las voces en el dispositivo. Solo en el origen oficial; el
+     juego no se cachea, solo los audios/*.mp3 (ver sw.js). */
   if ('serviceWorker' in navigator && location.hostname === 'elatajoia.github.io') {
     navigator.serviceWorker.register('/el-tonto-el-bote/sw.js').catch(() => {});
+  }
+  /* Voces dentro del dispositivo (Pedro, 2026-12-21): en la tele, donde
+     suenan, se precargan poco a poco en segundo plano a la caché del
+     service worker (una a una, sin competir con la partida), para no
+     pedirlas al servidor cada vez. En la app de tele ya van dentro del
+     paquete y esto ni se ejecuta (sin Cache API en el WebView). */
+  if (MODO_TV && 'caches' in window && location.hostname === 'elatajoia.github.io'
+      && localStorage.getItem('vozPreguntas') !== 'no') {
+    const precargarVoces = async () => {
+      try {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+        const cats = ['cultura', 'cuadrilla', 'gente', 'familia', 'comida', 'cine', 'deportes', 'picantes'];
+        if (hoy >= '2026-12-18' && hoy <= '2027-01-10') cats.push('navidad');
+        const cache = await caches.open('bote-audios-v1');
+        let fallosSeguidos = 0;
+        for (const cat of cats) {
+          for (let i = 1; i <= 60; i++) {
+            const ruta = 'audios/' + cat + '-' + String(i).padStart(2, '0') + '.mp3';
+            if (await cache.match(ruta)) continue;
+            try {
+              const r = await fetch(ruta);
+              if (!r.ok) throw new Error(String(r.status));
+              await cache.put(ruta, r);
+              fallosSeguidos = 0;
+            } catch (e) {
+              if (++fallosSeguidos >= 10) return; // sin red: se reintenta al abrir otra vez
+            }
+            await new Promise((res) => setTimeout(res, 120));
+          }
+        }
+      } catch (e) { /* sin caché en este aparato: las voces van por red, como antes */ }
+    };
+    setTimeout(precargarVoces, 5000);
   }
 })();
 
