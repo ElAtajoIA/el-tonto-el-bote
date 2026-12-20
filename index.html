@@ -2022,6 +2022,16 @@ function preguntasVistas() {
 }
 
 let ultimaRondaCartaTV = 0;
+let audioPregunta = null;
+function leerPreguntaEnTV(p) {
+  if (localStorage.getItem('vozPreguntas') === 'no' || p.indice == null) return;
+  const nombre = 'audios/' + p.categoriaId + '-' + String(p.indice + 1).padStart(2, '0') + '.mp3';
+  try {
+    if (audioPregunta) audioPregunta.pause();
+    audioPregunta = new Audio(nombre);
+    audioPregunta.play().catch(() => { /* aún sin grabar: queda el texto */ });
+  } catch (e) { /* sin audio */ }
+}
 function pintarPregunta() {
   marcarPantalla('pregunta');
   const p = estado.pregunta;
@@ -2045,7 +2055,7 @@ function pintarPregunta() {
       <div class="pregunta">${esc(p.texto || '')}</div>
     </div>
   </div></div>` : ''}
-  ${MODO_TV ? `<div class="aviso">📱 Responded desde vuestros móviles.<br><span class="mini">La tele enseña la pregunta y, al revelar, las respuestas.</span></div>` : ''}
+  ${MODO_TV ? `<div class="aviso">📱 Responded desde vuestros móviles.<br><span class="mini">La tele enseña la pregunta y, al revelar, las respuestas.</span><br><button class="btn secundario" id="vozPreguntas">${localStorage.getItem('vozPreguntas') === 'no' ? '🔇 Voz de la pregunta apagada' : '🔊 Voz de la pregunta encendida'}</button></div>` : ''}
   ${!MODO_TV && (p.volteada || estado.hayPantalla) && !yaRespondi ? `<div class="cristal respuesta-caja">
       <label for="respuesta">Tu respuesta</label>
       <input type="text" id="respuesta" maxlength="60" placeholder="Lo primero que pienses…" value="${esc(respuestaBorrador)}" autocomplete="off">
@@ -2054,7 +2064,10 @@ function pintarPregunta() {
   ${!MODO_TV && yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
   <div class="cristal zona-lista">${listaJugadores(false)}</div>
   ${estado.soyAnfitrion ? '<button class="btn secundario forzar" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
-  if (girarEnTV) setTimeout(() => document.getElementById('carta')?.classList.add('volteada'), 1100);
+  if (girarEnTV) setTimeout(() => {
+    document.getElementById('carta')?.classList.add('volteada');
+    leerPreguntaEnTV(p);
+  }, 1100);
   const dorso = document.getElementById('dorso');
   if (dorso && !p.volteada) { dorso.onclick = () => accion('voltear').catch(() => {}); dorso.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dorso.click(); } }; }
   const input = document.getElementById('respuesta');
@@ -2065,6 +2078,13 @@ function pintarPregunta() {
   }
   const responder = document.getElementById('responder');
   if (responder) responder.onclick = () => accion('responder', { texto: input.value }).catch((e) => { errorMsg = e.message; pintar(); });
+  const vozBtn = document.getElementById('vozPreguntas');
+  if (vozBtn) vozBtn.onclick = () => {
+    const apagar = localStorage.getItem('vozPreguntas') !== 'no';
+    localStorage.setItem('vozPreguntas', apagar ? 'no' : 'si');
+    if (apagar && audioPregunta) audioPregunta.pause();
+    pintar();
+  };
   const forzar = document.getElementById('forzar');
   if (forzar) forzar.onclick = () => accion('forzar-revelar').catch(() => {});
   pintarReloj();
