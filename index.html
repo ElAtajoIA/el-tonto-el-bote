@@ -2852,6 +2852,17 @@ if (MODO_TV) {
 if (sesion) { sondear().then(() => { if (!estado) pintar(); }); pintarPortada(); }
 else if (SALA_QR) { pintarPortada(); setTimeout(() => document.getElementById('nombre')?.focus(), 350); }
 else pintarInicial();
+
+  // Que no se apague la pantalla jugando (Pedro, 2026-12-25)
+  let bloqueoPantalla = null;
+  async function mantenerPantalla() {
+    try { bloqueoPantalla = await navigator.wakeLock?.request('screen'); } catch {}
+  }
+  mantenerPantalla();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') mantenerPantalla();
+  });
+  document.addEventListener('pointerdown', mantenerPantalla, { once: true });
 </script>
 </body>
 </html>
