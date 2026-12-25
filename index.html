@@ -2134,7 +2134,6 @@ function pintarPregunta() {
   const p = estado.pregunta;
   recordarPregunta(p.texto);
   const girarEnTV = MODO_TV && ultimaRondaCartaTV !== estado.ronda;
-  if (MODO_TV) ultimaRondaCartaTV = estado.ronda;
   const yaRespondi = p.miRespuesta != null;
   app.innerHTML = `${cabecera(false)}
   <div class="ronda-reloj"><p class="ronda-linea">Ronda ${estado.ronda} · Respondido ${p.respondidos}/${estado.jugadores.length}</p>
@@ -2162,10 +2161,15 @@ function pintarPregunta() {
   ${!MODO_TV && yaRespondi ? `<div class="aviso">Tu respuesta: «${esc(p.miRespuesta || '(vacía)')}»<br><span class="mini">Esperando a los demás…</span></div>` : ''}
   <div class="cristal zona-lista">${listaJugadores(false)}</div>
   ${estado.soyAnfitrion ? '<button class="btn secundario forzar" id="forzar">Revelar ya (anfitrión)</button>' : ''}`;
+  // Espalda 3,1 s (Pedro, 2026-12-25: un par de segundos más) y giro con
+  // efecto: ultimaRondaCartaTV se marca al girar, no al pintar, para que un
+  // repintado no recree la carta ya volteada y se pierda la animación.
   if (girarEnTV) setTimeout(() => {
+    if (ultimaRondaCartaTV === estado.ronda) return;
+    ultimaRondaCartaTV = estado.ronda;
     document.getElementById('carta')?.classList.add('volteada');
     leerPreguntaEnTV(p);
-  }, 1100);
+  }, 3100);
   // Móvil sin tele: voz opcional (Pedro, 2026-12-23), apagada por defecto;
   // suena al voltear la carta, una vez por ronda.
   if (!MODO_TV && !estado.hayPantalla && p.volteada
