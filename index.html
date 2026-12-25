@@ -1149,6 +1149,7 @@ body.tv .dorso .mini{font-size:30px}
   <div id="walkieEstado" aria-live="polite"></div>
   <button id="btnWalkie" aria-label="Walkie: mantén pulsado para hablar">🎙️ Mantén para hablar</button>
   <button id="btnManosLibres" aria-pressed="false" aria-label="Modo manos libres">👐 Manos libres</button>
+  <button id="infoWalkieBarra" aria-label="Información del walkie">ℹ️</button>
 </div>
 <script>
 'use strict';
@@ -1641,7 +1642,8 @@ function abrirAjustes(alCrear) {
   };
   document.getElementById('opWalkie').onclick = alternarWalkie;
   document.getElementById('opWalkieSwitch').onclick = alternarWalkie;
-  document.getElementById('infoWalkie').onclick = () => infoJuego('🎙️ Walkie en beta: estamos probándolo. En algunos móviles puede fallar el altavoz o el manos libres; el juego funciona igual sin él. Si está activado, durante la partida aparece abajo el walkie integrado: mantén pulsado para hablar y los demás te oyen en directo, o toca «Manos libres». Si está apagado, no aparece. El permiso del micrófono se pide solo la primera vez que hablas.');
+  document.getElementById('infoWalkieBarra').onclick = () => infoJuego('🎙️ El walkie es solo para comunicarse entre móviles: mantén pulsado «Mantén para hablar» y los demás te oyen en directo, o toca «Manos libres» para hablar sin pulsar. No sirve para dar respuestas: la respuesta se escribe en la casilla. En la tele no suena.');
+  document.getElementById('infoWalkie').onclick = () => infoJuego('🎙️ El walkie es solo para comunicarse entre móviles: mantén pulsado «Mantén para hablar» y los demás te oyen en directo, o toca «Manos libres» para hablar sin pulsar. No sirve para dar respuestas: la respuesta se escribe en la casilla. En la tele no suena. El permiso del micrófono se pide solo la primera vez que hablas.');
   document.getElementById('opTiempo').onchange = (e) => {
     ajustesLocal.tiempo = Number(e.target.value);
   };
@@ -1861,7 +1863,7 @@ function enlazarRodilloPastillas() {
     } else if (id === 'walkie') {
       infoJuego(estado.ajustes.walkie === false
         ? 'Walkie apagado en esta sala: no aparece durante la partida. El anfitrión puede activarlo en Ajustes.'
-        : 'Walkie en la sala: mantén pulsado «Mantén para hablar» y los demás te oyen en directo, o toca «Manos libres». El permiso del micrófono se pide solo la primera vez que hablas.');
+        : 'El walkie es solo para comunicarse entre móviles: mantén pulsado «Mantén para hablar» y los demás te oyen en directo, o toca «Manos libres» para hablar sin pulsar. No sirve para dar respuestas: la respuesta se escribe en la casilla. En la tele no suena.');
     } else if (id && INFO_CATS[id]) {
       const c = estado.categorias.find((x) => x.id === id);
       infoJuego(`«${c ? c.nombre : id}»: ${INFO_CATS[id]}`);
