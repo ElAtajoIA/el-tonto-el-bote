@@ -1907,7 +1907,7 @@ function pintarInicial() {
   document.body.classList.add('portada', 'inicial');
   app.innerHTML = `${cabecera(false)}
   <div class="cristal inicial-caja">
-    <p class="inicial-jugadores">👥 De <span>3 a 25 jugadores</span></p>
+    <p class="inicial-jugadores">👥 De <span>2 a 25 jugadores</span></p>
     <p class="inicial-pista" id="inicialPista" hidden>↕ Desliza para ver todos los pasos</p>
     <ol class="pasos">
       <li><span class="num">1</span><span>🎉 Uno crea la sala y comparte el código con los participantes.</span></li>
@@ -2030,7 +2030,7 @@ function pintarPortada() {
     <label for="codigo">¿Ya hay una sala creada?</label>
     <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" inputmode="numeric" autocomplete="off" style="text-transform:uppercase" value="${esc(SALA_QR || 'BOTE-')}">
     <button class="btn verde" id="unirse">📺 Entrar como pantalla</button>
-    <p class="centro" style="font-size:21px;margin:14px 0 0">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>` : `
+    <p class="centro" style="font-size:21px;margin:14px 0 0">De 2 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>` : `
     ${SALA_QR ? `<div class="aviso">📲 Sala ${esc(SALA_QR)}: escribe tu nombre y pulsa «Unirme a la sala».</div>` : ''}
     <label for="nombre">Tu nombre</label>
     <input type="text" id="nombre" maxlength="20" placeholder="Ej.: Pedro" value="${esc(sesion?.nombre || '')}" autocomplete="name">
@@ -2038,7 +2038,7 @@ function pintarPortada() {
     <label for="codigo">¿Te han dado un código?</label>
     <input type="text" id="codigo" maxlength="9" placeholder="BOTE-1234" inputmode="numeric" autocomplete="off" style="text-transform:uppercase" value="${esc(SALA_QR || 'BOTE-')}">
     <button class="btn verde" id="unirse">🚪 Unirme a la sala</button>
-    <p class="mini centro">De 3 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>
+    <p class="mini centro">De 2 a 25 jugadores, cada uno desde su móvil. Sin registrarse.</p>
     <button class="btn secundario compartir" id="compartirApp">📲 Compartir la app</button>`}
   </div>`;
   enlazarCompartir();
@@ -2093,9 +2093,9 @@ function pintarSala() {
   </div>
   <div class="cristal zona-lista"><h2>Jugadores (${estado.jugadores.length}/25)</h2>${listaJugadores(true)}</div>
   <div class="acciones">
-  ${estado.jugadores.length < 3 ? '<p class="espera">Esperando jugadores en sus móviles… hacen falta al menos 3.</p>' : ''}
+  ${estado.jugadores.length < 2 ? '<p class="espera">Esperando jugadores en sus móviles… hacen falta al menos 2.</p>' : ''}
   ${anfitrion
-    ? `<div class="botones-sala"><button class="btn" id="empezar" ${estado.jugadores.length < 3 ? 'disabled' : ''}>▶️ Empezar partida</button>
+    ? `<div class="botones-sala"><button class="btn" id="empezar" ${estado.jugadores.length < 2 ? 'disabled' : ''}>▶️ Empezar partida</button>
        <button class="btn secundario" id="cerrarSala">Cerrar la sala</button></div>`
     : '<p class="espera">Esperando a que el anfitrión empiece…</p>'}
   </div>`;
